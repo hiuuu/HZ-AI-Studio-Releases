@@ -265,7 +265,7 @@ var css = [
 ".llm-prov-btn:hover { border-color: var(--hz-accent); color: var(--hz-text); }",
 ".llm-prov-btn.active { background: var(--hz-accent-soft); border-color: var(--hz-accent); color: var(--hz-accent); font-weight: 700; box-shadow: inset 0 0 0 1px var(--hz-accent-border, var(--hz-accent-line)); }",
 ".llm-label { font-size: 11.5px; color: var(--hz-muted, var(--muted)); white-space: nowrap; }",
-".llm-select, .llm-input { background: var(--hz-input-bg); color: var(--hz-input-text, var(--hz-text)); border: 1px solid var(--hz-input-border, var(--hz-border)); border-radius: 8px; padding: 6px 9px; font-family: Consolas, monospace; font-size: 11.5px; box-sizing: border-box; }",
+".llm-select, .llm-input { background: var(--hz-input-bg); color: var(--hz-input-text, var(--hz-text)); border: 1px solid var(--hz-input-border, var(--hz-border)); border-radius: 8px; padding: 6px 9px; font-family: var(--hz-font-mono); font-size: 11.5px; box-sizing: border-box; }",
 ".llm-select { min-width: 170px; max-width: 260px; direction: ltr; text-align: left; }",
 ".llm-select.rtl { font-family: inherit; direction: inherit; text-align: start; min-width: 110px; }",
 ".llm-input { flex: 1 1 180px; min-width: 140px; direction: ltr; text-align: left; }",

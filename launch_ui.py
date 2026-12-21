@@ -199,10 +199,10 @@ def _win32_force_window_bounds(
     win_w: int,
     win_h: int,
     timeout: float = 8.0,
-) -> bool:
-    """Poll Win32 windows for up to 8s and enforce centered 90% work-area bounds."""
+) -> Optional[int]:
+    """Poll Win32 windows for up to 8s, enforce centered 90% work-area bounds, and return hwnd."""
     if sys.platform != "win32":
-        return False
+        return None
     try:
         import ctypes
         from ctypes import wintypes
@@ -248,10 +248,48 @@ def _win32_force_window_bounds(
             user32.ShowWindow(found_hwnd, SW_RESTORE)
             user32.MoveWindow(found_hwnd, int(pos_x), int(pos_y), int(win_w), int(win_h), True)
             _safe_log(f"[UI] Enforced window bounds: {win_w}x{win_h} at {pos_x},{pos_y}")
-            return True
+            return int(found_hwnd)
     except Exception:
         pass
-    return False
+    return None
+
+
+def _request_server_shutdown() -> None:
+    """Ask the local FastAPI/Uvicorn backend to shut down cleanly."""
+    import urllib.request
+    try:
+        req = urllib.request.Request(
+            f"{URL}/api/lifecycle/shutdown",
+            data=b"{}",
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=3.0):
+            pass
+    except Exception:
+        pass
+
+
+def _monitor_window_and_shutdown(hwnd: int) -> None:
+    """OS-level window monitor: poll IsWindow(hwnd) every 1.0s.
+
+    Minimizing, hiding, locking the screen, leaving idle, or pressing F5
+    all keep IsWindow(hwnd) == True. Only closing the app window (X)
+    causes IsWindow(hwnd) to return 0 and triggers backend shutdown.
+    """
+    if sys.platform != "win32" or not hwnd:
+        return
+    try:
+        import ctypes
+        user32 = ctypes.windll.user32
+        while True:
+            if not user32.IsWindow(int(hwnd)):
+                _safe_log("[UI] App window closed — requesting server shutdown")
+                _request_server_shutdown()
+                return
+            time.sleep(1.0)
+    except Exception:
+        pass
 
 
 def _safe_log(msg: str) -> None:
@@ -317,7 +355,9 @@ def launch(dry_run: bool = False) -> int:
             )
             _safe_log(f"[UI] Launched {label} ({'app window' if mode == 'app' else 'tab'}) -> {URL}")
             if mode == "app" and sys.platform == "win32":
-                _win32_force_window_bounds(pos_x, pos_y, win_w, win_h, timeout=8.0)
+                hwnd = _win32_force_window_bounds(pos_x, pos_y, win_w, win_h, timeout=8.0)
+                if hwnd:
+                    _monitor_window_and_shutdown(hwnd)
             return 0
         except Exception:
             pass  # Fall through silently to system default browser

@@ -551,8 +551,12 @@ return [
 "6. The prompt must be copy-paste ready: no commentary inside the prompt itself."
 ].join("\n");
 }
+function _pfOutLang() {
+return (typeof window.hzLang === "function" && window.hzLang() === "fa") ? "Persian" : "English";
+}
 function buildAnalyzePrompt(model, version, mode) {
 var focus = (model.clarify_focus || []).join(", ");
+var outLang = _pfOutLang();
 return [
 "You are the ANALYZE stage of PromptForge. You do not write the prompt yet; you decide which MISSING engineering decisions are still required to compile a flawless prompt for this exact model and mode.",
 "TARGET MODEL: " + model.title + " | VERSION: " + version + " | MODE: " + mode,
@@ -566,17 +570,18 @@ effectiveGrammar(model, version, mode),
 "2. NEVER ask about anything the user already specified, and NEVER re-ask a fact that is visible in the attached media.",
 "3. Ask ONLY high-impact MISSING engineering decisions required to compile a flawless prompt for this model, mode, system_rules and clarify_focus.",
 "   MiniMax H3 examples: clip duration 4-15s if missing; exact role of each uploaded <Picture N>/<Video N>/<Audio N> if ambiguous; whether dialogue is lip-synced or off-screen voiceover plus the exact verbatim wording if speech is implied; single continuous shot vs multi-shot cuts and camera motion; background music vs N/A.",
-"4. Ask 0 to 8 crisp Persian questions (dynamic count, never fixed). Each question: one short Persian sentence, 2-4 clickable Persian option chips with concrete values, plus a free-text field.",
+"4. Ask 0 to 8 crisp " + outLang + " questions (dynamic count, never fixed). Each question: one short " + outLang + " sentence, 2-4 clickable " + outLang + " option chips with concrete values, plus a free-text field.",
 "5. If the brief is already complete for this model and mode, return needs_clarification=false and questions=[] (empty array).",
 "6. Mark required=true only when the prompt cannot be built correctly without that answer; order questions by impact (highest first).",
 "7. Never ask trivial, redundant or generic storytelling questions (who is the character? what is the mood? tell me more).",
 "",
-"analysis_fa: 1-2 short Persian sentences: which facts are already locked from the brief and which concrete engineering gaps remain.",
+"analysis_fa: 1-2 short " + outLang + " sentences: which facts are already locked from the brief and which concrete engineering gaps remain.",
 "",
 "Return JSON only: {\"needs_clarification\": bool, \"analysis_fa\": string, \"questions\": [{\"id\": string, \"question_fa\": string, \"options\": [string], \"required\": bool}]}"
 ].join("\n");
 }
 function buildGeneratePrompt(model, version, mode, variants, answersText) {
+var outLang = _pfOutLang();
 var lines = [
 "You are the GENERATE stage of PromptForge, a production-grade prompt engineer for generative media models.",
 "TARGET MODEL: " + model.title + " | VERSION: " + version + " | MODE: " + mode,
@@ -598,11 +603,12 @@ lines.push(answersText);
 lines.push("");
 }
 lines.push("OUTPUT CONTRACT: return strict JSON with key \"variants\": exactly " + variants +
-" item(s), each {\"title\": Persian short title, \"prompt\": full ready-to-paste prompt text}. " +
-"Optional \"notes\": short Persian note on assumptions. No markdown, no code fences.");
+" item(s), each {\"title\": " + outLang + " short title, \"prompt\": full ready-to-paste prompt text}. " +
+"Optional \"notes\": short " + outLang + " note on assumptions. No markdown, no code fences.");
 return lines.join("\n");
 }
 function buildCriticPrompt(model, promptText, version, mode) {
+var outLang = _pfOutLang();
 return [
 "You are the CRITIC stage of PromptForge. Audit a generated prompt against the model specification and repair it.",
 "TARGET MODEL: " + model.title + " | VERSION: " + version + " | MODE: " + mode,
@@ -615,7 +621,7 @@ promptText,
 ">>>",
 "",
 "CHECK: required structure and section order for this exact mode, reference tag syntax, alignment header exactness, forbidden punctuation (em/en dash where banned), [fa] vs [Persian], dialogue word budget, timestamp on [Shot 1], filler or praise adjectives, missing technical cues (lens, light direction, camera move, audio layers, timing budget), contradictions with the mode, and anything the model cannot actually do.",
-"critique_fa: 2-4 short Persian sentences naming the concrete defects you found (or confirming it is clean).",
+"critique_fa: 2-4 short " + outLang + " sentences naming the concrete defects you found (or confirming it is clean).",
 "improved_prompt: a complete rewritten prompt in English that fixes every defect. Return the full prompt, not a diff, with no commentary inside it.",
 "",
 "Return JSON only: {\"critique_fa\": string, \"improved_prompt\": string}"

@@ -20,7 +20,7 @@
       --accent: var(--hz-accent); --green: #22c55e; --red: #ef4444; --text: var(--hz-text); --muted: var(--hz-muted);
     }
     * { box-sizing: border-box; }
-    body { font-family: var(--font-en, "Inter", "Vazirmatn", sans-serif); background: var(--bg); color: var(--text); margin: 0; padding: 18px; }
+    body { font-family: var(--hz-font-ui); background: var(--bg); color: var(--text); margin: 0; padding: 18px; }
     .wrap { width: 95%; max-width: 95vw; margin: 0 auto; padding-left: 4px; padding-right: 4px; }
 
     .topbar {
@@ -234,7 +234,7 @@
     .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--hz-accent), var(--hz-accent)); transition: width 0.4s ease; }
     .log-box {
       margin-top: 8px; background: var(--hz-code-bg); border: 1px solid var(--hz-card-2); border-radius: 6px;
-      padding: 8px; font-family: Consolas, monospace; font-size: 11px; color: var(--hz-muted);
+      padding: 8px; font-family: var(--hz-font-mono); font-size: 11px; color: var(--hz-muted);
       max-height: 150px; overflow-y: auto; direction: ltr; text-align: left; white-space: pre-wrap;
     }
     .warn { background: #451a03; color: #fdba74; padding: 10px; border-radius: 6px; margin-top: 10px; font-size: 12px; }
@@ -268,7 +268,7 @@
       transition: width 0.25s ease;
     }
     .upd-logs {
-      direction: ltr; text-align: left; font-family: Consolas, "Courier New", monospace;
+      direction: ltr; text-align: left; font-family: var(--hz-font-mono);
       font-size: 11.5px; line-height: 1.55; background: var(--hz-code-bg);
       border: 1px solid var(--hz-card-2); border-radius: 8px; padding: 8px 10px;
       max-height: 132px; min-height: 74px; overflow-y: auto; color: var(--hz-muted);
@@ -282,7 +282,7 @@
       border-radius: 8px; padding: 10px 12px; max-height: 180px; overflow-y: auto;
     }
     .upd-files {
-      direction: ltr; text-align: left; font-family: Consolas, monospace; font-size: 11.5px;
+      direction: ltr; text-align: left; font-family: var(--hz-font-mono); font-size: 11.5px;
       background: var(--hz-code-bg); border: 1px solid var(--hz-card-2); border-radius: 8px;
       padding: 8px 10px; max-height: 150px; overflow-y: auto; color: var(--hz-text);
     }
@@ -504,7 +504,7 @@
     .lai-file-info .lai-clr:hover { background: var(--hz-card-3); }
     input[type="file"].lai-picked { border-color: var(--hz-ok-border); background: var(--hz-ok-bg); }
     .lai-val-badge {
-      font-family: monospace; font-size: 11px; color: var(--lai-accent, #86efac);
+      font-family: var(--hz-font-mono); font-size: 11px; color: var(--lai-accent, #86efac);
       background: var(--hz-card-3); border: 1px solid var(--hz-border); border-radius: 6px; padding: 1px 6px;
       direction: ltr; min-width: 38px; text-align: center;
     }
@@ -515,7 +515,7 @@
     .lai-mini-prog .mp-track { height: 6px; border-radius: 4px; background: var(--hz-card-3); overflow: hidden; }
     .lai-mini-prog .mp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--hz-accent), var(--hz-accent)); transition: width .35s ease; }
     .lai-mini-prog .mp-logs {
-      display: none; margin-top: 6px; max-height: 110px; overflow: auto; font-family: monospace;
+      display: none; margin-top: 6px; max-height: 110px; overflow: auto; font-family: var(--hz-font-mono);
       font-size: 10.5px; color: var(--hz-muted); white-space: pre-wrap; direction: ltr; text-align: left;
     }
     .lai-mini-prog.err .mp-fill { background: #b91c1c; }
@@ -545,7 +545,7 @@
     .auth-net-row { display: flex; gap: 8px; align-items: stretch; margin-top: 4px; }
     .auth-net-row input {
       flex: 1 1 auto; min-width: 0; background: var(--hz-bg); border: 1px solid var(--hz-border); border-radius: 8px;
-      padding: 8px 10px; color: var(--text); font-family: monospace; font-size: 12px; direction: ltr; text-align: left;
+      padding: 8px 10px; color: var(--text); font-family: var(--hz-font-mono); font-size: 12px; direction: ltr; text-align: left;
     }
     .auth-net-row input:focus { outline: none; border-color: #d97706; }
     .auth-net-hint { font-size: 11px; color: #a8a29e; margin-top: -4px; }
@@ -605,7 +605,7 @@
     .lora-badge { min-width: 38px; text-align: center; font-size: 11px; color: #fff; }
     .lora-info { margin-top: 6px; padding: 6px 8px; border-radius: 8px; background: var(--hz-card-3); border: 1px solid var(--hz-border); font-size: 11px; line-height: 1.7; color: var(--hz-muted); }
     .lora-info span { display: inline-block; margin-left: 8px; }
-    .lora-info-trigger { direction: ltr; font-family: Consolas, monospace; color: var(--hz-text); }
+    .lora-info-trigger { direction: ltr; font-family: var(--hz-font-mono); color: var(--hz-text); }
     .lora-info-link { text-decoration: none; margin-left: 4px; }
     .mask-box { border-right: 3px solid #f43f5e; }
     .out-tile { display: flex; flex-direction: column; gap: 4px; align-items: center; }
@@ -845,7 +845,7 @@
     .pf-out-text {
       width: 100%; min-height: 150px; resize: vertical; padding: 10px;
       background: var(--hz-code-bg); color: var(--hz-text); border: 1px solid var(--border); border-radius: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-family: var(--hz-font-mono);
       font-size: 12.5px; line-height: 1.95; direction: ltr; text-align: left;
     }
     .pf-warn { color: #fbbf24; font-size: 11.5px; margin-top: 6px; line-height: 1.9; }

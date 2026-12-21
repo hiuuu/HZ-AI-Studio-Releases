@@ -472,12 +472,12 @@ html.hz-ad-lock, html.hz-ad-lock body { overflow: hidden; }
 .hz-ad-btn:hover { filter: brightness(1.08); }
 .hz-ad-btn:active { transform: translateY(1px); }
 .hz-ad-btn.hz-ad-copied, .hz-ad-mini.hz-ad-copied { background: #16a34a; border-color: #16a34a; color: #fff; }
-.hz-ad-license { direction: ltr; text-align: left; max-height: 50vh; overflow: auto; margin: 0; padding: 12px 14px; background: var(--hz-code-bg, #0b1220); color: var(--hz-code-text, #dbeafe); border: 1px solid var(--hz-border, #334155); border-radius: 10px; font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace; font-size: 11.5px; line-height: 1.55; white-space: pre; tab-size: 2; }
+.hz-ad-license { direction: ltr; text-align: left; max-height: 50vh; overflow: auto; margin: 0; padding: 12px 14px; background: var(--hz-code-bg, #0b1220); color: var(--hz-code-text, #dbeafe); border: 1px solid var(--hz-border, #334155); border-radius: 10px; font-family: var(--hz-font-mono); font-size: 11.5px; line-height: 1.55; white-space: pre; tab-size: 2; }
 .hz-ad-donate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .hz-ad-wallet { background: var(--hz-card-2, #1e293b); border: 1px solid var(--hz-border, #334155); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
 .hz-ad-net { font-size: 12px; font-weight: bold; color: var(--hz-accent, #38bdf8); background: var(--hz-accent-soft, rgba(56,189,248,.12)); border: 1px solid var(--hz-accent-border, rgba(56,189,248,.35)); border-radius: 20px; padding: 3px 10px; direction: ltr; }
 .hz-ad-qr { background: #fff; border-radius: 10px; padding: 8px; border: 1px solid var(--hz-border, #334155); line-height: 0; }
-.hz-ad-addr { width: 100%; box-sizing: border-box; direction: ltr; text-align: left; font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace; font-size: 11px; line-height: 1.5; background: var(--hz-code-bg, #0b1220); color: var(--hz-code-text, #dbeafe); border: 1px solid var(--hz-border, #334155); border-radius: 8px; padding: 6px 8px; word-break: break-all; user-select: all; -webkit-user-select: all; }
+.hz-ad-addr { width: 100%; box-sizing: border-box; direction: ltr; text-align: left; font-family: var(--hz-font-mono); font-size: 11px; line-height: 1.5; background: var(--hz-code-bg, #0b1220); color: var(--hz-code-text, #dbeafe); border: 1px solid var(--hz-border, #334155); border-radius: 8px; padding: 6px 8px; word-break: break-all; user-select: all; -webkit-user-select: all; }
 .hz-ad-wallet .hz-ad-btn { width: 100%; }
 .hz-ad-note { margin-top: 12px; font-size: 12px; line-height: 1.9; color: var(--hz-text, #e5e7eb); background: rgba(245, 158, 11, .12); border: 1px solid rgba(245, 158, 11, .45); border-radius: 10px; padding: 8px 12px; }
 html[data-hz-mode="light"] .hz-ad-backdrop { background: rgba(15, 23, 42, .42); }
