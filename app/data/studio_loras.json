@@ -1,0 +1,297 @@
+{
+  "schema_version": "2.1",
+  "note": "LoRA catalog grouped by canonical model family (zimage, flux, qwen, h3_image, minimax_h3, wan, seedance, ltx). Frontend resolves the workflow family strictly from wf.key/wf.label and NEVER falls back to all LoRAs. Flat array + per-item group/model/models is still accepted for backward compatibility. Edit this JSON manually; no UI form is needed.",
+  "groups": [
+    {
+      "id": "zimage",
+      "label_fa": "Z-Image",
+      "media_type": "image"
+    },
+    {
+      "id": "flux",
+      "label_fa": "Flux 2 / Krea",
+      "media_type": "image"
+    },
+    {
+      "id": "qwen",
+      "label_fa": "Qwen Image 2511",
+      "media_type": "image"
+    },
+    {
+      "id": "h3_image",
+      "label_fa": "MiniMax H3-Image",
+      "media_type": "image"
+    },
+    {
+      "id": "minimax_h3",
+      "label_fa": "MiniMax H3 Video",
+      "media_type": "video"
+    },
+    {
+      "id": "wan",
+      "label_fa": "Wan Video",
+      "media_type": "video"
+    }
+  ],
+  "loras": {
+    "zimage": [
+      {
+        "id": "zimage_ev_ganin_6_e10",
+        "group": "zimage",
+        "category": "painting",
+        "label_fa": "🎨 نقاشی رئال Ev Ganin",
+        "lora_path": "Ev Ganin 6_E10.safetensors",
+        "trigger": "ev ganin style",
+        "default_strength": 0.8
+      },
+      {
+        "id": "zimage_maid_marian_disney_v2",
+        "group": "zimage",
+        "category": "animation",
+        "label_fa": "🏰 انیمیشن دیزنی کلاسیک",
+        "lora_path": "MaidMarianDisney_ZIT_v2.safetensors",
+        "trigger": "classic disney animation",
+        "default_strength": 0.8
+      },
+      {
+        "id": "zimage_cute_3d_goofy",
+        "group": "zimage",
+        "category": "character_3d",
+        "label_fa": "🧸 کاراکتر ۳بعدی بامزه",
+        "lora_path": "CUTE_3D_zit_goofy.safetensors",
+        "trigger": "cute 3d character",
+        "default_strength": 0.75
+      }
+    ],
+    "flux": [
+      {
+        "id": "flux_krea_stickman_wza_c1",
+        "group": "flux_krea",
+        "category": "minimal",
+        "label_fa": "✏️ استیکمن مینیمال",
+        "lora_path": "stickman_wza_c1-st6000.safetensors",
+        "trigger": "minimal stickman",
+        "default_strength": 0.8
+      },
+      {
+        "id": "flux_krea_snoopy",
+        "group": "flux_krea",
+        "category": "comic",
+        "label_fa": "🐶 استایل کمیک اسنوپی",
+        "lora_path": "Snoopy.safetensors",
+        "trigger": "snoopy comic style",
+        "default_strength": 0.75
+      },
+      {
+        "id": "flux_krea_hollywood_scifi",
+        "group": "flux_krea",
+        "category": "cinematic",
+        "label_fa": "🎬 سینمایی علمی‌تخیلی هالیوودی",
+        "lora_path": "flux-lora-超写实硬核美式科幻电影大片风格渲染.safetensors",
+        "trigger": "hardcore hollywood sci-fi cinematic render",
+        "default_strength": 0.7
+      }
+    ],
+    "qwen": [
+      {
+        "id": "qwen2511_clothes_change",
+        "group": "qwen2511",
+        "category": "fashion",
+        "label_fa": "👗 تغییر لباس دقیق",
+        "lora_path": "clothes_change_2511.safetensors",
+        "trigger": "accurate clothes change",
+        "default_strength": 0.85
+      },
+      {
+        "id": "qwen2511_turnaround_sheet_v3",
+        "group": "qwen2511",
+        "category": "character_sheet",
+        "label_fa": "📐 کاراکترشیت چندزاویه",
+        "lora_path": "character_turnaround_sheet_v3_qwen_image_edit_2511_000000400.safetensors",
+        "trigger": "character turnaround sheet",
+        "default_strength": 0.8
+      },
+      {
+        "id": "qwen2511_minecraft_style_v1",
+        "group": "qwen2511",
+        "category": "game_style",
+        "label_fa": "🟩 استایل ماینکرفت",
+        "lora_path": "qwen-image_Minecraft_Style_LoRA_V1.safetensors",
+        "trigger": "minecraft style",
+        "default_strength": 0.75
+      }
+    ],
+    "h3_image": [
+      {
+        "id": "h3image_ev_ganin_6_e10",
+        "group": "h3image",
+        "category": "painting",
+        "label_fa": "🎨 نقاشی رئال Ev Ganin",
+        "lora_path": "Ev Ganin 6_E10.safetensors",
+        "trigger": "ev ganin style",
+        "default_strength": 0.8,
+        "placeholder": true
+      },
+      {
+        "id": "h3image_maid_marian_disney_v2",
+        "group": "h3image",
+        "category": "animation",
+        "label_fa": "🏰 انیمیشن دیزنی کلاسیک",
+        "lora_path": "MaidMarianDisney_ZIT_v2.safetensors",
+        "trigger": "classic disney animation",
+        "default_strength": 0.8,
+        "placeholder": true
+      },
+      {
+        "id": "h3image_cute_3d_goofy",
+        "group": "h3image",
+        "category": "character_3d",
+        "label_fa": "🧸 کاراکتر ۳بعدی بامزه",
+        "lora_path": "CUTE_3D_zit_goofy.safetensors",
+        "trigger": "cute 3d character",
+        "default_strength": 0.75,
+        "placeholder": true
+      }
+    ],
+    "minimax_h3": [
+      {
+        "id": "minimax_h3_combat_base_v2",
+        "group": "minimax_h3",
+        "model": "minimax_h3",
+        "category": "combat",
+        "label_fa": "⚔️ Combat Base V2",
+        "lora_path": "Combat_Base_V2.safetensors",
+        "lora_name": "Combat_Base_V2.safetensors",
+        "trigger": "prfin1, prfight2",
+        "trigger_word": "prfin1, prfight2",
+        "default_strength": 0.6,
+        "default_weight": 0.6,
+        "recommended_range": "0.5 – 0.65",
+        "note": "Base Model: B25-49 Hybrid | بهترین ترکیب: همراه با Motion Continuity Repair V2 برای چرخش‌های سریع و کمبوهای پیچیده"
+      },
+      {
+        "id": "minimax_h3_motion_continuity_repair",
+        "group": "minimax_h3",
+        "model": "minimax_h3",
+        "category": "motion",
+        "label_fa": "🔄 Motion Continuity Repair",
+        "lora_path": "Motion_Continuity_Repair.safetensors",
+        "lora_name": "Motion_Continuity_Repair.safetensors",
+        "trigger": "",
+        "trigger_word": "",
+        "default_strength": 0.9,
+        "default_weight": 0.9,
+        "recommended_range": "0.9 (تکی) | 0.5 – 0.7 (با Combat LoRA)",
+        "note": "تکی: حدود 0.9 | در ترکیب با Combat LoRA: در Stage 1 حدود 0.5 تا 0.7 پیشنهاد می‌شود"
+      },
+      {
+        "id": "minimax_h3_weapon_combat_v1",
+        "group": "minimax_h3",
+        "model": "minimax_h3",
+        "category": "weapon",
+        "label_fa": "🗡️ Weapon Combat V1",
+        "lora_path": "Weapon_Combat_V1.safetensors",
+        "lora_name": "Weapon_Combat_V1.safetensors",
+        "trigger": "BUNNY",
+        "trigger_word": "BUNNY",
+        "default_strength": 0.8,
+        "default_weight": 0.8,
+        "recommended_range": "0.7 – 0.9 (تا 1.0)",
+        "note": "شروع از 0.7–0.9؛ برای اکشن قوی‌تر تا 1.0 قابل افزایش است (وزن بالاتر ممکن است تمایل به چرخش کاراکتر را کمی بیشتر کند)"
+      },
+      {
+        "id": "minimax_h3_fight_flow",
+        "group": "minimax_h3",
+        "model": "minimax_h3",
+        "category": "combat",
+        "label_fa": "🥊 H3 Fight Flow",
+        "lora_path": "H3_Fight_Flow.safetensors",
+        "lora_name": "H3_Fight_Flow.safetensors",
+        "trigger": "Unarmed combat interaction, Melee weapon interaction, Gun-fu interaction",
+        "trigger_word": "Unarmed combat interaction, Melee weapon interaction, Gun-fu interaction",
+        "default_strength": 0.65,
+        "default_weight": 0.65,
+        "recommended_range": "0.65 (Pass 1) / 0.25 (Pass 2)",
+        "note": "تست‌شده روی وزن 0.65 در پاس اول و 0.25 در پاس دوم"
+      },
+      {
+        "id": "minimax_h3_crown_vfx_highspeed_combat_boost",
+        "group": "minimax_h3",
+        "model": "minimax_h3",
+        "category": "vfx",
+        "label_fa": "✨ CROWN VFX & High-Speed Combat Boost",
+        "lora_path": "CROWN_VFX_HighSpeed_Combat_Boost.safetensors",
+        "lora_name": "CROWN_VFX_HighSpeed_Combat_Boost.safetensors",
+        "trigger": "crown_vfx_combat",
+        "trigger_word": "crown_vfx_combat",
+        "default_strength": 1.35,
+        "default_weight": 1.35,
+        "recommended_range": "1.20 – 1.50",
+        "note": "وزن بالا پیشنهاد می‌شود (1.20 تا 1.50)"
+      },
+      {
+        "id": "minimax_h3_reframe_video_inpainting",
+        "group": "minimax_h3",
+        "model": "minimax_h3",
+        "category": "inpainting",
+        "label_fa": "🖼️ MiniMax-H3 ReFrame Video Inpainting",
+        "lora_path": "MiniMax-H3-ReFrame-VideoInpainting-LoRA.safetensors",
+        "lora_name": "MiniMax-H3-ReFrame-VideoInpainting-LoRA.safetensors",
+        "trigger": "",
+        "trigger_word": "",
+        "default_strength": 1.0,
+        "default_weight": 1.0,
+        "recommended_range": "0.8 – 1.0",
+        "note": "بازکادربندی و Video Inpainting اختصاصی MiniMax H3",
+        "url": "https://huggingface.co/VoidEclipseAI/MiniMax-H3-ReFrame-VideoInpainting-LoRA"
+      },
+      {
+        "id": "minimax_h3_mysticxxx_mmh3_v5",
+        "group": "minimax_h3",
+        "model": "minimax_h3",
+        "category": "nsfw",
+        "label_fa": "🔞 MysticXXX MMH3-V5 (NSFW)",
+        "lora_path": "MysticXXX_MMH3-V5.safetensors",
+        "lora_name": "MysticXXX_MMH3-V5.safetensors",
+        "trigger": "",
+        "trigger_word": "",
+        "default_strength": 0.8,
+        "default_weight": 0.8,
+        "recommended_range": "0.7 – 0.9",
+        "note": "NSFW — MiniMax H3 V5",
+        "url": "https://civarchive.com/models/2856467?modelVersionId=3416478"
+      },
+      {
+        "id": "minimax_h3_realisticppl",
+        "group": "minimax_h3",
+        "model": "minimax_h3",
+        "category": "realism",
+        "label_fa": "📷 Realisticppl (Realism / Remove AI Feel)",
+        "lora_path": "Realisticppl.safetensors",
+        "lora_name": "Realisticppl.safetensors",
+        "trigger": "",
+        "trigger_word": "",
+        "default_strength": 0.75,
+        "default_weight": 0.75,
+        "recommended_range": "0.6 – 0.85",
+        "note": "افزایش واقع‌گرایی چهره و کاراکتر و حذف حالت مصنوعی AI",
+        "url": "https://civitai.red/models/3030636/realisticppl?modelVersionId=3442785"
+      },
+      {
+        "id": "minimax_h3_crown_perfect_hands_eyes_anatomy",
+        "group": "minimax_h3",
+        "model": "minimax_h3",
+        "category": "anatomy",
+        "label_fa": "🖐️ CROWN Perfect 5-Finger Hands, Eye Catchlights & Anatomy",
+        "lora_path": "CROWN_Perfect_Hands_Eyes_Anatomy.safetensors",
+        "lora_name": "CROWN_Perfect_Hands_Eyes_Anatomy.safetensors",
+        "trigger": "crown_perfect_hands_eyes",
+        "trigger_word": "crown_perfect_hands_eyes",
+        "default_strength": 0.75,
+        "default_weight": 0.75,
+        "recommended_range": "0.70 – 0.80",
+        "note": "بهبود ۵ انگشت دست، برق چشم و آناتومی (به تنهایی روی 0.75 بدون LoRA اضافه بسیار عالی عمل می‌کند)"
+      }
+    ]
+  }
+}

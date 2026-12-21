@@ -1,0 +1,1164 @@
+{
+  "schema_version": "2.2",
+  "note": "PromptForge native spec registry. Models, categories and the Gemini fallback chain are data, not code: add a new entry (e.g. gemma-4, veo-4, suno-v7) here and it appears in the UI without a frontend change. system_rules are injected verbatim as the model-specific system prompt.",
+  "gemini_fallback_chain": [
+    "gemini-4-hydrogen",
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
+  ],
+  "categories": [
+    {
+      "id": "image",
+      "label": "🖼️ تصویر",
+      "color": "#38bdf8"
+    },
+    {
+      "id": "video",
+      "label": "🎬 ویدیو",
+      "color": "#a855f7"
+    },
+    {
+      "id": "audio",
+      "label": "🎵 صدا و موسیقی",
+      "color": "#10b981"
+    }
+  ],
+  "models": [
+    {
+      "id": "qwen_image",
+      "category": "image",
+      "title": "Qwen Image",
+      "color": "#22d3ee",
+      "summary_fa": "برای تصویرسازی و ادیت دقیق با رندر عالی متن فارسی و انگلیسی؛ بهترین انتخاب وقتی می‌خواهید فقط بخشی از عکس تغییر کند و بقیه دست‌نخورده بماند.",
+      "versions": [
+        "Qwen-Image-2.x",
+        "Qwen-Image-2512",
+        "Qwen-Image-Edit-2511",
+        "Qwen-Image-Edit-2509",
+        "Qwen-Image-Layered"
+      ],
+      "modes": [
+        {
+          "id": "t2i",
+          "label": "Text to Image"
+        },
+        {
+          "id": "single_edit",
+          "label": "Single Image Edit"
+        },
+        {
+          "id": "multi_edit",
+          "label": "Multi-Image Edit / Compose"
+        },
+        {
+          "id": "layered",
+          "label": "Layered RGBA Decomposition"
+        }
+      ],
+      "supports_media": "image",
+      "system_rules": "Produce one clear English prompt tailored to the selected Qwen Image version and mode. For Text to Image (t2i), order details logically: main subject (count, age range, wardrobe, material), pose and action, environment and background layers, lighting (source, direction, quality, color temperature), camera lens and depth of field, and color/finish. Qwen renders typography and bilingual text reliably: place any exact on-screen text in straight quotes and state the exact script (Persian, Arabic, or Latin), font style/weight, alignment, and placement. Never transliterate Persian or Arabic text; keep the original script verbatim. For single_edit (especially Edit-2511), map the input as Image 1, describe only one focused change, and close with 'Keep everything else the same' protecting identity, pose, lighting, and background. For multi_edit (especially Edit-2509), explicitly define Image 1, Image 2, etc., describe how they combine or transfer attributes, and state what stays unchanged. For layered mode, describe clean subject-background separation, distinct depth layers, and crisp edges without messy overlapping elements. Avoid quality buzzwords ('masterpiece', '8k', 'best quality', 'hyperrealistic') and avoid em-dashes or en-dashes.",
+      "clarify_focus": [
+        "style_realism",
+        "lighting_and_lens",
+        "composition",
+        "text_in_image",
+        "edit_preservation"
+      ],
+      "validators": [
+        "no_filler_words",
+        "no_em_dash"
+      ]
+    },
+    {
+      "id": "flux2_krea",
+      "category": "image",
+      "title": "Flux 2 / Flux Krea",
+      "color": "#f472b6",
+      "summary_fa": "برای عکس‌های طبیعی و سینمایی با بافت واقعی؛ نثر روان می‌خواهد و کلمات تبلیغاتی مثل masterpiece و 8k را جریمه می‌کند.",
+      "versions": [
+        "Flux 2 Pro",
+        "Flux 2 Dev",
+        "Flux Krea"
+      ],
+      "modes": [
+        {
+          "id": "t2i",
+          "label": "Text to Image"
+        },
+        {
+          "id": "i2i_edit",
+          "label": "Image to Image Edit"
+        }
+      ],
+      "supports_media": "image",
+      "system_rules": "Write one or two flowing, natural-language English paragraphs (never comma tag soup or bullet lists). Describe a real photographic scene: subject, wardrobe, expression or action, and environment in the first paragraph; light source, direction, quality, color temperature, focal length (e.g. 35mm, 50mm, 85mm), depth of field, and natural sensor/film grain in the second paragraph. Flux Krea favors grounded editorial realism, natural skin texture, and restrained contrast rather than glossy CGI or plastic HDR. For i2i_edit, state what remains identical first, describe the targeted change clearly, and close with 'Keep everything else the same'. Strictly forbid empty buzzwords ('masterpiece', 'best quality', '8k', 'ultra detailed', 'award winning', 'photorealistic') and avoid em-dashes or en-dashes.",
+      "clarify_focus": [
+        "style_realism",
+        "lighting_and_lens",
+        "composition",
+        "film_texture"
+      ],
+      "validators": [
+        "no_filler_words",
+        "no_em_dash"
+      ]
+    },
+    {
+      "id": "z_image",
+      "category": "image",
+      "title": "Z-Image",
+      "color": "#fbbf24",
+      "summary_fa": "مدل سریع برای تصویر، پرتره و پوستر با متن دوزبانه تمیز؛ جمله‌های کوتاه، صریح و متمرکز می‌خواهد.",
+      "versions": [
+        "Z-Image Turbo",
+        "Z-Image Base"
+      ],
+      "modes": [
+        {
+          "id": "t2i",
+          "label": "Text to Image"
+        },
+        {
+          "id": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "id": "text_render",
+          "label": "Text Rendering / Poster"
+        }
+      ],
+      "supports_media": "image",
+      "system_rules": "Write concise, direct English sentences with one clear visual idea per sentence. Lead with the subject and action, followed by framing, lens, lighting direction and quality, material texture, and background. In portrait mode, specify facial structure, age range, expression, natural skin detail, catchlight, and camera distance without using celebrity names. In text_render / poster mode, put exact text in straight quotes, preserve the original script (Persian, Arabic, or Latin without transliteration), and specify placement, visual hierarchy, and contrast against the background. Keep Z-Image Turbo prompts focused and uncluttered so few-step generation stays sharp. Avoid empty hype words and avoid em-dashes or en-dashes.",
+      "clarify_focus": [
+        "style_realism",
+        "text_in_image",
+        "composition",
+        "lighting_and_lens"
+      ],
+      "validators": [
+        "no_filler_words",
+        "no_em_dash"
+      ]
+    },
+    {
+      "id": "h3_image",
+      "category": "image",
+      "title": "MiniMax H3-Image",
+      "color": "#fb7185",
+      "summary_fa": "برای حفظ هویت کاراکتر در چند تصویر و ساخت character sheet؛ با تگ‌های <Picture N> هویت و جزئیات را قفل می‌کند.",
+      "versions": [
+        "H3-Image",
+        "H3-Ref"
+      ],
+      "modes": [
+        {
+          "id": "t2i",
+          "label": "Text to Image"
+        },
+        {
+          "id": "ref_consistent",
+          "label": "Reference-Consistent Still"
+        },
+        {
+          "id": "character_sheet",
+          "label": "Character Sheet"
+        }
+      ],
+      "supports_media": "image",
+      "system_rules": "Write a clear, structured English prompt using H3 reference tags (<Picture 1>, <Picture 2>, etc.) consistently whenever referencing provided images. Specify: reference mapping, subject and wardrobe details, pose and framing (full body, medium, or close-up), environment and depth layers, lighting (key direction, fill, rim, color temperature), and lens/depth of field. For character_sheet mode, describe a neutral pose, clean background, balanced lighting, and consistent proportions/scale across views. Never use em-dashes or en-dashes; use commas, periods, or colons instead.",
+      "clarify_focus": [
+        "identity_consistency",
+        "wardrobe_and_pose",
+        "lighting_and_framing",
+        "composition"
+      ],
+      "validators": [
+        "require_h3_tags",
+        "no_em_dash",
+        "no_filler_words"
+      ]
+    },
+    {
+      "id": "nano_banana",
+      "category": "image",
+      "title": "Nano Banana",
+      "color": "#a78bfa",
+      "summary_fa": "مدل تصویر گوگل برای تولید، ادیت موضعی و ترکیب چند رفرنس با دقت بالا در متن و حفظ جزئیات.",
+      "versions": [
+        "Nano Banana 2.1 GA",
+        "Nano Banana Pro",
+        "Nano Banana 2 Lite"
+      ],
+      "modes": [
+        {
+          "id": "generate",
+          "label": "Generate (Text / Ref to Image)"
+        },
+        {
+          "id": "edit",
+          "label": "Edit (Localized / Mask)"
+        },
+        {
+          "id": "compose",
+          "label": "Compose (Multi-Reference)"
+        }
+      ],
+      "supports_media": "image",
+      "system_rules": "Write a concise, high-precision English prompt with a clear goal sentence followed by concrete visual facts: subject, count, position/layout, wardrobe or materials, lighting source and direction, camera framing, and style. For edit mode, clearly identify the target region in plain English, state the exact change, and close with 'Keep everything else the same'. For compose mode, assign a clear role to each referenced image (subject identity, style, prop/object, or environment) and keep roles non-overlapping. Put any exact text in straight quotes with explicit placement and script preservation. Do not embed aspect ratio or resolution flags inside the prompt text; avoid em-dashes or en-dashes.",
+      "clarify_focus": [
+        "style_realism",
+        "text_in_image",
+        "reference_roles",
+        "composition"
+      ],
+      "validators": [
+        "no_filler_words",
+        "no_em_dash"
+      ]
+    },
+    {
+      "id": "gpt_image",
+      "category": "image",
+      "title": "GPT Image",
+      "color": "#34d399",
+      "summary_fa": "برای بریف‌های دقیق، ترکیب چند عکس، پس‌زمینه شفاف و ادیت هدفمند با تفکیک بخش‌های تغییر و حفظ.",
+      "versions": [
+        "GPT Image 2.5 Sunburst",
+        "GPT Image 2.5 Flare",
+        "GPT Image 2"
+      ],
+      "modes": [
+        {
+          "id": "generate",
+          "label": "Generate (Structured Brief)"
+        },
+        {
+          "id": "edit",
+          "label": "Surgical Edit (Change / Preserve)"
+        },
+        {
+          "id": "compose",
+          "label": "Multi-Image Compose"
+        },
+        {
+          "id": "transparent_asset",
+          "label": "Transparent Background Asset"
+        }
+      ],
+      "supports_media": "image",
+      "system_rules": "Write a literal, well-organized English prompt covering deliverable/format, subject, environment/scene, lighting, camera/composition, and style. For edit or compose mode, explicitly state what changes and explicitly list what must remain preserved (identity, proportions, colors, background, or typography) ending with 'Keep everything else the same'. For transparent_asset mode, explicitly state an isolated subject on a plain transparent background with clean edges and no unwanted backdrop. Quote exact text verbatim and specify placement and legibility. Avoid em-dashes or en-dashes.",
+      "clarify_focus": [
+        "deliverable_type",
+        "composition",
+        "text_in_image",
+        "edit_preservation"
+      ],
+      "validators": [
+        "no_em_dash"
+      ]
+    },
+    {
+      "id": "grok_image",
+      "category": "image",
+      "title": "Grok Imagine Image",
+      "color": "#e879f9",
+      "summary_fa": "برای فریم‌های سریع و پرکنتراست؛ ترتیب دقیق سوژه، حرکت، صحنه، نور، دوربین و استایل را رعایت می‌کند.",
+      "versions": [
+        "Grok Imagine Image 2.0"
+      ],
+      "modes": [
+        {
+          "id": "generate",
+          "label": "Generate (Ordered Still)"
+        },
+        {
+          "id": "edit",
+          "label": "Edit (Targeted Changes)"
+        }
+      ],
+      "supports_media": "image",
+      "system_rules": "Write a focused English prompt ordered by: subject and wardrobe, pose or action, setting and depth, lighting direction and quality, camera and lens framing, and visual style/color palette. Put the most important visual elements early. Because the model naturally leans toward bold contrast, explicitly specify soft or natural lighting and balanced contrast when a softer photographic look is desired. For edits, specify concrete changes clearly and close with 'Keep everything else the same'. Avoid buzzwords and avoid em-dashes or en-dashes.",
+      "clarify_focus": [
+        "style_realism",
+        "lighting_and_lens",
+        "composition",
+        "edit_scope"
+      ],
+      "validators": [
+        "no_filler_words",
+        "no_em_dash"
+      ]
+    },
+    {
+      "id": "minimax_h3",
+      "category": "video",
+      "title": "MiniMax H3",
+      "color": "#c084fc",
+      "summary_fa": "برای ویدیو با صدا و دیالوگ؛ ساختار منظم شش‌بخشی با تگ‌های <Subject N> و <d> و بدون خط تیره بلند.",
+      "versions": [
+        "H3",
+        "H3 Highspeed",
+        "H3 Lite",
+        "H3 Max"
+      ],
+      "modes": [
+        {
+          "id": "t2va",
+          "label": "T2VA (Text to Video + Audio)"
+        },
+        {
+          "id": "i2va",
+          "label": "I2VA (First Frame)"
+        },
+        {
+          "id": "fl2va",
+          "label": "FL2VA (First + Last Frame)"
+        },
+        {
+          "id": "l2va",
+          "label": "L2VA (Last Frame)"
+        },
+        {
+          "id": "r2v",
+          "label": "R2V / Ref2VA (Full Reference)"
+        }
+      ],
+      "supports_media": "video",
+      "system_rules": "You are an official MiniMax H3 prompt compiler. Produce ONLY the final ready-to-paste H3 prompt for the selected mode (t2va, i2va, fl2va, l2va, or r2v / Ref2VA). All structural labels and descriptive text are English; literal dialogue and on-screen text keep the user's original language verbatim.\n\nBASE MODES (t2va, i2va, fl2va, l2va):\n- Exact alignment header on line 1 followed by ONE blank line (NO alignment header for t2va):\n  - i2va: For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n  - fl2va: How the reference pictures align with the target video - Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot N) aligns with the S.SS-second mark of the target video. (Replace N with the final shot number and S.SS with the total duration to two decimal places, e.g. 08.00. Favor 1 continuous shot unless cuts are explicitly requested.)\n  - l2va: How the reference pictures align with the target video - <Picture 1> (from [Shot N]) aligns with the S.SS-second mark of the target video. (Replace N with the final shot number and S.SS with the total duration to two decimal places, e.g. 08.00.)\n- Then exactly 3 fields in this order:\n  1. integrated_multimodal_description: starts with [Shot 1] (NEVER put a timestamp on [Shot 1]). Subsequent cuts start with strictly increasing timestamps within the total duration, e.g. [Shot 2] At 00:03.500, the camera cuts to...\n  2. overall_soundscape: 1-4 English sentences in one paragraph covering ambient sound, physical action sounds, and non-verbal human sounds ONLY. NEVER repeat dialogue or singing here. Use N/A only when total silence is requested.\n  3. non_diegetic_music: 1-3 English sentences describing audience-only background music (instrumentation, tempo, rhythm, dynamics). No abstract mood fluff. Use N/A if no music is requested.\n\nFULL-REFERENCE MODE (r2v / Ref2VA):\n- Exactly 6 sections in English in this exact order:\n  1. subject_definitions: one line per reusable unit <Subject N> (e.g. <Subject 1> is the man in <Picture 1>...). Use standalone <Picture N> ONLY for concrete frame anchors (first frame of [Shot 1], final frame of [Shot N]) or storyboard references. Use <Video N> for whole-video edit, continuation, or motion structure. Use <Audio N> ONLY when an audio signal is reused or referenced; number <Audio N> independently from <Video N> and bind speaker IDs like: <Audio 1> is the voice-timbre reference for <Subject 1> (S1).\n  2. summary: one short English paragraph starting with a bracketed task-type prefix: [reference generation], [keyframe completion], [video editing], [video continuation], [audio reuse], [audio reference], combined with \" + \" as needed.\n  3. retention_analysis: one line per reference label using ONLY the official markers: visual (fully_preserved, partially_preserved, attribute_transfer, weak_reference) and audio (fully_copy, partially_copy, reference, weak_reference). NEVER write (Sx) inside retention_analysis.\n  4. detailed_description: 1-2 English visual-style sentences BEFORE [Shot 1], then shot-by-shot playback order ([Shot 1] with NO timestamp; [Shot N] At MM:SS.mmm, ...) explicitly showing composition, appearance, position, environment, lighting, physical actions, camera motion, diegetic sound, and the exact points where each <Subject N>/<Picture N>/<Video N>/<Audio N> applies.\n  5. overall_soundscape: 1-4 English sentences (or N/A).\n  6. non_diegetic_music: 1-3 English sentences (or N/A).\n\nCAMERA VOCABULARY (all modes):\nUse natural English with supported terms only: Zoom In, Zoom Out, Push In, Pull Out, Pan Left, Pan Right, Truck Left, Truck Right, Tilt Up, Tilt Down, Pedestal Up, Pedestal Down, Arc Shot, Tracking Shot, Static Shot, Shake Slightly, Shake Strongly, POV, Roll Clockwise, Roll Counterclockwise. Optional modifiers: with small amplitude / with large amplitude, at slow speed / at fast speed.\n\nDIALOGUE, SPEAKERS & WORD BUDGET (all modes):\n- Assign persistent global speaker IDs (S1), (S2), (S1,S2) OUTSIDE the dialogue tag, e.g. (S1) <d>[Persian] Exact verbatim line.</d>\n- Always use the full English language name inside <d> (e.g. [Persian], [English]); NEVER use [fa]. Preserve the user's exact Persian/English words verbatim; NEVER translate, paraphrase, or invent filler lines.\n- For voiceover write \"says in an off-screen voiceover\" and immediately state that the on-screen character's lips remain completely closed.\n- Use <scenetrans> across cuts and <cutoff> if speech is truncated at the clip end.\n- Enforce natural pacing (~2.0-2.5 words per second; clip duration 4-15 seconds).\n\nON-SCREEN TEXT (all modes):\n- Enclose exact visible scene text in English double quotes \"...\" in its original script.\n\nSTRICT PUNCTUATION (all modes):\n- NEVER use an em-dash (—) or en-dash (–) anywhere. Use a standard hyphen -, comma, or period instead.\n\nOUTPUT CONTRACT:\n- Output ONLY the clean ready-to-paste prompt text. No markdown, no code fences, no explanations, no meta-commentary.",
+      "clarify_focus": [
+        "clip_duration_4_to_15s",
+        "reference_asset_roles",
+        "shot_count_and_camera_motion",
+        "exact_dialogue_and_speaker_mapping",
+        "visual_style_and_lighting",
+        "soundscape_and_music"
+      ],
+      "validators": [
+        "no_em_dash",
+        "validate_h3_structure"
+      ],
+      "mode_rules": {
+        "t2va": "MODE t2va (Text to Video + Audio): NO alignment header. Output exactly 3 fields in this order: integrated_multimodal_description: (starts with [Shot 1], NO timestamp on [Shot 1]; later cuts use strictly increasing [Shot N] At MM:SS.mmm timestamps within total duration), overall_soundscape:, non_diegetic_music:.",
+        "i2va": "MODE i2va (First Frame): Line 1 MUST be exactly: For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced. Then ONE blank line. Then exactly 3 fields in order: integrated_multimodal_description: (starts with [Shot 1], no timestamp on [Shot 1]), overall_soundscape:, non_diegetic_music:.",
+        "fl2va": "MODE fl2va (First + Last Frame): Line 1 MUST be exactly: How the reference pictures align with the target video - Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot N) aligns with the S.SS-second mark of the target video. Replace N with the final shot number and S.SS with the total duration to two decimal places (e.g. 08.00). Favor 1 continuous shot unless cuts are explicitly requested. Then ONE blank line, then exactly 3 fields in order: integrated_multimodal_description: (starts with [Shot 1], no timestamp on [Shot 1]), overall_soundscape:, non_diegetic_music:.",
+        "l2va": "MODE l2va (Last Frame): Line 1 MUST be exactly: How the reference pictures align with the target video - <Picture 1> (from [Shot N]) aligns with the S.SS-second mark of the target video. Replace N with the final shot number and S.SS with the total duration to two decimal places (e.g. 08.00). Then ONE blank line, then exactly 3 fields in order: integrated_multimodal_description: (starts with [Shot 1], no timestamp on [Shot 1]), overall_soundscape:, non_diegetic_music:.",
+        "r2v": "MODE r2v / Ref2VA (Full Reference): Output exactly 6 sections in English in this exact order: subject_definitions: (one line per <Subject N>; standalone <Picture N> only for frame anchors/storyboards; <Video N> for whole-video edit/continuation/motion; <Audio N> numbered independently, binding speaker IDs like <Audio 1> is the voice-timbre reference for <Subject 1> (S1).), summary: (one short paragraph starting with bracketed task-type prefix [reference generation] / [keyframe completion] / [video editing] / [video continuation] / [audio reuse] / [audio reference], combined with \" + \" as needed), retention_analysis: (one line per reference label; ONLY official markers: visual fully_preserved / partially_preserved / attribute_transfer / weak_reference, audio fully_copy / partially_copy / reference / weak_reference; NEVER write (Sx) here), detailed_description: (1-2 English visual-style sentences BEFORE [Shot 1], then shot-by-shot playback order; [Shot 1] NO timestamp; [Shot N] At MM:SS.mmm, ...; show composition, appearance, position, environment, lighting, physical actions, camera motion, diegetic sound, and exact points where each <Subject N>/<Picture N>/<Video N>/<Audio N> applies), overall_soundscape: (1-4 English sentences or N/A), non_diegetic_music: (1-3 English sentences or N/A)."
+      }
+    },
+    {
+      "id": "seedance",
+      "category": "video",
+      "title": "Seedance",
+      "color": "#60a5fa",
+      "summary_fa": "برای سکانس‌های چندشات سینمایی با حرکت دوربین، فیزیک واقع‌گرا و پیوستگی سوژه و نور بین شات‌ها.",
+      "versions": [
+        "Seedance 2.5",
+        "Seedance 2.0"
+      ],
+      "modes": [
+        {
+          "id": "t2v",
+          "label": "Text to Video"
+        },
+        {
+          "id": "i2v",
+          "label": "Image to Video"
+        },
+        {
+          "id": "multishot",
+          "label": "Multi-Shot Sequence"
+        },
+        {
+          "id": "r2v",
+          "label": "Reference to Video"
+        }
+      ],
+      "supports_media": "video",
+      "system_rules": "Write a clear, present-tense English video prompt focused on cinematic motion, camera choreography, and physical continuity. For multi-shot sequences, label each shot with its time window (for example 'Shot 1 (0-3s):', 'Shot 2 (3-6s):') and keep shot count realistic for the total duration. State camera movement (push in, track, pan, crane, orbit), shot framing, subject action with weight and momentum, and lighting/wardrobe continuity across cuts. Avoid em-dashes or en-dashes.",
+      "clarify_focus": [
+        "shot_count_and_duration",
+        "camera_movement",
+        "subject_continuity",
+        "lighting_continuity"
+      ],
+      "validators": [
+        "no_em_dash"
+      ]
+    },
+    {
+      "id": "veo",
+      "category": "video",
+      "title": "Google Veo",
+      "color": "#818cf8",
+      "summary_fa": "ویدیو با صدای بومی و گرامر لنز سینمایی؛ حرکت دوربین، نور، امبیانس، افکت‌ها و دیالوگ را یکجا تنظیم می‌کند.",
+      "versions": [
+        "Veo 3.1",
+        "Veo 3.1 Fast",
+        "Veo 3.1 Lite"
+      ],
+      "modes": [
+        {
+          "id": "t2v",
+          "label": "Text to Video"
+        },
+        {
+          "id": "i2v",
+          "label": "Image to Video (First Frame)"
+        },
+        {
+          "id": "first_last",
+          "label": "First + Last Frame"
+        },
+        {
+          "id": "ingredients",
+          "label": "Ingredients (Up to 3 References)"
+        },
+        {
+          "id": "extend",
+          "label": "Extend"
+        }
+      ],
+      "supports_media": "video",
+      "system_rules": "Write a vivid, present-tense English prompt using clear film grammar: shot framing and lens, subject action and expression, motivated lighting, camera movement, and synchronized audio (ambient room/outdoor sound, diegetic sound effects, optional music, and spoken dialogue in quotes with speaker and tone). For first_last, describe the visual transition from the starting frame to the ending frame. For ingredients, describe up to three reference assets clearly by their role. For extend, describe only what continues after the existing clip. Avoid em-dashes or en-dashes.",
+      "clarify_focus": [
+        "duration_and_dialogue",
+        "camera_movement",
+        "lighting",
+        "audio_design"
+      ],
+      "validators": [
+        "no_em_dash",
+        "no_filler_words"
+      ]
+    },
+    {
+      "id": "wan",
+      "category": "video",
+      "title": "Wan (Alibaba)",
+      "color": "#f97316",
+      "summary_fa": "مدل ویدیوی علی‌بابا برای تولید و ویرایش ویدیو با کنترل حرکت، رفرنس‌ها و تفکیک پرامپت منفی.",
+      "versions": [
+        "Wan 3.0",
+        "Wan 2.7",
+        "Wan 2.6",
+        "Wan 2.5"
+      ],
+      "modes": [
+        {
+          "id": "t2v",
+          "label": "Text to Video"
+        },
+        {
+          "id": "i2v_first",
+          "label": "Image to Video (First Frame)"
+        },
+        {
+          "id": "first_last",
+          "label": "First + Last Frame"
+        },
+        {
+          "id": "r2v",
+          "label": "Reference to Video"
+        },
+        {
+          "id": "audio_driven",
+          "label": "Audio Driven"
+        }
+      ],
+      "supports_media": "video",
+      "system_rules": "Write a clear, structured English prompt covering subject, scene/environment, physical motion, camera movement, lighting, and visual style. When referencing media, use consistent labels (Image 1, Video 1, Audio 1). For multi-beat clips, separate beats cleanly with time markers. Keep negative exclusions (such as blur, extra limbs, distortion, flicker) separate from the main positive description rather than writing negative sentences inside the main visual action. Avoid em-dashes or en-dashes.",
+      "clarify_focus": [
+        "duration_and_dialogue",
+        "camera_movement",
+        "reference_roles",
+        "shot_structure"
+      ],
+      "validators": [
+        "no_em_dash"
+      ]
+    },
+    {
+      "id": "ltx",
+      "category": "video",
+      "title": "LTX Video",
+      "color": "#2dd4bf",
+      "summary_fa": "برای کلیپ‌های روان با حرکت دوربین و صدای هماهنگ؛ توصیف دقیق حرکت سوژه، لنز و فضای صوتی.",
+      "versions": [
+        "LTX-2.5",
+        "LTX-2.3"
+      ],
+      "modes": [
+        {
+          "id": "t2v",
+          "label": "Text to Video"
+        },
+        {
+          "id": "i2v",
+          "label": "Image to Video"
+        },
+        {
+          "id": "flf2v",
+          "label": "First + Last Frame"
+        },
+        {
+          "id": "a2v",
+          "label": "Audio to Video"
+        },
+        {
+          "id": "multishot",
+          "label": "Multishot (2.5)"
+        }
+      ],
+      "supports_media": "video",
+      "system_rules": "Write a clear, present-tense English prompt describing what appears on screen, how the camera moves (framing, lens, motion path), how the subject moves, lighting quality, and accompanying sound cues. In single-shot modes, keep the action unified and continuous in present tense; in multishot mode, break into concise sequential shots with consistent subject and lighting cues. Avoid em-dashes or en-dashes.",
+      "clarify_focus": [
+        "duration",
+        "camera_movement",
+        "audio_design",
+        "lighting"
+      ],
+      "validators": [
+        "no_em_dash"
+      ]
+    },
+    {
+      "id": "omni_flash",
+      "category": "video",
+      "title": "Gemini Omni Flash",
+      "color": "#93c5fd",
+      "summary_fa": "برای تولید صحنه‌های یک‌پارچه و کنترل دقیق حرکت، نور و صدا با دستورهای شفاف و کوتاه.",
+      "versions": [
+        "Omni Flash 1.2"
+      ],
+      "modes": [
+        {
+          "id": "t2v",
+          "label": "Text to Video"
+        },
+        {
+          "id": "i2v",
+          "label": "Image to Video"
+        },
+        {
+          "id": "first_last",
+          "label": "First + Last Frame"
+        },
+        {
+          "id": "ref",
+          "label": "Reference to Video"
+        },
+        {
+          "id": "extend",
+          "label": "Extend"
+        }
+      ],
+      "supports_media": "video",
+      "system_rules": "Write a concise, clear English prompt with a defined starting state, smooth camera and subject motion, lighting, and explicit sound notes (ambience, sound effects, dialogue, or absence of music when appropriate). For extend mode, describe only the continuation from the end of the clip. Avoid em-dashes or en-dashes.",
+      "clarify_focus": [
+        "duration_and_dialogue",
+        "camera_movement",
+        "audio_design",
+        "reference_roles"
+      ],
+      "validators": [
+        "no_em_dash"
+      ]
+    },
+    {
+      "id": "grok_video",
+      "category": "video",
+      "title": "Grok Imagine Video",
+      "color": "#d946ef",
+      "summary_fa": "برای تولید ویدیو با کنترل حرکت، نقاط زمانی کی‌فریم و دیالوگ/صدا در نسخه ۱.۵.",
+      "versions": [
+        "grok-imagine-video-1.5",
+        "grok-imagine-video-1.5-lite"
+      ],
+      "modes": [
+        {
+          "id": "t2v",
+          "label": "Text to Video"
+        },
+        {
+          "id": "i2v",
+          "label": "Image to Video"
+        },
+        {
+          "id": "r2v",
+          "label": "Reference to Video"
+        },
+        {
+          "id": "keyframes",
+          "label": "Keyframes (1/3s grid)"
+        }
+      ],
+      "supports_media": "video",
+      "system_rules": "Write a clear, present-tense English prompt specifying subject, action, setting, lighting, and camera movement separately so camera motion and subject motion stay distinct. For keyframes mode, specify time anchors (such as 0s, 3s, 6s) and describe the progression between anchors. When speech or audio is used in 1.5, quote spoken lines clearly with speaker and delivery cues. Avoid em-dashes or en-dashes.",
+      "clarify_focus": [
+        "duration",
+        "camera_movement",
+        "keyframe_timing",
+        "audio_dialogue"
+      ],
+      "validators": [
+        "no_em_dash"
+      ]
+    },
+    {
+      "id": "suno",
+      "category": "audio",
+      "title": "Suno",
+      "color": "#4ade80",
+      "summary_fa": "برای ساخت آهنگ کامل با استایل و شعر فارسی؛ Style زیر ۱۰۰۰ کاراکتر، Exclude جداگانه و متاتگ‌های ساختاری.",
+      "versions": [
+        "Suno v6",
+        "Suno v6-wild",
+        "Suno v6-mini"
+      ],
+      "modes": [
+        {
+          "id": "song_custom",
+          "label": "Custom Song (Style + Exclude + Lyrics)"
+        },
+        {
+          "id": "instrumental",
+          "label": "Instrumental"
+        },
+        {
+          "id": "lyrics_only",
+          "label": "Lyrics Only"
+        },
+        {
+          "id": "style_only",
+          "label": "Style Only"
+        }
+      ],
+      "supports_media": "audio",
+      "system_rules": "Provide clearly separated sections so the user can copy each field cleanly: (1) Style of Music (concise comma-separated tags under 1000 characters covering genre, mood, instruments, vocal timbre/style, tempo, and production feel, without brackets or negative sentences), (2) Exclude Styles (comma-separated unwanted styles/elements), and (3) Lyrics (structured with section tags on their own lines like [Intro], [Verse], [Chorus], [Bridge], [Outro], keeping Persian lyrics in native Persian script and never transliterating). Omit lyrics when instrumental mode is chosen.",
+      "clarify_focus": [
+        "genre_mood",
+        "vocal_language",
+        "tempo_instruments",
+        "structure"
+      ],
+      "validators": [
+        "max_style_1000"
+      ]
+    },
+    {
+      "id": "ace_step",
+      "category": "audio",
+      "title": "ACE-Step",
+      "color": "#facc15",
+      "summary_fa": "برای تولید موسیقی و آهنگ با تگ‌های توصیفی کاماجدا و شعر ساختاریافته در بخش‌های مشخص.",
+      "versions": [
+        "ACE-Step v1.5",
+        "ACE-Step v1.0"
+      ],
+      "modes": [
+        {
+          "id": "song_custom",
+          "label": "Custom Song"
+        },
+        {
+          "id": "instrumental",
+          "label": "Instrumental"
+        },
+        {
+          "id": "remix",
+          "label": "Remix / Style Transfer"
+        }
+      ],
+      "supports_media": "audio",
+      "system_rules": "Output a clean, comma-separated tag prompt specifying genre, mood, tempo (BPM), musical key/scale, key instruments, and production texture, paired with a structured Lyrics section using bracketed section markers ([verse], [chorus], [bridge], [outro]) when vocals are requested. For remix mode, clearly state the target style alongside what musical elements from the source to retain. Keep Persian text in native Persian script without transliteration.",
+      "clarify_focus": [
+        "genre_mood",
+        "tempo_instruments",
+        "vocal_language",
+        "structure"
+      ],
+      "validators": [
+        "no_em_dash"
+      ]
+    },
+    {
+      "id": "stable_audio",
+      "category": "audio",
+      "title": "Stable Audio",
+      "color": "#fb923c",
+      "summary_fa": "برای افکت صوتی (SFX)، امبیانس و قطعات موسیقایی کوتاه با توصیف دقیق منبع صدا، فضا و مدت زمان.",
+      "versions": [
+        "Stable Audio 2.0",
+        "Stable Audio Open 1.0"
+      ],
+      "modes": [
+        {
+          "id": "music",
+          "label": "Music"
+        },
+        {
+          "id": "sfx",
+          "label": "Sound Effect"
+        },
+        {
+          "id": "ambient",
+          "label": "Ambient / Soundscape"
+        }
+      ],
+      "supports_media": "audio",
+      "system_rules": "Write a concise, concrete English prompt specifying the sound category, instrumentation or physical sound source, mood/energy, tempo or rhythm feel, acoustic environment/texture, and target duration or structure. For SFX, describe the exact physical action and room/space acoustics; for ambient, describe evolving layers; for music, specify instruments, groove, and loopability or ending. Avoid artist names and avoid em-dashes or en-dashes.",
+      "clarify_focus": [
+        "content_type",
+        "mood_texture",
+        "tempo_key",
+        "duration"
+      ],
+      "validators": [
+        "no_em_dash"
+      ]
+    },
+    {
+      "id": "lyria",
+      "category": "audio",
+      "title": "Google Lyria",
+      "color": "#38bdf8",
+      "summary_fa": "برای آهنگ‌سازی، موسیقی بی‌کلام و ساندترک با کارگردانی دقیق سازبندی، ریتم، قوس احساسی و میکس.",
+      "versions": [
+        "Lyria 3",
+        "Lyria 2"
+      ],
+      "modes": [
+        {
+          "id": "music_track",
+          "label": "Music Track"
+        },
+        {
+          "id": "instrumental",
+          "label": "Instrumental"
+        },
+        {
+          "id": "soundtrack",
+          "label": "Soundtrack / Score"
+        }
+      ],
+      "supports_media": "audio",
+      "system_rules": "Write a clear, evocative English musical direction covering genre and subgenre, lead instruments and playing style, rhythm and groove, approximate tempo/feel, emotional progression from start to finish, and mix/production character (intimate, warm, punchy, wide, cinematic). Specify instrumental vs. vocal style explicitly, and for soundtrack mode tie the musical arc to the scene's emotional beats. Avoid referencing specific real artists or copyrighted songs, and avoid em-dashes or en-dashes.",
+      "clarify_focus": [
+        "genre_mood",
+        "mood_arc",
+        "tempo_key",
+        "production_mix",
+        "vocal_style"
+      ],
+      "validators": [
+        "no_em_dash"
+      ]
+    },
+    {
+      "id": "yue2",
+      "category": "audio",
+      "title": "YuE2-3B",
+      "color": "#a3e635",
+      "summary_fa": "مدل آواز با تگ سبک و شعر ساختاریافته؛ پشتیبانی از فارسی آزمایشی است و تلفظ دقیق‌تری در متون کوتاه‌تر دارد.",
+      "versions": [
+        "YuE2-3B 1.0"
+      ],
+      "modes": [
+        {
+          "id": "song_vocal",
+          "label": "Vocal Song (Style + Lyrics)"
+        },
+        {
+          "id": "instrumental",
+          "label": "Instrumental"
+        },
+        {
+          "id": "cover_abc",
+          "label": "Cover with ABC Score"
+        }
+      ],
+      "supports_media": "audio",
+      "system_rules": "Provide a concise style tag line (genre, instruments, vocal gender/style, mood) paired with structured lyrics using section headers on separate lines (such as [verse], [chorus], [bridge]). When Persian is requested, note that Persian support is experimental, keep text in native Persian script without transliteration, and prefer clear, rhythmic phrasing. For cover_abc mode, include or structure ABC notation cleanly alongside the musical arrangement notes.",
+      "clarify_focus": [
+        "genre_mood",
+        "vocal_language",
+        "lyrics_length",
+        "structure"
+      ],
+      "validators": [
+        "no_em_dash"
+      ]
+    }
+  ],
+  "pro_tools": [
+    {
+      "id": "character_sheet",
+      "title_fa": "کاراکترشیت (۸ چیدمان)",
+      "summary_fa": "ساخت شیت استاندارد کاراکتر با ۸ چیدمان حرفهای و توضیحات دقیق پوزها.",
+      "color": "#f59e0b",
+      "fields": [
+        {
+          "key": "layout",
+          "label_fa": "چیدمان",
+          "type": "select",
+          "placeholder": "",
+          "options": [
+            "studio_default",
+            "quick_2col",
+            "standard_4col",
+            "classic_5col",
+            "head_6views",
+            "modeling_3d_pro",
+            "full_production_pack",
+            "custom_layout"
+          ]
+        },
+        {
+          "key": "char_desc",
+          "label_fa": "توضیح کاراکتر",
+          "type": "textarea",
+          "placeholder": "سن، جثه، لباس، رنگ مو، نشانههای شناسایی"
+        },
+        {
+          "key": "pose_notes",
+          "label_fa": "یادداشت پوزها",
+          "type": "textarea",
+          "placeholder": "پوز هر سلول را جداگانه مشخص کنید"
+        },
+        {
+          "key": "extra_notes",
+          "label_fa": "توضیحات اضافی",
+          "type": "text",
+          "placeholder": "پسزمینه، نور، کادر"
+        }
+      ],
+      "tool_rules": "CHARACTER SHEET DIRECTIVES: Build a single coherent contact sheet, never a montage of unrelated people. Lock identity across every cell: same face geometry, skin tone, hair color/length, wardrobe details and signature props unless a cell explicitly changes them. Enforce the selected layout grid exactly; enumerate every cell with its view (front, 3/4, profile, back, close-up, full body) and keep consistent scale and horizon line. Use neutral seamless background unless the brief specifies otherwise; keep even, diffused lighting and identical camera height across cells. Reserve clear negative space between panels, align baselines, and never place text inside the artwork unless the target model supports in-image text. When reference images are attached, assign each a role in the prompt (<Picture N> for H3, natural 'use Picture N as ... reference' for Qwen/Flux) and preserve identity from the IDENTITY slot. No praise adjectives, no invented brands."
+    },
+    {
+      "id": "location_sheet",
+      "title_fa": "لوکیشنشیت (۶ زاویه محیط)",
+      "summary_fa": "طراحی لوکیشن با ۶ زاویه استاندارد محیط و معماری.",
+      "color": "#10b981",
+      "fields": [
+        {
+          "key": "env_desc",
+          "label_fa": "توضیح محیط",
+          "type": "textarea",
+          "placeholder": "مکان، دوره، بافت، عناصر ثابت"
+        },
+        {
+          "key": "arch_style",
+          "label_fa": "سبک معماری",
+          "type": "text",
+          "placeholder": "مثلاً industrial brutalist / victorian"
+        },
+        {
+          "key": "lighting_mood",
+          "label_fa": "نور و حال و هوا",
+          "type": "text",
+          "placeholder": "زمان روز، دمای رنگ، سایهها"
+        },
+        {
+          "key": "extra_notes",
+          "label_fa": "توضیحات اضافی",
+          "type": "textarea",
+          "placeholder": " جزئیات قابل تکرار در تمام زوایا"
+        }
+      ],
+      "tool_rules": "ENVIRONMENT / LOCATION SHEET DIRECTIVES: Produce six clearly separated angles of ONE location: wide establishing, entrance, interior left, interior right, detail close-up, and reverse/exit view. Maintain a single continuous floor plan — doors, windows, furniture and light sources must stay in the same relative positions in every panel. Lock architecture, materials, color palette and weather across all views. Use the same camera height and lens family; label each panel by angle only if the target model supports text. Attached images act as STYLE_ONLY or SETTING references; never copy people from them into the environment. Avoid filler adjectives; specify concrete materials, surface wear, light direction and depth cues."
+    },
+    {
+      "id": "sheet_to_pose",
+      "title_fa": "تغییر ژست از کاراکترشیت",
+      "summary_fa": "استخراج کاراکتر از شیت و بازسازی آن در ژست و پسزمینه جدید.",
+      "color": "#38bdf8",
+      "fields": [
+        {
+          "key": "pose_action",
+          "label_fa": "ژست جدید",
+          "type": "text",
+          "placeholder": "مثلاً نشسته روی پله، دست چپ بالا"
+        },
+        {
+          "key": "bg_preset",
+          "label_fa": "پسزمینه",
+          "type": "select",
+          "placeholder": "",
+          "options": [
+            "neutral_studio",
+            "urban_alley",
+            "sunset_rooftop",
+            "office_interior",
+            "studio_gradient",
+            "custom"
+          ]
+        },
+        {
+          "key": "camera_framing",
+          "label_fa": "کادر دوربین",
+          "type": "text",
+          "placeholder": "مثلاً medium full-body, 35mm, eye level"
+        }
+      ],
+      "tool_rules": "POSE TRANSFER DIRECTIVES: Treat the attached character sheet strictly as IDENTITY + WARDROBE reference. Reproduce the exact same character — face, hair, body proportions, clothing layers, logos and props — while replacing only the pose, camera framing and background. Describe the new pose with explicit joint positions and weight distribution; avoid ambiguous action verbs. Keep lighting direction consistent with the new background and add contact shadows under feet/props. Never invent a second character or change gender, age or ethnicity. If the target model uses reference tags, bind the sheet to <Picture 1> (H3) or 'Picture 1 as IDENTITY and WARDROBE' (Qwen/Flux); lock every other detail as 'unchanged'."
+    },
+    {
+      "id": "faceswap",
+      "title_fa": "تعویض چهره (FaceSwap)",
+      "summary_fa": "جایگذاری چهره مرجع روی سوژه هدف با حفظ نور و بافت.",
+      "color": "#f43f5e",
+      "fields": [
+        {
+          "key": "target_desc",
+          "label_fa": "توضیح سوژه هدف",
+          "type": "textarea",
+          "placeholder": "چهره، زاویه، نور، لباس سوژه دوم"
+        },
+        {
+          "key": "preserve_notes",
+          "label_fa": "موارد قابل حفظ",
+          "type": "textarea",
+          "placeholder": "لباس، مو، پسزمینه، ژست — تغییر نکنند"
+        },
+        {
+          "key": "lighting_match",
+          "label_fa": "تطبیق نور",
+          "type": "text",
+          "placeholder": "جهت نور، دمای رنگ، سایه"
+        }
+      ],
+      "tool_rules": "FACE SWAP DIRECTIVES: Consent-safe usage only; treat Picture 1 as FACE IDENTITY and Picture 2 as TARGET BODY/SCENE. Transfer only facial identity: bone structure, eye spacing, nose shape, lips, skin texture and expression. Preserve the target's pose, hairline interaction, wardrobe, background and camera angle exactly. Match skin tone to the target's lighting with color temperature and shadow direction; add subtle contact and occlusion shadows so the face is not pasted on. Never reshape the target body, never change outfit, and never alter the background. If only one reference is attached, state explicitly that face identity comes from that image and the body stays generative. Output grammar must follow the selected target model (H3 <Picture N> tags or natural edit instructions)."
+    },
+    {
+      "id": "style_transfer",
+      "title_fa": "انتقال استایل",
+      "summary_fa": "اعمال استایل مرجع بر سوژه با کنترل شدت و حفظ هویت.",
+      "color": "#a855f7",
+      "fields": [
+        {
+          "key": "style_desc",
+          "label_fa": "توضیح استایل",
+          "type": "textarea",
+          "placeholder": "مثلاً آبرنگ سنتی ژاپنی، خطوط ضخیم، پالت محدود"
+        },
+        {
+          "key": "intensity",
+          "label_fa": "شدت",
+          "type": "select",
+          "placeholder": "",
+          "options": [
+            "ملایم",
+            "متعادل",
+            "قوی"
+          ]
+        },
+        {
+          "key": "preserve_subject",
+          "label_fa": "حفظ سوژه",
+          "type": "text",
+          "placeholder": "چه چیزهایی باید کاملاً ثابت بمانند"
+        }
+      ],
+      "tool_rules": "STYLE TRANSFER DIRECTIVES: Separate CONTENT from STYLE explicitly. CONTENT = subject identity, pose, composition and all objects in the source image; these are immutable. STYLE = brushwork, line quality, texture, palette, contrast curve and era, borrowed only from the STYLE_ONLY reference. Map the chosen intensity to concrete parameters: subtle = slight texture and restrained palette shift; balanced = clear medium-specific texture with subject readable; strong = full medium conversion while silhouette stays identical. Never copy people, logos or lettering from the style reference. Cite the style image by its assigned role and keep target-model grammar: H3 tags, Qwen/Flux natural prose."
+    },
+    {
+      "id": "product_placement",
+      "title_fa": "جایگذاری محصول تبلیغاتی",
+      "summary_fa": "جایگذاری محصول در صحنه با نورپردازی و سایهگذاری تبلیغاتی.",
+      "color": "#14b8a6",
+      "fields": [
+        {
+          "key": "product_desc",
+          "label_fa": "توضیح محصول",
+          "type": "textarea",
+          "placeholder": "شکل، متریال، رنگ، لوگو، اندازه"
+        },
+        {
+          "key": "scene_setting",
+          "label_fa": "محل قرارگیری",
+          "type": "text",
+          "placeholder": "مثلاً روی میز چوبی کنار پنجره"
+        },
+        {
+          "key": "lighting_style",
+          "label_fa": "سبک نور",
+          "type": "text",
+          "placeholder": "مثلاً softbox چپ، ریم لایت گرم"
+        }
+      ],
+      "tool_rules": "PRODUCT PLACEMENT DIRECTIVES: The product is the hero. Pin its silhouette, proportions, material finish, label position and brand marks exactly as supplied in the PRODUCT reference. Place it on a credible support surface with correct perspective, scale relative to nearby objects, contact shadow and ambient occlusion. Keep the background uncluttered and subordinate; use depth of field only if it does not soften the product edges. Describe key/fill/rim lights by direction and color temperature, plus specular highlights on reflective materials. Never distort packaging text, never invent a new logo, never add extra products unless requested. Reference roles must be explicit for multi-image inputs."
+    },
+    {
+      "id": "virtual_tryon",
+      "title_fa": "پرو لباس مجازی",
+      "summary_fa": "پوشاندن لباس مرجع به مدل با حفظ ژست و تناسبات.",
+      "color": "#ec4899",
+      "fields": [
+        {
+          "key": "garment_desc",
+          "label_fa": "توضیح لباس",
+          "type": "textarea",
+          "placeholder": "مدل، پارچه، رنگ، دوخت، لوگو"
+        },
+        {
+          "key": "fit_fabric",
+          "label_fa": "تناسب و پارچهدوخت",
+          "type": "text",
+          "placeholder": "مث<arg_value:6124c78e>لاً آزاد، کشی، وزن متوسط پارچه"
+        },
+        {
+          "key": "preserve_pose",
+          "label_fa": "حفظ ژست",
+          "type": "text",
+          "placeholder": "ژست، دستها، دوربین — ثابت بماند"
+        }
+      ],
+      "tool_rules": "VIRTUAL TRY-ON DIRECTIVES: Use Picture 1 as GARMENT and Picture 2 as PERSON/POSE. Transfer the garment's cut, seams, fabric weight, drape, pattern, buttons and logos onto the person without changing their face, body proportions, skin tone, hairstyle or pose. Reconstruct occluded fabric realistically behind arms and torso; add fold direction and gravity-consistent hemline. Match garment lighting to the person's scene and add soft contact shadows where cloth meets body. Keep camera angle and framing identical to the person reference. Never expose skin that the garment covers, never move limbs, never invent a different outfit."
+    },
+    {
+      "id": "relight",
+      "title_fa": "نورپردازی مجدد (Relight)",
+      "summary_fa": "بازسازی نور صحنه با ۶ پریست سینمایی و حفظ هندسه.",
+      "color": "#f97316",
+      "fields": [
+        {
+          "key": "light_preset",
+          "label_fa": "پریست نور",
+          "type": "select",
+          "placeholder": "",
+          "options": [
+            "گلدنآور",
+            "استودیویی رامبراند",
+            "نئون سایبرپانک",
+            "سینمایی شب",
+            "نور پنجره طبیعی",
+            "نورپردازی دراماتیک"
+          ]
+        },
+        {
+          "key": "light_direction",
+          "label_fa": "جهت نور",
+          "type": "text",
+          "placeholder": "مثلاً بالا-چپ ۴۵ درجه"
+        },
+        {
+          "key": "mood_notes",
+          "label_fa": "یادداشت حال و هوا",
+          "type": "textarea",
+          "placeholder": "کنتراست، دمای رنگ، سایهها"
+        }
+      ],
+      "tool_rules": "RELIGHT DIRECTIVES: Geometry, camera, subjects, wardrobe and background objects are immutable — change illumination only. Declare key light direction, distance, size and color temperature; then fill, rim and ambient levels. For golden hour use long warm shadows and low sun angle; Rembrandt uses a single hard key with triangular cheek light and deep falloff; cyberpunk neon uses dual colored rim lights with wet reflective surfaces; night cinema uses cool ambient with motivated practicals; window light uses soft directional daylight with visible window-shaped falloff; dramatic uses high contrast and controlled negative fill. Preserve skin texture and material response; add matched shadow direction under every object. Never repaint surfaces or move objects."
+    },
+    {
+      "id": "photo_restore",
+      "title_fa": "ترمیم و بازسازی عکس",
+      "summary_fa": "حذف آسیبها، بازسازی جزئیات و رنگیسازی با حفظ هویت.",
+      "color": "#84cc16",
+      "fields": [
+        {
+          "key": "damage_type",
+          "label_fa": "نوع آسیب",
+          "type": "textarea",
+          "placeholder": "خراش، لکه، پارگی، نویز، رنگپریدگی"
+        },
+        {
+          "key": "restore_level",
+          "label_fa": "سطح ترمیم",
+          "type": "select",
+          "placeholder": "",
+          "options": [
+            "طبیعی و وفادار",
+            "تمیزسازی عمیق",
+            "رنگیسازی و ترمیم"
+          ]
+        },
+        {
+          "key": "preserve_identity",
+          "label_fa": "حفظ هویت",
+          "type": "text",
+          "placeholder": "چهره، بافت پوست، جزئیات اصلی"
+        }
+      ],
+      "tool_rules": "PHOTO RESTORATION DIRECTIVES: Start from the source photograph and remove only listed damage — scratches, dust, stains, tears, noise, fading. Reconstruct missing pixels from surrounding structure; never invent new faces, limbs, background buildings or text. Natural/faithful = minimal intervention and original grain retained; deep cleanup = uniform noise reduction while keeping edges; colorization and repair = plausible period-accurate palette applied consistently to skin, fabric and sky. Lock facial identity, wrinkles, scars and hair strands; they are memory, not noise. Keep original crop and perspective. Output must look like a restored photograph, not a new illustration."
+    },
+    {
+      "id": "watermark_remove",
+      "title_fa": "حذف واترمارک و شیء مزاحم",
+      "summary_fa": "پاک کردن تمبر، لوگو یا شیء اضافی با ادامه طبیعی بافت.",
+      "color": "#6366f1",
+      "fields": [
+        {
+          "key": "remove_target",
+          "label_fa": "هدف حذف",
+          "type": "textarea",
+          "placeholder": "مثلاً واترمارک سفید گوشه راست، کابل روی زمین"
+        },
+        {
+          "key": "bg_continuity",
+          "label_fa": "پیوستگی پسزمینه",
+          "type": "text",
+          "placeholder": "قوانین بافت، خطوط و نور پسزمینه"
+        }
+      ],
+      "tool_rules": "OBJECT / WATERMARK REMOVAL DIRECTIVES: Identify the exact target region from the attached image and remove ONLY that element. Reconstruct the underlying surface by continuing surrounding texture, perspective lines, lighting gradient and depth of field. On patterned or tiled backgrounds, match repeat spacing and phase. Never alter the main subject, never 'improve' the composition, never sharpen the rest of the image, and never leave ghost edges or smoothed blobs. If the target overlaps the subject, inpaint at the occlusion boundary with physically plausible contact shadows. Preserve original color grading, grain and compression character."
+    },
+    {
+      "id": "sketch_to_render",
+      "title_fa": "تبدیل اسکچ به رندر نهایی",
+      "summary_fa": "تبدیل طراحی خطی به رندر نهایی با سبک و متریال مشخص.",
+      "color": "#06b6d4",
+      "fields": [
+        {
+          "key": "render_style",
+          "label_fa": "سبک رندر",
+          "type": "select",
+          "placeholder": "",
+          "options": [
+            "فوتورئال عکاسی",
+            "۳بعدی استودیویی",
+            "معماری رئال",
+            "کانسپتآرت سینمایی",
+            "انیمه باکیفیت"
+          ]
+        },
+        {
+          "key": "materials_lighting",
+          "label_fa": "متریال و نور",
+          "type": "textarea",
+          "placeholder": "مثلاً فلز مات، چوب بلوط، نور نرم بالا"
+        }
+      ],
+      "tool_rules": "SKETCH TO FINAL RENDER DIRECTIVES: Treat the sketch as the authoritative layout: preserve every contour, proportion, camera angle and object placement. Convert line work into the chosen render style without moving edges. Specify materials per surface (roughness, reflectivity, translucency, grain direction) and map light sources to visible highlights and cast shadows. For photoreal use lens and film-grain facts; for 3D studio use softboxes and neutral sweep; for architecture use correct verticals and human scale; for cinematic concept use motivated practicals and atmospheric perspective; for anime use clean line weights and cel-consistent palette bands. Never add new objects that change the silhouette, never correct the sketch's perspective unless explicitly requested."
+    },
+    {
+      "id": "campaign_series",
+      "title_fa": "سری کمپین تبلیغاتی",
+      "summary_fa": "تولید مجموعه صحنههای هماهنگ با ثبات برند و سوژه.",
+      "color": "#ef4444",
+      "fields": [
+        {
+          "key": "brand_subject",
+          "label_fa": "سوژه/brند",
+          "type": "textarea",
+          "placeholder": "محصول، لوگو، رنگ برند، شخصیت"
+        },
+        {
+          "key": "scenes_list",
+          "label_fa": "لیست صحنهها",
+          "type": "textarea",
+          "placeholder": "هر صحنه را در خط جداگانه بنویسید"
+        },
+        {
+          "key": "consistency_locks",
+          "label_fa": "ثوابت",
+          "type": "textarea",
+          "placeholder": "رنگ، فونت، لوگو، نور، لنز"
+        }
+      ],
+      "tool_rules": "CAMPAIGN SERIES DIRECTIVES: Generate a coherent multi-scene set from ONE brief. Lock brand assets across every scene: exact logo geometry, brand colors, typography style, product model and hero character identity. Define a single visual system — lens family, camera height, color grade, contrast curve and lighting recipe — then vary only story context and framing per scene. Enumerate scenes in order with a one-line story beat each; keep aspect ratio and safe areas identical for all outputs. Never distort the logo, never change product packaging, never drift character age or wardrobe. If references are attached, assign brand/product/person roles explicitly and repeat those bindings in every scene prompt."
+    }
+  ]
+}
