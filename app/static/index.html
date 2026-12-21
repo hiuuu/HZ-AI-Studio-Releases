@@ -35,11 +35,11 @@
       background: var(--hz-card-3); color: var(--hz-text); font-size: 12px; direction: ltr; text-align: left; }
     .proxy-status { font-size: 11.5px; color: var(--muted); white-space: nowrap; cursor: help; }
     .badge { background: var(--hz-card-2); border: 1px solid var(--hz-border); padding: 4px 10px; border-radius: 20px; }
-    .hz-lang-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--hz-card-2); color: var(--hz-muted);
-      border: 1px solid var(--hz-border); border-radius: 20px; padding: 4px 10px; font-size: 12px; line-height: 1.45; cursor: pointer; font-family: inherit; }
-    .hz-lang-btn:hover { border-color: var(--hz-accent); color: var(--hz-accent); }
-    .hz-lang-btn .hz-lang-sep { opacity: .45; }
-    .hz-lang-btn span.active { color: var(--hz-accent); font-weight: 700; }
+    .buy-credits-btn { display: inline-flex; align-items: center; gap: 5px; background: var(--hz-accent-soft); color: var(--hz-accent);
+      border: 1px solid var(--hz-accent-line); border-radius: 20px; padding: 4px 10px; font-size: 12px; line-height: 1.45;
+      font-weight: 700; text-decoration: none; white-space: nowrap; cursor: pointer;
+      transition: background .15s ease, color .15s ease, border-color .15s ease; }
+    .buy-credits-btn:hover, .buy-credits-btn:focus-visible { background: var(--hz-accent); color: #fff; border-color: var(--hz-accent); text-decoration: none; }
 
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
     .tab-btn {
@@ -91,7 +91,7 @@
     }
     .info-btn:hover { background: var(--accent); color: #000; }
 
-    .opt-tag { font-size: 10px; color: #4ade80; background: #14532d; padding: 1px 6px; border-radius: 4px; }
+    .opt-tag { font-size: 10px; color: var(--hz-ok-text); background: var(--hz-ok-bg); border: 1px solid var(--hz-ok-border); padding: 1px 6px; border-radius: 4px; }
     input, select, textarea {
       width: 100%; background: var(--hz-card-3); color: #fff; border: 1px solid var(--hz-border);
       border-radius: 6px; padding: 8px 10px; font-family: inherit; font-size: 13px;
@@ -168,7 +168,7 @@
     .wf-media-card.wf-media-video,
     .wf-media-card.wf-media-audio {
       border-color: var(--wf-mc-line, var(--hz-border));
-      border-right: 3px solid var(--wf-mc, var(--hz-accent));
+      border-inline-start: 3px solid var(--wf-mc, var(--hz-accent));
       background-color: var(--wf-mc-soft, var(--hz-card-3));
     }
     .wf-media-card.wf-media-opt { border-style: dashed; }
@@ -179,13 +179,13 @@
       color: var(--wf-mc, var(--hz-accent)); background: var(--wf-mc-soft, var(--hz-accent-soft));
       border: 1px solid var(--wf-mc-line, var(--hz-accent-line));
     }
-    .wf-media-opt-pill { color: #4ade80; background: #14532d; border-color: #166534; }
+    .wf-media-opt-pill { color: var(--hz-ok-text); background: var(--hz-ok-bg); border-color: var(--hz-ok-border); }
     .wf-media-subhead {
       display: flex; align-items: center; gap: 8px; margin: 8px 0 4px; padding: 5px 10px;
       font-size: 12px; font-weight: 700; color: var(--wf-mc, var(--hz-accent));
       background: var(--wf-mc-soft, var(--hz-accent-soft));
       border: 1px solid var(--wf-mc-line, var(--hz-accent-line));
-      border-right: 3px solid var(--wf-mc, var(--hz-accent)); border-radius: 7px;
+      border-inline-start: 3px solid var(--wf-mc, var(--hz-accent)); border-radius: 7px;
     }
     .wf-media-subhead-count { margin-inline-start: auto; font-size: 10.5px; opacity: .8; }
     .wf-media-audio-bg {
@@ -298,7 +298,7 @@
     /* ---------- Workflow tab: چیدمان سایدبار عمودی ورک‌فلوها ---------- */
     .wf-shell {
       display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px;
-      align-items: start; direction: rtl;
+      align-items: start; direction: inherit;
     }
     .wf-sidebar {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px;
@@ -315,9 +315,9 @@
     }
     .wf-list { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; flex: 1; min-height: 0; max-height: calc(100vh - 240px); }
     .wf-item {
-      display: flex; align-items: center; gap: 8px; width: 100%; text-align: right;
+      display: flex; align-items: center; gap: 8px; width: 100%; text-align: start;
       padding: 8px 10px; border-radius: 9px; background: var(--hz-card-2); border: 1px solid var(--border);
-      border-right: 3px solid var(--wf-item-color, var(--hz-border)); color: var(--hz-text);
+      border-inline-start: 3px solid var(--wf-item-color, var(--hz-border)); color: var(--hz-text);
       cursor: pointer; font-family: inherit; font-size: 12.5px;
     }
     .wf-item:hover { background: var(--hz-card-3); }
@@ -331,7 +331,7 @@
       font-size: 12.5px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .wf-item .wf-item-txt small {
-      font-size: 10.5px; color: var(--muted); direction: ltr; text-align: right;
+      font-size: 10.5px; color: var(--muted); direction: ltr; text-align: start;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .wf-item.active .wf-item-txt small { color: var(--hz-text); }
@@ -351,7 +351,7 @@
     .wf-title-wrap { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .wf-title { font-size: 20px; font-weight: bold; color: var(--wf-accent, var(--hz-accent)); line-height: 1.45; }
     .wf-key {
-      font-size: 11px; color: var(--muted); direction: ltr; text-align: right; align-self: flex-start;
+      font-size: 11px; color: var(--muted); direction: ltr; text-align: start; align-self: flex-start;
       background: var(--hz-card-3); border: 1px solid var(--border); border-radius: 20px; padding: 2px 10px;
     }
     .wf-proj-bar {
@@ -394,7 +394,7 @@
     }
 
     /* ---------- Local AI Tools: چیدمان سایدبار عمودی ---------- */
-    .lai-shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; align-items: start; direction: rtl; }
+    .lai-shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; align-items: start; direction: inherit; }
     [data-accent="emerald"] { --lai-accent: #10b981; --lai-soft: rgba(16,185,129,0.12); --lai-line: rgba(16,185,129,0.38); }
     [data-accent="violet"]  { --lai-accent: #8b5cf6; --lai-soft: rgba(139,92,246,0.12); --lai-line: rgba(139,92,246,0.38); }
     [data-accent="amber"]   { --lai-accent: #f59e0b; --lai-soft: rgba(245,158,11,0.12); --lai-line: rgba(245,158,11,0.38); }
@@ -415,9 +415,9 @@
       padding: 1px 8px; font-size: 11px; color: var(--text);
     }
     .lai-nav {
-      display: flex; align-items: center; gap: 8px; width: 100%; text-align: right;
+      display: flex; align-items: center; gap: 8px; width: 100%; text-align: start;
       padding: 8px 10px; border-radius: 9px; background: var(--hz-card-2); border: 1px solid var(--border);
-      border-right: 3px solid var(--nav-accent, var(--hz-border)); color: var(--hz-text);
+      border-inline-start: 3px solid var(--nav-accent, var(--hz-border)); color: var(--hz-text);
       cursor: pointer; font-family: inherit; font-size: 12.5px;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
@@ -431,7 +431,7 @@
     .lai-nav .lai-nav-ico { font-size: 15px; opacity: 0.85; }
     .lai-nav .lai-nav-txt { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .lai-nav .lai-nav-txt b { font-size: 12.5px; font-weight: normal; }
-    .lai-nav .lai-nav-txt small { font-size: 10.5px; color: var(--muted); direction: ltr; text-align: right; }
+    .lai-nav .lai-nav-txt small { font-size: 10.5px; color: var(--muted); direction: ltr; text-align: start; }
     .lai-nav .lai-dot { font-size: 10px; color: var(--nav-accent); }
     .lai-nav.active { background: var(--hz-accent-soft); border-color: var(--nav-accent); color: #fff; }
     .lai-nav.active .lai-nav-ico { opacity: 1; }
@@ -489,7 +489,7 @@
     .lai-err {
       margin-top: 8px; padding: 9px 12px; border-radius: 9px; border: 1px solid #7f1d1d;
       background: #450a0a; color: #fecaca; font-size: 12.5px; line-height: 1.8;
-      white-space: pre-wrap; direction: rtl; text-align: right;
+      white-space: pre-wrap; direction: inherit; text-align: start;
     }
     .lai-err[hidden] { display: none; }
     .lai-file-info {
@@ -501,8 +501,8 @@
       cursor: pointer; border: 1px solid var(--hz-border); background: var(--hz-card-2); color: #fca5a5;
       border-radius: 6px; font-size: 11px; padding: 1px 7px; font-family: inherit;
     }
-    .lai-file-info .lai-clr:hover { background: #1f2937; }
-    input[type="file"].lai-picked { border-color: #166534; background: #072014; }
+    .lai-file-info .lai-clr:hover { background: var(--hz-card-3); }
+    input[type="file"].lai-picked { border-color: var(--hz-ok-border); background: var(--hz-ok-bg); }
     .lai-val-badge {
       font-family: monospace; font-size: 11px; color: var(--lai-accent, #86efac);
       background: var(--hz-card-3); border: 1px solid var(--hz-border); border-radius: 6px; padding: 1px 6px;
@@ -512,7 +512,7 @@
     .lai-mini-prog { margin-top: 10px; display: none; }
     .lai-mini-prog.on { display: block; }
     .lai-mini-prog .mp-head { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
-    .lai-mini-prog .mp-track { height: 6px; border-radius: 4px; background: #1f2937; overflow: hidden; }
+    .lai-mini-prog .mp-track { height: 6px; border-radius: 4px; background: var(--hz-card-3); overflow: hidden; }
     .lai-mini-prog .mp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--hz-accent), var(--hz-accent)); transition: width .35s ease; }
     .lai-mini-prog .mp-logs {
       display: none; margin-top: 6px; max-height: 110px; overflow: auto; font-family: monospace;
@@ -539,7 +539,7 @@
     .auth-msg { font-size: 13px; line-height: 1.95; color: var(--text); white-space: pre-wrap; }
     .auth-msg.err { color: #fecaca; }
     /* کارت آرام خطای شبکه — کهربایی/آبی، نه قرمز هشداردهنده */
-    .auth-load-card.is-net { border-color: #b45309; background: linear-gradient(180deg, #1c1a12, var(--card)); text-align: right; align-items: stretch; }
+    .auth-load-card.is-net { border-color: var(--hz-warn-border); background: linear-gradient(180deg, var(--hz-warn-bg), var(--card)); text-align: start; align-items: stretch; }
     .auth-net-title { font-size: 14.5px; font-weight: 700; color: #fcd34d; text-align: center; }
     .auth-net-msg { font-size: 12.5px; line-height: 2; color: #fde68a; white-space: pre-wrap; text-align: center; }
     .auth-net-row { display: flex; gap: 8px; align-items: stretch; margin-top: 4px; }
@@ -571,7 +571,7 @@
 
     /* ---------- PromptForge pro tools ---------- */
     .pf-tool-bar { border: 1px solid var(--border); border-right: 3px solid #f59e0b;
-      border-radius: 10px; padding: 10px; margin-bottom: 10px; background: #17140c; }
+      border-radius: 10px; padding: 10px; margin-bottom: 10px; background: var(--hz-warn-bg); }
     .pf-tool-head { display: flex; justify-content: space-between; align-items: center;
       gap: 8px; font-size: 12.5px; margin-bottom: 8px; }
     .pf-tool-head span { font-size: 10.5px; color: var(--muted); }
@@ -613,7 +613,7 @@
 
     /* ---------- Image Studio: RTL sidebar layout ---------- */
     .is-shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px;
-      align-items: start; direction: rtl; }
+      align-items: start; direction: inherit; }
     .is-sidebar { background: var(--card); border: 1px solid var(--border); border-radius: 12px;
       padding: 10px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 12px;
       width: 100%; max-width: 250px; min-width: 0; max-height: calc(100vh - 120px); }
@@ -622,16 +622,16 @@
     .is-count { background: var(--hz-card-2); border: 1px solid var(--hz-border); border-radius: 20px;
       padding: 1px 8px; font-size: 11px; color: var(--text); }
     .is-list { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; flex: 1; min-height: 70px; }
-    .is-nav { display: flex; align-items: center; gap: 8px; width: 100%; text-align: right;
+    .is-nav { display: flex; align-items: center; gap: 8px; width: 100%; text-align: start;
       padding: 8px 10px; border-radius: 9px; background: var(--hz-card-2); border: 1px solid var(--border);
-      border-right: 3px solid var(--is-accent); color: var(--hz-text); cursor: pointer;
+      border-inline-start: 3px solid var(--is-accent); color: var(--hz-text); cursor: pointer;
       font-family: inherit; font-size: 12.5px; }
     .is-nav:hover { background: var(--hz-card-3); }
     .is-nav.active { background: var(--hz-accent-soft); border-color: var(--is-accent); color: #fff; }
     .is-nav-ico { font-size: 15px; }
     .is-nav-txt { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .is-nav-txt b { font-size: 12.5px; font-weight: normal; }
-    .is-nav-txt small { font-size: 10.5px; color: var(--muted); direction: ltr; text-align: right; }
+    .is-nav-txt small { font-size: 10.5px; color: var(--muted); direction: ltr; text-align: start; }
     .is-nav.active .is-nav-txt b { color: var(--is-accent); font-weight: bold; }
     .is-dot { font-size: 10px; color: var(--is-accent); }
     .is-side-foot { margin-top: auto; border-top: 1px solid var(--border); padding-top: 8px;
@@ -641,7 +641,7 @@
     .is-sec-head { display: flex; justify-content: space-between; align-items: center; gap: 10px;
       margin-bottom: 12px; }
     .is-sec-head h2 { margin: 0; font-size: 17px; }
-    .is-sub { font-size: 11px; color: var(--muted); direction: ltr; text-align: right; }
+    .is-sub { font-size: 11px; color: var(--muted); direction: ltr; text-align: start; }
     .is-chip { border: 1px solid var(--hz-border); border-radius: 20px; padding: 3px 10px; font-size: 11px; white-space: nowrap; }
     .is-card { margin-bottom: 12px; }
     .is-row, .is-actions, .is-mini-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
@@ -680,7 +680,7 @@
     /* ---------- PromptForge tab: چیدمان دو ستونی RTL ---------- */
     .pf-shell {
       display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px;
-      align-items: start; direction: rtl;
+      align-items: start; direction: inherit;
     }
     .pf-sidebar {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px;
@@ -727,9 +727,9 @@
     }
     @keyframes pfFade { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
     .pf-item {
-      display: flex; align-items: center; gap: 8px; width: 100%; text-align: right;
+      display: flex; align-items: center; gap: 8px; width: 100%; text-align: start;
       padding: 7px 9px; border-radius: 8px; background: var(--hz-card-3); border: 1px solid var(--border);
-      border-right: 3px solid var(--pf-item-color, var(--hz-border)); color: var(--hz-text);
+      border-inline-start: 3px solid var(--pf-item-color, var(--hz-border)); color: var(--hz-text);
       cursor: pointer; font-family: inherit; font-size: 12.5px;
     }
     .pf-item:hover { background: var(--hz-card-3); }
@@ -771,27 +771,27 @@
       font-size: 11.5px; padding: 3px 9px; border-radius: 20px;
       border: 1px solid var(--border); color: var(--muted); background: var(--hz-card-2); white-space: nowrap;
     }
-    .pf-badge.ok { color: #86efac; border-color: #14532d; background: #052e16; }
-    .pf-badge.warn { color: #fcd34d; border-color: #78350f; background: #2a1c05; }
-    .pf-badge.bad { color: #fca5a5; border-color: #7f1d1d; background: #2a0f12; }
+    .pf-badge.ok { color: var(--hz-ok-text); border-color: var(--hz-ok-border); background: var(--hz-ok-bg); }
+    .pf-badge.warn { color: var(--hz-warn-text); border-color: var(--hz-warn-border); background: var(--hz-warn-bg); }
+    .pf-badge.bad { color: var(--hz-err-text); border-color: var(--hz-err-border); background: var(--hz-err-bg); }
 
     .pf-head {
       display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; flex-wrap: wrap;
       padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
     }
     .pf-title { font-size: 19px; font-weight: bold; color: var(--pf-accent, var(--hz-accent)); line-height: 1.5; }
-    .pf-sub { font-size: 11.5px; color: var(--muted); direction: ltr; text-align: right; }
+    .pf-sub { font-size: 11.5px; color: var(--muted); direction: ltr; text-align: start; }
     .pf-head-actions { display: flex; align-items: center; gap: 8px; }
     .pf-reset {
       padding: 8px 14px; font-size: 12.5px; font-weight: bold; cursor: pointer; font-family: inherit;
-      background: var(--hz-card-2); color: #fca5a5; border: 1px solid #7f1d1d; border-radius: 9px;
+      background: var(--hz-card-2); color: var(--hz-err-text); border: 1px solid var(--hz-err-border); border-radius: 9px;
     }
-    .pf-reset:hover { background: #2a0f12; color: #fecaca; }
+    .pf-reset:hover { background: var(--hz-err-bg); color: var(--hz-err-text); }
     .pf-summary {
       font-size: 12.5px; color: var(--hz-text); line-height: 2; padding: 9px 12px; margin-bottom: 12px;
       background: rgba(56, 189, 248, 0.07); border: 1px solid var(--border);
-      border-right: 3px solid var(--pf-accent, var(--hz-accent)); border-radius: 9px;
-      direction: rtl; text-align: right;
+      border-inline-start: 3px solid var(--pf-accent, var(--hz-accent)); border-radius: 9px;
+      direction: inherit; text-align: start;
     }
     .pf-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
     .pf-row > div { display: flex; flex-direction: column; gap: 4px; }
@@ -802,7 +802,7 @@
       border: 1px dashed var(--hz-border); border-radius: 10px; padding: 14px; text-align: center;
       color: var(--muted); font-size: 12px; cursor: pointer; line-height: 1.9; margin-bottom: 8px;
     }
-    .pf-drop.over { border-color: var(--pf-accent, var(--hz-accent)); background: #0f1520; color: var(--text); }
+    .pf-drop.over { border-color: var(--pf-accent, var(--hz-accent)); background: var(--hz-accent-soft); color: var(--text); }
     .pf-chip {
       display: inline-flex; align-items: center; gap: 6px; background: var(--hz-card-2);
       border: 1px solid var(--border); border-radius: 20px; padding: 3px 9px;
@@ -815,12 +815,12 @@
       width: 100%; min-height: 96px; resize: vertical; padding: 9px 11px;
       background: var(--hz-code-bg); color: var(--text); border: 1px solid var(--border);
       border-radius: 9px; font-family: inherit; font-size: 13px; line-height: 1.9;
-      direction: rtl; text-align: right;
+      direction: inherit; text-align: start;
     }
     .pf-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .pf-err {
-      display: none; margin-top: 10px; border: 1px solid #7f1d1d; background: #2a0f12;
-      color: #fca5a5; border-radius: 9px; padding: 9px 11px; font-size: 12.5px; line-height: 1.9;
+      display: none; margin-top: 10px; border: 1px solid var(--hz-err-border); background: var(--hz-err-bg);
+      color: var(--hz-err-text); border-radius: 9px; padding: 9px 11px; font-size: 12.5px; line-height: 1.9;
     }
     .pf-err.show { display: block; }
     .pf-out {
@@ -851,7 +851,7 @@
     .pf-warn { color: #fbbf24; font-size: 11.5px; margin-top: 6px; line-height: 1.9; }
     .pf-critique {
       margin-top: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.95;
-      color: #bae6fd; background: #082f49; border: 1px solid #075985; border-radius: 8px;
+      color: var(--hz-info-text); background: var(--hz-info-bg); border: 1px solid var(--hz-info-border); border-radius: 8px;
     }
     .pf-out-foot {
       display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
@@ -859,7 +859,7 @@
     }
     .pf-refine-input {
       flex: 1 1 190px; min-width: 130px; padding: 6px 9px; font-size: 12px;
-      direction: rtl; text-align: right;
+      direction: inherit; text-align: start;
     }
 
     .pf-clarify {
@@ -876,7 +876,7 @@
     .pf-q-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .pf-q {
       border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px;
-      background: #0d131f; min-width: 0;
+      background: var(--hz-card-3); min-width: 0;
     }
     .pf-q-title { font-size: 12px; color: var(--text); margin-bottom: 7px; line-height: 1.8; }
     .pf-req {
@@ -894,7 +894,7 @@
     .pf-q-input {
       width: 100%; padding: 5px 9px; font-size: 11.5px; font-family: inherit;
       background: var(--hz-code-bg); color: var(--text); border: 1px solid var(--border); border-radius: 7px;
-      direction: rtl; text-align: right;
+      direction: inherit; text-align: start;
     }
     .pf-clarify-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     .pf-clarify-actions .pf-primary {
@@ -908,7 +908,7 @@
       padding: 12px 18px; font-size: 13px; font-family: inherit; cursor: pointer;
       background: var(--hz-card-2); border: 1px solid var(--hz-border); color: var(--hz-text); border-radius: 9px;
     }
-    .pf-clarify-actions .pf-secondary:hover { background: #273449; }
+    .pf-clarify-actions .pf-secondary:hover { background: var(--hz-btn-hover, var(--hz-card-3)); }
 
     .pf-check {
       display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; width: auto;
@@ -919,8 +919,8 @@
 
     .pf-busy {
       display: flex; align-items: center; gap: 9px; margin-top: 10px; padding: 10px 13px;
-      border-radius: 9px; background: #0c1a2b; border: 1px solid #1d4ed8;
-      color: #bfdbfe; font-size: 12.5px; line-height: 1.9;
+      border-radius: 9px; background: var(--hz-info-bg); border: 1px solid var(--hz-info-border);
+      color: var(--hz-info-text); font-size: 12.5px; line-height: 1.9;
     }
     .pf-busy[hidden] { display: none; }
     .pf-spinner {
@@ -942,7 +942,7 @@
       border-bottom: 1px solid var(--border); padding: 6px 2px; font-size: 12px;
     }
     .pf-hist-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .pf-hist-txt small { font-size: 10.5px; color: var(--muted); direction: ltr; text-align: right; }
+    .pf-hist-txt small { font-size: 10.5px; color: var(--muted); direction: ltr; text-align: start; }
     .pf-hist-actions { display: flex; gap: 4px; }
 
     @media (max-width: 900px) {
@@ -1056,32 +1056,97 @@
     </div>
   </div>
 
-  <div class="topbar">
-    <div class="brand"><img src="/static/studio.ico" alt="H.Z. AI Studio" class="brand-ico" /> H.Z. AI Studio</div>
-    <div class="credit-box">
-      <span class="badge" id="user_badge" data-i18n="topbar.user">👤 User: connecting...</span>
-      <span class="badge" id="credit_badge" data-i18n="topbar.credit">💰 Credit: -- / --</span>
-      <span class="badge" id="version_badge" style="color:var(--hz-accent);">v3.2.1</span>
-      <button type="button" class="hz-lang-btn" id="lang_toggle" onclick="window.hzToggleLang && window.hzToggleLang()" data-i18n-title="lang.toggle_title" title="Switch language (EN / FA)"><span id="lang_en" class="active">EN</span><span class="hz-lang-sep">|</span><span id="lang_fa">FA</span></button>
-      <button class="btn-primary btn-sm" id="updateBtn" style="background:var(--hz-accent-2);" onclick="checkAppUpdate(false)" data-i18n="topbar.update">☁️ Check Updates</button>
-      <span class="proxy-bar">
-        <input id="global_proxy_input" data-i18n-placeholder="topbar.proxy_ph" data-i18n-title="topbar.proxy_title" placeholder="http://127.0.0.1:7890 or socks5://127.0.0.1:10808" title="Local HTTP or SOCKS5 proxy (empty = direct connection)">
-        <button class="btn-primary btn-sm" id="proxySaveBtn" style="background:#0f766e;" onclick="saveAndTestProxy()" data-i18n="topbar.proxy">🌐 Proxy</button>
-        <span id="proxy_status_dot" class="proxy-status"></span>
-      </span>
+  <header class="topbar" id="hz_topbar">
+    <!-- Zone 1: Brand -->
+    <div class="hz-tb-brand">
+      <img src="/static/studio.ico" alt="H.Z. AI Studio" class="brand-ico" />
+      <span class="hz-tb-name">H.Z. AI Studio</span>
+      <span class="hz-tb-ver" id="version_badge">v3.2.1</span>
     </div>
-  </div>
 
-  <div class="tabs">
-    <button class="tab-btn" data-tab="workflow" data-i18n="tab.workflow" style="display:none;" onclick="switchTab('tab_workflow', this)">⚡ Cloud Render</button>
-    <button class="tab-btn" data-tab="promptforge" data-i18n="tab.promptforge" style="display:none;" onclick="switchTab('tab_promptforge', this);">✨ Prompt Engineering</button>
-    <button class="tab-btn" data-tab="analyzer" data-tab-alt="nanobanana" data-i18n="tab.analyzer" style="display:none;" onclick="switchTab('tab_analyzer', this);">🔎 Smart Analyzer</button>
-    <button class="tab-btn" data-tab="upscale" data-tab-alt="local_ai" data-i18n="tab.upscale" style="display:none;" onclick="switchTab('tab_upscale', this); loadLocalAiStatus();">🧰 Offline Tools</button>
-    <button type="button" class="tab-btn" data-tab="videoedit" id="hzvideo-tab-btn" data-i18n="tab.videoedit" onclick="switchTab('tab_videoedit', this)">🎬 Video Editor</button>
-  </div>
+    <!-- Zone 2: 5 Main Workspace Tabs -->
+    <nav class="tabs hz-tb-tabs" aria-label="Workspaces">
+      <button type="button" class="tab-btn" data-tab="workflow" style="display:none;" onclick="switchTab('tab_workflow', this)">
+        <svg class="hz-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span data-i18n="tab.workflow">Cloud Render</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="promptforge" style="display:none;" onclick="switchTab('tab_promptforge', this);">
+        <svg class="hz-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/></svg>
+        <span data-i18n="tab.promptforge">PromptForge</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="analyzer" data-tab-alt="nanobanana" style="display:none;" onclick="switchTab('tab_analyzer', this);">
+        <svg class="hz-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span data-i18n="tab.analyzer">Smart Analyzer</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="upscale" data-tab-alt="local_ai" style="display:none;" onclick="switchTab('tab_upscale', this); loadLocalAiStatus();">
+        <svg class="hz-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <span data-i18n="tab.upscale">Offline Tools</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="videoedit" id="hzvideo-tab-btn" onclick="switchTab('tab_videoedit', this)">
+        <svg class="hz-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 12h20M2 8h5M2 16h5M17 8h5M17 16h5"/></svg>
+        <span data-i18n="tab.videoedit">Video Editor</span>
+      </button>
+    </nav>
+
+    <!-- Zone 3: Account Cluster, Buy Credits & Settings Popover -->
+    <div class="hz-tb-actions credit-box">
+      <div class="hz-account-pill" id="hz_account_pill">
+        <span id="user_badge">Connecting...</span>
+        <span class="hz-acct-sep" aria-hidden="true"></span>
+        <span id="credit_badge">--</span>
+      </div>
+      <a class="buy-credits-btn" id="buy_credits_btn" href="https://hiuuu.github.io/pay" target="_blank" rel="noopener noreferrer">
+        <svg class="hz-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 13h2"/><path d="M4 7l3-3h10l3 3"/></svg>
+        <span data-i18n="topbar.buy_credits">Buy Credits</span>
+      </a>
+      <div class="hz-settings-wrap">
+        <button type="button" class="hz-settings-btn" id="hz_settings_btn" aria-haspopup="true" aria-expanded="false" aria-controls="hz_settings_popover" data-i18n-title="topbar.settings_title" title="Settings, Proxy &amp; About">
+          <svg class="hz-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51.32.13.66.2 1 .2H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="hz-upd-dot" id="hz_update_dot" hidden></span>
+        </button>
+        <div class="hz-settings-pop" id="hz_settings_popover" role="menu" hidden>
+          <div class="hz-pop-sec">
+            <div class="hz-pop-head" data-i18n="topbar.sec_proxy">Network / Local Proxy</div>
+            <div class="hz-pop-proxy-row">
+              <input id="global_proxy_input" type="text" data-i18n-placeholder="topbar.proxy_ph" data-i18n-title="topbar.proxy_title" placeholder="http://127.0.0.1:7890" title="Local HTTP or SOCKS5 proxy (empty = direct connection)" autocomplete="off" spellcheck="false">
+              <button type="button" class="btn-primary btn-sm hz-pop-save" id="proxySaveBtn" onclick="saveAndTestProxy()" data-i18n="topbar.proxy_save">Save &amp; Test</button>
+            </div>
+            <div id="proxy_status_dot" class="proxy-status hz-pop-status"></div>
+          </div>
+          <div class="hz-pop-divider"></div>
+          <div class="hz-pop-sec" id="hz_settings_menu">
+            <div class="hz-pop-head" data-i18n="topbar.sec_studio">Studio &amp; Support</div>
+            <button type="button" class="hz-pop-item" id="updateBtn" onclick="closeHzSettings(); checkAppUpdate(false)">
+              <svg class="hz-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+              <span data-i18n="topbar.update">Check for Updates</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
 
   <!-- تب ۱: موتور رندر ابری — Vertical Workflow Sidebar -->
   <div id="tab_workflow" class="tab-content active">
+    <div id="wf_guest_gate" class="wf-guest-gate" style="display:none;">
+      <div class="wf-guest-icon">🔒</div>
+      <div class="wf-guest-title" data-i18n="guest.title">Cloud Render Requires an Account</div>
+      <p class="wf-guest-desc" data-i18n="guest.desc">You are using H.Z. AI Studio in Free / Offline Mode. Prompt Engineering, Smart Analyzer, Offline AI Tools, and Video Editor are 100% free. Enter your access token below or get credits to unlock Cloud Render.</p>
+      <div class="wf-guest-free-pills">
+        <span data-i18n="tab.promptforge">✨ Prompt Engineering</span>
+        <span data-i18n="tab.analyzer">🔎 Smart Analyzer</span>
+        <span data-i18n="tab.upscale">🧰 Offline Tools</span>
+        <span data-i18n="tab.videoedit">🎬 Video Editor</span>
+      </div>
+      <div style="margin:14px 0 18px;">
+        <a class="buy-credits-btn" id="guest_buy_btn" href="https://hiuuu.github.io/pay" target="_blank" rel="noopener noreferrer" data-i18n="guest.buy_btn">🛒 Get Access / Buy Credits</a>
+      </div>
+      <div class="wf-guest-token-row">
+        <input type="password" id="guest_token_input" autocomplete="off" spellcheck="false" data-i18n-placeholder="guest.token_ph" placeholder="Paste your Access Token (USER_TOKEN)..." />
+        <button type="button" class="btn-primary btn-sm" id="guest_token_save_btn" onclick="saveGuestToken()" data-i18n="guest.save_btn">🔑 Unlock Cloud Render</button>
+      </div>
+      <div class="wf-guest-msg" id="guest_token_msg"></div>
+    </div>
     <div class="wf-shell" id="wf_shell">
 
       <!-- ستون راست: سایدبار ورک‌فلوها -->
@@ -1187,14 +1252,14 @@
       <!-- ===== سایدبار مدل‌های هدف ===== -->
       <aside class="pf-sidebar">
         <div class="pf-side-head">
-          <span>🤖 مدل‌های هدف <span class="pf-count" id="pf_model_count">19</span></span>
-          <button type="button" class="mini-btn" id="pf_refresh_specs" title="بارگذاری مجدد مشخصات">🔄</button>
+          <span><span data-i18n="pf.models_head">🤖 Target Models</span> <span class="pf-count" id="pf_model_count">19</span></span>
+          <button type="button" class="mini-btn" id="pf_refresh_specs" data-i18n-title="pf.refresh_specs" title="Reload model specifications">🔄</button>
         </div>
         <div class="pf-list" id="pf_sidebar_list">
-          <div class="pf-empty">در حال بارگذاری مدل‌ها…</div>
+          <div class="pf-empty" data-i18n="pf.loading_models">Loading models…</div>
         </div>
         <div class="pf-side-foot">
-          <button type="button" class="mini-btn" id="pf_hist_btn">🗂️ تاریخچه (<span id="pf_hist_count">0</span>)</button>
+          <button type="button" class="mini-btn" id="pf_hist_btn"><span data-i18n="pf.history_btn">🗂️ History</span> (<span id="pf_hist_count">0</span>)</button>
         </div>
       </aside>
 
@@ -1203,12 +1268,12 @@
 
         <div id="pf_llm_bar"></div>
         <div style="display:flex; justify-content:flex-end; align-items:center; gap:8px; margin-top:4px; flex-wrap:wrap;">
-          <span class="pf-badge" id="pf_chain_badge">🧠 موتور: آماده</span>
+          <span class="pf-badge" id="pf_chain_badge" data-i18n="pf.engine_ready">🧠 Engine: Ready</span>
         </div>
 
         <div class="pf-head">
           <div>
-            <div class="pf-title" id="pf_active_title">انتخاب مدل…</div>
+            <div class="pf-title" id="pf_active_title" data-i18n="pf.pick_model">Select a model…</div>
             <div class="pf-sub" id="pf_active_meta"></div>
           </div>
           <div class="pf-head-actions">
@@ -1216,47 +1281,47 @@
           </div>
         </div>
 
-        <div class="pf-summary" id="pf_model_summary">توضیح کوتاه مدل انتخاب‌شده اینجا نمایش داده می‌شود.</div>
+        <div class="pf-summary" id="pf_model_summary" data-i18n="pf.summary_ph">A short description of the selected model appears here.</div>
 
         <div class="pf-tool-bar" id="pf_tool_bar" hidden>
-          <div class="pf-tool-head"><b>🎯 تنظیمات مدل مقصد</b><span id="pf_tool_target_hint"></span></div>
+          <div class="pf-tool-head"><b data-i18n="pf.tool_target_head">🎯 Target Model Settings</b><span id="pf_tool_target_hint"></span></div>
           <div class="pf-row">
-            <div><label for="pf_target_model">🎯 مدل مقصد (تصویر)</label><select id="pf_target_model"></select></div>
+            <div><label for="pf_target_model" data-i18n="pf.target_model_lbl">🎯 Target Model (Image)</label><select id="pf_target_model"></select></div>
           </div>
         </div>
         <div class="pf-tool-fields" id="pf_tool_fields" hidden></div>
 
         <div class="pf-row">
-          <div id="pf_version_wrap" class="pf-regular-controls"><label for="pf_version">نسخه مدل</label><select id="pf_version"></select></div>
-          <div id="pf_mode_wrap" class="pf-regular-controls"><label for="pf_mode">حالت اجرا</label><select id="pf_mode"></select></div>
-          <div><label for="pf_variants">تعداد نسخه‌ها</label>
+          <div id="pf_version_wrap" class="pf-regular-controls"><label for="pf_version" data-i18n="pf.version_lbl">Model Version</label><select id="pf_version"></select></div>
+          <div id="pf_mode_wrap" class="pf-regular-controls"><label for="pf_mode" data-i18n="pf.mode_lbl">Mode</label><select id="pf_mode"></select></div>
+          <div><label for="pf_variants" data-i18n="pf.variants_lbl">Variants</label>
             <select id="pf_variants">
-              <option value="1">۱ نسخه</option>
-              <option value="2">۲ نسخه</option>
-              <option value="3">۳ نسخه</option>
+              <option value="1" data-i18n="pf.var_1">1 variant</option>
+              <option value="2" data-i18n="pf.var_2">2 variants</option>
+              <option value="3" data-i18n="pf.var_3">3 variants</option>
             </select>
           </div>
         </div>
 
         <div class="pf-drop" id="pf_drop">
-          📎 فایل‌ها را اینجا رها کنید یا کلیک کنید — تصویر / ویدیو / صدا / PDF (هر فایل حداکثر ۱۵ مگابایت)
+          <span data-i18n="pf.drop_hint">📎 Drop files here or click — image / video / audio / PDF (max 15 MB each)</span>
           <input type="file" id="pf_file_input" multiple accept="image/*,video/*,audio/*,application/pdf" style="display:none;">
         </div>
         <div id="pf_chips"></div>
 
-        <textarea id="pf_idea" dir="rtl" placeholder="ایده یا درخواست خود را به فارسی یا انگلیسی بنویسید…"></textarea>
+        <textarea id="pf_idea" dir="auto" data-i18n-placeholder="pf.idea_ph" placeholder="Write your idea or request in English or Persian…"></textarea>
         <div class="pf-actions" style="margin-top:8px;">
-          <button type="button" class="mini-btn" id="pf_idea_clear">🧹 پاک کردن</button>
-          <button type="button" class="mini-btn" id="pf_idea_paste">📥 چسباندن</button>
-          <button type="button" class="mini-btn" id="pf_idea_copy">📋 کپی متن</button>
+          <button type="button" class="mini-btn" id="pf_idea_clear" data-i18n="pf.clear">🧹 Clear</button>
+          <button type="button" class="mini-btn" id="pf_idea_paste" data-i18n="pf.paste">📥 Paste</button>
+          <button type="button" class="mini-btn" id="pf_idea_copy" data-i18n="pf.copy_text">📋 Copy Text</button>
         </div>
 
         <div class="pf-actions">
           <button type="button" class="mini-btn" id="pf_generate" style="padding:9px 16px; font-size:13.5px;" data-i18n="pf.generate">🔍 Analyze &amp; Build Prompt</button>
-          <button type="button" class="mini-btn" id="pf_stop" style="padding:9px 16px; font-size:13.5px;" disabled>⏹️ توقف</button>
+          <button type="button" class="mini-btn" id="pf_stop" style="padding:9px 16px; font-size:13.5px;" data-i18n="btn.stop" disabled>⏹️ Stop</button>
           <label class="pf-check" for="pf_direct">
             <input type="checkbox" id="pf_direct">
-            ⚡ ساخت مستقیم (بدون سوال)
+            <span data-i18n="pf.direct">⚡ Direct build (skip questions)</span>
           </label>
         </div>
 
@@ -1264,7 +1329,7 @@
 
         <div class="pf-busy" id="pf_busy_bar" hidden>
           <span class="pf-spinner"></span>
-          <span id="pf_busy_text">در حال پردازش…</span>
+          <span id="pf_busy_text" data-i18n="pf.busy">Processing…</span>
         </div>
 
         <div class="pf-err" id="pf_err_box"></div>
@@ -1272,8 +1337,8 @@
 
         <div class="pf-history" id="pf_history_panel" hidden>
           <div class="pf-side-head" style="border:none; padding-bottom:4px;">
-            <span>🗂️ تاریخچه (۳۰ مورد اخیر)</span>
-            <button type="button" class="mini-btn" id="pf_hist_clear">🗑️ پاک کردن همه</button>
+            <span data-i18n="pf.hist_title">🗂️ History (last 30)</span>
+            <button type="button" class="mini-btn" id="pf_hist_clear" data-i18n="pf.hist_clear">🗑️ Clear All</button>
           </div>
           <div id="pf_history_list"></div>
         </div>
@@ -1962,7 +2027,7 @@
           <button type="button" class="mini-btn" onclick="clearText('tts_text')">پاک</button>
         </div>
       </div>
-      <textarea id="tts_text" dir="rtl" style="direction:rtl; text-align:right; min-height:95px;" oninput="updateTtsCounter()" placeholder="دیالوگ محاوره‌ای را اینجا بنویس (بهینه: ۱۵ تا ۳۰ کلمه / زیر ۲۵۰ کاراکتر)..."></textarea>      <div id="tts_live_est" dir="rtl" style="margin-top:6px; font-size:11.5px; color:var(--muted); line-height:1.7;"></div>
+      <textarea id="tts_text" dir="auto" style="min-height:95px;" oninput="updateTtsCounter()" placeholder="Write dialogue script here (optimal: 15–30 words / under 250 chars)..."></textarea>      <div id="tts_live_est" dir="auto" style="margin-top:6px; font-size:11.5px; color:var(--muted); line-height:1.7;"></div>
 
       <div class="row" style="margin-top: 10px;">
         <button class="btn-primary" id="ttsBtn" onclick="generateTTS()">🎙 تولید برداشت‌های صدا</button>
@@ -2101,11 +2166,15 @@
     if (badge) badge.textContent = String(all.length);
     if (!box) return;
     if (!all.length) {
-      box.innerHTML = `<div class="wf-empty">هیچ ورکفلویی فعال نیست</div>`;
+      box.innerHTML = `<div class="wf-empty">${window.L ? window.L("No workflows enabled", "هیچ ورکفلویی فعال نیست") : "No workflows enabled"}</div>`;
       return;
     }
+    const _L = (e, f) => (window.L ? window.L(e, f) : e);
+    const _tw = (s) => (window.tWorkflowText ? window.tWorkflowText(s) : s);
     const groups = [
-      ["video", "🎬 ویدیو"], ["image", "🖼️ تصویر"], ["audio", "🎵 صدا و موسیقی"],
+      ["video", _L("🎬 Video", "🎬 ویدیو")],
+      ["image", _L("🖼️ Image", "🖼️ تصویر")],
+      ["audio", _L("🎵 Audio & Music", "🎵 صدا و موسیقی")],
     ];
     box.innerHTML = groups.map(([id, title]) => {
       const items = all.map((w, i) => ({ w: w, i: i })).filter(x => wfCategory(x.w) === id);
@@ -2116,7 +2185,7 @@
                   data-wf-key="${w.key}" style="--wf-item-color:${wfColor(i)}"
                   onclick="selectWorkflow('${w.key}')">
                   <span class="wf-dot"></span>
-                  <span class="wf-item-txt"><b>${w.label || w.key}</b><small>${w.key} · ${n} فیلد</small></span>
+                  <span class="wf-item-txt"><b>${_tw(w.label || w.key)}</b><small>${w.key} · ${n} ${_L("fields", "فیلد")}</small></span>
                 </button>`;
       }).join("");
       return `<details class="wf-cat" open><summary><span>${title}</span>
@@ -2137,10 +2206,12 @@
     const panel = document.getElementById("wf_main_panel");
     if (panel) panel.style.setProperty("--wf-accent", color);
 
+    const _L = (e, f) => (window.L ? window.L(e, f) : e);
+    const _tw = (s) => (window.tWorkflowText ? window.tWorkflowText(s) : s);
     const title = document.getElementById("wf_active_title");
-    if (title) title.textContent = wf.label || wf.key;
+    if (title) title.textContent = _tw(wf.label || wf.key);
     const keyEl = document.getElementById("wf_active_key");
-    if (keyEl) keyEl.textContent = `${wf.key} · ${(wf.schema || []).length} فیلد`;
+    if (keyEl) keyEl.textContent = `${wf.key} · ${(wf.schema || []).length} ${_L("fields", "فیلد")}`;
 
     document.querySelectorAll("#wf_sidebar_list .wf-item")
       .forEach(b => b.classList.toggle("active", b.dataset.wfKey === wfKey));
@@ -2155,7 +2226,7 @@
     box.style.display = "block";
     box.innerHTML = `<div style="padding:10px 12px; border-radius:10px; border:1px solid var(--hz-err-border);
       background:var(--hz-err-bg); color:var(--hz-err-text); font-size:12.5px; line-height:1.8; white-space:pre-wrap;
-      direction:rtl; text-align:right;">❌ ${String(msg).replace(/</g, "&lt;")}</div>`;
+      direction:inherit; text-align:start;">❌ ${String(msg).replace(/</g, "&lt;")}</div>`;
   }
 
   function hideRenderError() {
@@ -2163,77 +2234,273 @@
     if (box) { box.style.display = "none"; box.innerHTML = ""; }
   }
 
-  function updateSessionBadges(data) {
-    if (!data) return;
-    const ub = document.getElementById("user_badge");
-    if (ub) ub.textContent = `👤 کاربر: ${data.user_id || "-"}`;
-    const cb = document.getElementById("credit_badge");
-    if (cb) cb.textContent =
-      `💰 موجودی: ${Number(data.credit_balance ?? 0).toFixed(1)} کردیت (مصرف کل: ${Number(data.total_used ?? 0).toFixed(1)})`;
+  function setBuyCreditsLink(userId) {
+    const bb = document.getElementById("buy_credits_btn");
+    if (!bb) return;
+    const uid = String(userId || "").trim();
+    if (uid && uid !== "-") {
+      bb.href = "https://hiuuu.github.io/pay?uid=" + encodeURIComponent(uid);
+    }
   }
 
-  // دیکشنری هوشمند راهنمای فیلدهای پرتکرار
+  window._hzSessionData = window._hzSessionData || null;
+
+  function syncGuestWorkflowUi() {
+    const isGuest = !!(window._hzSessionData && window._hzSessionData.is_guest);
+    const gate = document.getElementById("wf_guest_gate");
+    const shell = document.getElementById("wf_shell");
+    if (gate) gate.style.display = isGuest ? "block" : "none";
+    if (shell) shell.style.display = isGuest ? "none" : "";
+    const wfBtn = document.querySelector('.tab-btn[data-tab="workflow"]');
+    if (wfBtn) {
+      let lock = wfBtn.querySelector(".tab-lock-ico");
+      if (isGuest) {
+        if (!lock) {
+          lock = document.createElement("span");
+          lock.className = "tab-lock-ico";
+          lock.textContent = "🔒";
+          wfBtn.appendChild(lock);
+        }
+      } else if (lock) {
+        lock.remove();
+      }
+    }
+  }
+
+  window.renderSessionBadges = function () {
+    const data = window._hzSessionData;
+    const isFa = (window.hzLang ? window.hzLang() === "fa" : document.documentElement.getAttribute("lang") === "fa");
+    const ub = document.getElementById("user_badge");
+    const cb = document.getElementById("credit_badge");
+    if (!data) {
+      if (ub && !ub.textContent.trim()) ub.textContent = isFa ? "در حال اتصال..." : "Connecting...";
+      if (cb && !cb.textContent.trim()) cb.textContent = "--";
+      return;
+    }
+    if (data.is_guest) {
+      if (ub) ub.textContent = isFa ? "مهمان" : "Guest";
+      if (cb) cb.textContent = isFa ? "حالت رایگان" : "Free Mode";
+    } else {
+      const uid = data.user_id || "-";
+      const bal = Number(data.credit_balance ?? 0).toFixed(1);
+      if (ub) ub.textContent = uid;
+      if (cb) cb.textContent = isFa ? `${bal} کردیت` : `${bal} cr`;
+      setBuyCreditsLink(data.user_id);
+    }
+    syncGuestWorkflowUi();
+  };
+
+  function closeHzSettings() {
+    const pop = document.getElementById("hz_settings_popover");
+    const btn = document.getElementById("hz_settings_btn");
+    if (pop) pop.hidden = true;
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+  window.closeHzSettings = closeHzSettings;
+
+  (function wireHzSettingsPopover() {
+    document.addEventListener("click", (e) => {
+      const btn = document.getElementById("hz_settings_btn");
+      const pop = document.getElementById("hz_settings_popover");
+      if (!btn || !pop) return;
+      if (btn.contains(e.target)) {
+        const nextOpen = !!pop.hidden;
+        pop.hidden = !nextOpen;
+        btn.setAttribute("aria-expanded", nextOpen ? "true" : "false");
+        return;
+      }
+      if (!pop.hidden && !pop.contains(e.target)) closeHzSettings();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeHzSettings();
+    });
+  })();
+
+  function updateSessionBadges(data) {
+    if (!data) return;
+    window._hzSessionData = {
+      user_id: data.user_id || "",
+      credit_balance: Number(data.credit_balance ?? 0),
+      total_used: Number(data.total_used ?? 0),
+      is_guest: !!data.is_guest,
+    };
+    window.renderSessionBadges();
+  }
+
+  async function saveGuestToken() {
+    const inp = document.getElementById("guest_token_input");
+    const btn = document.getElementById("guest_token_save_btn");
+    const msg = document.getElementById("guest_token_msg");
+    const isFa = (window.hzLang ? window.hzLang() === "fa" : false);
+    const token = inp ? inp.value.trim() : "";
+    if (!token || token.length < 6) {
+      if (msg) { msg.style.color = "#fca5a5"; msg.textContent = isFa ? "⚠️ لطفاً یک توکن معتبر وارد کنید." : "⚠️ Please enter a valid access token."; }
+      return;
+    }
+    if (btn) btn.disabled = true;
+    if (msg) { msg.style.color = "var(--hz-muted)"; msg.textContent = isFa ? "⏳ در حال ذخیره و بررسی توکن..." : "⏳ Saving and verifying token..."; }
+    try {
+      const res = await fetch("/api/user-token", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_token: token }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail || (isFa ? "خطا در ذخیره توکن" : "Failed to save token"));
+      if (inp) inp.value = "";
+      if (msg) { msg.style.color = "#86efac"; msg.textContent = isFa ? "✅ توکن ذخیره شد — در حال فعال‌سازی..." : "✅ Token saved — unlocking..."; }
+      await initAppPermissions();
+    } catch (e) {
+      if (msg) { msg.style.color = "#fca5a5"; msg.textContent = "❌ " + (e.message || e); }
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  // Bilingual field guides dictionary
   const GUIDES = {
     resolution: {
-      title: "Megapixel to Resolution Table",
-      html: `<table>
-        <tr><th>Megapixels</th><th>16:9 Landscape</th><th>9:16 Portrait</th><th>1:1 Square</th></tr>
-        <tr><td>0.2</td><td>608x352</td><td>352x608</td><td>448x448</td></tr>
-        <tr><td>0.3</td><td>736x416</td><td>416x736</td><td>544x544</td></tr>
-        <tr><td>0.4</td><td>864x480</td><td>480x864</td><td>640x640</td></tr>
-        <tr><td>0.5</td><td>960x544</td><td>544x960</td><td>704x704</td></tr>
-        <tr><td>0.6</td><td>1056x608</td><td>608x1056</td><td>768x768</td></tr>
-        <tr><td>0.7</td><td>1152x640</td><td>640x1152</td><td>832x832</td></tr>
-        <tr><td>0.8</td><td>1216x672</td><td>672x1216</td><td>896x896</td></tr>
-        <tr><td>0.9</td><td>1280x736</td><td>736x1280</td><td>928x928</td></tr>
-        <tr><td>0.98</td><td>1344x768</td><td>768x1344</td><td>960x960</td></tr>
-        <tr><td>1.2</td><td>1504x832</td><td>832x1504</td><td>1088x1088</td></tr>
-        <tr><td>1.5</td><td>1664x928</td><td>928x1664</td><td>1216x1216</td></tr>
-        <tr><td>2.0</td><td>1920x1088</td><td>1088x1920</td><td>1376x1376</td></tr>
-        <tr><td>2.1</td><td>1920x1088</td><td>1088x1920</td><td>1408x1408</td></tr>
-        <tr><td>3.7</td><td>2560x1440</td><td>1440x2560</td><td>1792x1792</td></tr>
-      </table>`
+      en: {
+        title: "Megapixel to Resolution Table",
+        html: `<table>
+          <tr><th>Megapixels</th><th>16:9 Landscape</th><th>9:16 Portrait</th><th>1:1 Square</th></tr>
+          <tr><td>0.2</td><td>608x352</td><td>352x608</td><td>448x448</td></tr>
+          <tr><td>0.3</td><td>736x416</td><td>416x736</td><td>544x544</td></tr>
+          <tr><td>0.4</td><td>864x480</td><td>480x864</td><td>640x640</td></tr>
+          <tr><td>0.5</td><td>960x544</td><td>544x960</td><td>704x704</td></tr>
+          <tr><td>0.6</td><td>1056x608</td><td>608x1056</td><td>768x768</td></tr>
+          <tr><td>0.7</td><td>1152x640</td><td>640x1152</td><td>832x832</td></tr>
+          <tr><td>0.8</td><td>1216x672</td><td>672x1216</td><td>896x896</td></tr>
+          <tr><td>0.9</td><td>1280x736</td><td>736x1280</td><td>928x928</td></tr>
+          <tr><td>0.98</td><td>1344x768</td><td>768x1344</td><td>960x960</td></tr>
+          <tr><td>1.2</td><td>1504x832</td><td>832x1504</td><td>1088x1088</td></tr>
+          <tr><td>1.5</td><td>1664x928</td><td>928x1664</td><td>1216x1216</td></tr>
+          <tr><td>2.0</td><td>1920x1088</td><td>1088x1920</td><td>1376x1376</td></tr>
+          <tr><td>2.1</td><td>1920x1088</td><td>1088x1920</td><td>1408x1408</td></tr>
+          <tr><td>3.7</td><td>2560x1440</td><td>1440x2560</td><td>1792x1792</td></tr>
+        </table>`
+      },
+      fa: {
+        title: "جدول مگاپیکسل به رزولوشن",
+        html: `<table>
+          <tr><th>Megapixels</th><th>16:9 افقی</th><th>9:16 عمودی</th><th>1:1 مربعی</th></tr>
+          <tr><td>0.2</td><td>608x352</td><td>352x608</td><td>448x448</td></tr>
+          <tr><td>0.3</td><td>736x416</td><td>416x736</td><td>544x544</td></tr>
+          <tr><td>0.4</td><td>864x480</td><td>480x864</td><td>640x640</td></tr>
+          <tr><td>0.5</td><td>960x544</td><td>544x960</td><td>704x704</td></tr>
+          <tr><td>0.6</td><td>1056x608</td><td>608x1056</td><td>768x768</td></tr>
+          <tr><td>0.7</td><td>1152x640</td><td>640x1152</td><td>832x832</td></tr>
+          <tr><td>0.8</td><td>1216x672</td><td>672x1216</td><td>896x896</td></tr>
+          <tr><td>0.9</td><td>1280x736</td><td>736x1280</td><td>928x928</td></tr>
+          <tr><td>0.98</td><td>1344x768</td><td>768x1344</td><td>960x960</td></tr>
+          <tr><td>1.2</td><td>1504x832</td><td>832x1504</td><td>1088x1088</td></tr>
+          <tr><td>1.5</td><td>1664x928</td><td>928x1664</td><td>1216x1216</td></tr>
+          <tr><td>2.0</td><td>1920x1088</td><td>1088x1920</td><td>1376x1376</td></tr>
+          <tr><td>2.1</td><td>1920x1088</td><td>1088x1920</td><td>1408x1408</td></tr>
+          <tr><td>3.7</td><td>2560x1440</td><td>1440x2560</td><td>1792x1792</td></tr>
+        </table>`
+      }
     },
     steps: {
-      title: "راهنمای Steps",
-      html: `<table>
-        <tr><th>Steps</th><th>کیفیت و کاربرد</th></tr>
-        <tr><td><b>4 Steps</b></td><td>Fast Preview (پیش‌نمایش سریع و کم‌مصرف)</td></tr>
-        <tr><td><b>6 Steps</b></td><td>Basic (استاندارد روزمره)</td></tr>
-        <tr><td><b>8 Steps</b></td><td>Quality (کیفیت نهایی بالا)</td></tr>
-      </table>`
+      en: {
+        title: "Steps Guide",
+        html: `<table>
+          <tr><th>Steps</th><th>Quality &amp; Usage</th></tr>
+          <tr><td><b>4 Steps</b></td><td>Fast Preview (fastest, lowest credit use)</td></tr>
+          <tr><td><b>6 Steps</b></td><td>Basic (balanced everyday standard)</td></tr>
+          <tr><td><b>8 Steps</b></td><td>Quality (high final detail)</td></tr>
+        </table>`
+      },
+      fa: {
+        title: "راهنمای Steps",
+        html: `<table>
+          <tr><th>Steps</th><th>کیفیت و کاربرد</th></tr>
+          <tr><td><b>4 Steps</b></td><td>Fast Preview (پیش‌نمایش سریع و کم‌مصرف)</td></tr>
+          <tr><td><b>6 Steps</b></td><td>Basic (استاندارد روزمره)</td></tr>
+          <tr><td><b>8 Steps</b></td><td>Quality (کیفیت نهایی بالا)</td></tr>
+        </table>`
+      }
     },
     video_shift: {
-      title: "راهنمای Video Shift (MMH3)",
-      html: `<table>
-        <tr><th>Scene Type</th><th>Video Shift</th></tr>
-        <tr><td>Close-up of face and speaking</td><td><b>6</b></td></tr>
-        <tr><td>Interview and two-person dialogue</td><td><b>6–8</b></td></tr>
-        <tr><td>Slow body and hand movements</td><td><b>8</b></td></tr>
-        <tr><td>Walking and moderate movement</td><td><b>8–10</b></td></tr>
-        <tr><td>Dancing, action, and fast movements</td><td><b>10–12</b></td></tr>
-        <tr><td>Significant changes in camera angle or scene</td><td><b>10</b></td></tr>
-      </table>`
+      en: {
+        title: "Video Shift Guide (MMH3)",
+        html: `<table>
+          <tr><th>Scene Type</th><th>Video Shift</th></tr>
+          <tr><td>Close-up of face and speaking</td><td><b>6</b></td></tr>
+          <tr><td>Interview and two-person dialogue</td><td><b>6–8</b></td></tr>
+          <tr><td>Slow body and hand movements</td><td><b>8</b></td></tr>
+          <tr><td>Walking and moderate movement</td><td><b>8–10</b></td></tr>
+          <tr><td>Dancing, action, and fast movements</td><td><b>10–12</b></td></tr>
+          <tr><td>Significant changes in camera angle or scene</td><td><b>10</b></td></tr>
+        </table>`
+      },
+      fa: {
+        title: "راهنمای Video Shift (MMH3)",
+        html: `<table>
+          <tr><th>نوع صحنه</th><th>Video Shift</th></tr>
+          <tr><td>نمای نزدیک صورت و صحبت</td><td><b>6</b></td></tr>
+          <tr><td>مصاحبه و گفت‌وگوی دونفره</td><td><b>6–8</b></td></tr>
+          <tr><td>حرکات آرام بدن و دست</td><td><b>8</b></td></tr>
+          <tr><td>راه‌رفتن و حرکت متوسط</td><td><b>8–10</b></td></tr>
+          <tr><td>رقص، اکشن و حرکات سریع</td><td><b>10–12</b></td></tr>
+          <tr><td>تغییر زیاد زاویه دوربین یا صحنه</td><td><b>10</b></td></tr>
+        </table>`
+      }
     },
-    tts_exag: { title: "Exaggeration (شدت احساس)", html: "بازه 0.25 تا 2.0 (پیش‌فرض 0.5). مقادیر پایین (0.3–0.4) لحن رسمی و خنثی می‌سازند؛ مقادیر بالاتر (0.7 به بالا) لحن را پرانرژی و دراماتیک می‌کنند." },
-    tts_cfg: { title: "CFG Weight (سرعت و دقت گفتار)", html: "بازه 0.0 تا 1.0 (پیش‌فرض 0.5). مقدار پایین‌تر (0.2–0.3) سرعت صحبت را بیشتر می‌کند و مقدار بالاتر (0.7–0.8) گفتار را شمرده‌تر و دقیق‌تر می‌سازد." },
-    tts_temp: { title: "Temperature (خلاقیت و تنوع)", html: "بازه 0.1 تا 1.5 (پیش‌فرض 0.8). مقادیر پایین خروجی یکنواخت‌تر و پایدارتر می‌دهند و مقادیر بالا تنوع تلفظ و آهنگ کلام را افزایش می‌دهند." },
-    tts_topp: { title: "Top-P (Nucleus Sampling)", html: "بازه 0.0 تا 1.0 (پیش‌فرض 1.0). دامنه انتخاب توکن‌های صوتی محتمل را محدود می‌کند تا از تولید صداهای عجیب جلوگیری شود." },
-    tts_minp: { title: "Min-P (حداقل آستانه احتمال)", html: "بازه 0.0 تا 1.0 (پیش‌فرض 0.05). توکن‌هایی را که احتمال آن‌ها از این حد کمتر است حذف می‌کند." },
-    tts_rep: { title: "Repetition Penalty (جریمه تکرار)", html: "بازه 1.0 تا 2.0 (پیش‌فرض 1.2). از تکرار شدن غیرطبیعی هجاها یا گیر کردن صدا جلوگیری می‌کند (1.0 یعنی بدون جریمه)." },
-    tts_seed: { title: "Seed (بذر تصادفی)", html: "مقدار 0 به معنای تولید تصادفی در هر بار اجراست. عدد ثابت برای تکرارپذیری دقیق یک خروجی مشخص به کار می‌رود." },
+    tts_exag: {
+      en: { title: "Exaggeration (Emotion Intensity)", html: "Range 0.25 to 2.0 (default 0.5). Lower values (0.3–0.4) sound calm and formal; higher values (0.7+) sound expressive and dramatic." },
+      fa: { title: "Exaggeration (شدت احساس)", html: "بازه 0.25 تا 2.0 (پیش‌فرض 0.5). مقادیر پایین (0.3–0.4) لحن رسمی و خنثی می‌سازند؛ مقادیر بالاتر (0.7 به بالا) لحن را پرانرژی و دراماتیک می‌کنند." }
+    },
+    tts_cfg: {
+      en: { title: "CFG Weight (Pace & Clarity)", html: "Range 0.0 to 1.0 (default 0.5). Lower values (0.2–0.3) speak faster; higher values (0.7–0.8) make articulation slower and more deliberate." },
+      fa: { title: "CFG Weight (سرعت و دقت گفتار)", html: "بازه 0.0 تا 1.0 (پیش‌فرض 0.5). مقدار پایین‌تر (0.2–0.3) سرعت صحبت را بیشتر می‌کند و مقدار بالاتر (0.7–0.8) گفتار را شمرده‌تر و دقیق‌تر می‌سازد." }
+    },
+    tts_temp: {
+      en: { title: "Temperature (Variation)", html: "Range 0.1 to 1.5 (default 0.8). Lower values produce steadier, more repeatable takes; higher values increase phrasing variety." },
+      fa: { title: "Temperature (خلاقیت و تنوع)", html: "بازه 0.1 تا 1.5 (پیش‌فرض 0.8). مقادیر پایین خروجی یکنواخت‌تر و پایدارتر می‌دهند و مقادیر بالا تنوع تلفظ و آهنگ کلام را افزایش می‌دهند." }
+    },
+    tts_topp: {
+      en: { title: "Top-P (Nucleus Sampling)", html: "Range 0.0 to 1.0 (default 1.0). Limits sampling to the most probable audio tokens to avoid stray artifacts." },
+      fa: { title: "Top-P (Nucleus Sampling)", html: "بازه 0.0 تا 1.0 (پیش‌فرض 1.0). دامنه انتخاب توکن‌های صوتی محتمل را محدود می‌کند تا از تولید صداهای عجیب جلوگیری شود." }
+    },
+    tts_minp: {
+      en: { title: "Min-P (Minimum Probability)", html: "Range 0.0 to 1.0 (default 0.05). Filters out audio tokens falling below this probability threshold." },
+      fa: { title: "Min-P (حداقل آستانه احتمال)", html: "بازه 0.0 تا 1.0 (پیش‌فرض 0.05). توکن‌هایی را که احتمال آن‌ها از این حد کمتر است حذف می‌کند." }
+    },
+    tts_rep: {
+      en: { title: "Repetition Penalty", html: "Range 1.0 to 2.0 (default 1.2). Discourages unnatural syllable loops or stuttering (1.0 disables the penalty)." },
+      fa: { title: "Repetition Penalty (جریمه تکرار)", html: "بازه 1.0 تا 2.0 (پیش‌فرض 1.2). از تکرار شدن غیرطبیعی هجاها یا گیر کردن صدا جلوگیری می‌کند (1.0 یعنی بدون جریمه)." }
+    },
+    tts_seed: {
+      en: { title: "Seed (Random Generator)", html: "Set to 0 for a random take on every run. Enter any fixed integer to reproduce an exact result." },
+      fa: { title: "Seed (بذر تصادفی)", html: "مقدار 0 به معنای تولید تصادفی در هر بار اجراست. عدد ثابت برای تکرارپذیری دقیق یک خروجی مشخص به کار می‌رود." }
+    },
     tts_tags: {
-          title: "راهنمای نگارش متن و تگ‌های Chatterbox",
-          html: `
-            <p style="margin-top:0;"><b>۱. طول بهینه هر برداشت:</b> ۱۵ تا ۳۰ کلمه (زیر ۲۵۰ کاراکتر) برای جلوگیری از کشیدگی یا افت کیفیت انتهای صدا.</p>
-            <p><b>۲. کنترل مکث و احساس در مدل فارسی فعلی:</b><br>
-            • برای مکث کوتاه از ویرگول (<b>،</b>) و برای مکث مکث‌دار یا تعلیق از سه‌نقطه (<b>...</b>) استفاده کنید.<br>
-            • از علائم <b>!</b> و <b>؟</b> برای تغییر آهنگ جمله استفاده کنید و کلمات را دقیقاً به شکل محاوره‌ای (مثلاً «می‌خوام»، «بذار») بنویسید.<br>
-            • شدت احساس و سرعت را با اسلایدرهای <b>Exaggeration</b> و <b>CFG Weight</b> تنظیم کنید.</p>
-            <p><b>۳. تگ‌های غیرکلامی (Paralinguistic Tags):</b><br>
-            تگ‌های <code>[laugh]</code>، <code>[chuckle]</code>، <code>[sigh]</code>، <code>[cough]</code>، <code>[gasp]</code>، <code>[sniff]</code>، <code>[groan]</code> و <code>[clear throat]</code> مخصوص نسخه‌های <b>Turbo / Nano (انگلیسی)</b> هستند. در مدل فارسی فعلی (Multilingual)، برای جلوگیری از خوانده‌شدن اشتباه یا خراب شدن صدا، این تگ‌ها و نام گوینده (مثل <code>Speaker 1:</code>) به‌صورت خودکار قبل از تولید صدا پاک‌سازی می‌شوند.</p>
-          `
-        }    
+      en: {
+        title: "Chatterbox Script & Tags Guide",
+        html: `
+          <p style="margin-top:0;"><b>1. Optimal length per take:</b> 15 to 30 words (under 250 characters) to prevent trailing artifacts or quality drift.</p>
+          <p><b>2. Pauses &amp; intonation:</b><br>
+          • Use commas (<b>,</b>) for short pauses and ellipses (<b>...</b>) for dramatic pauses.<br>
+          • Use <b>!</b> and <b>?</b> for natural pitch contour and write natural spoken phrasing.<br>
+          • Fine-tune expressiveness and pacing with the <b>Exaggeration</b> and <b>CFG Weight</b> sliders.</p>
+          <p><b>3. Paralinguistic tags:</b><br>
+          Tags like <code>[laugh]</code>, <code>[chuckle]</code>, <code>[sigh]</code>, <code>[cough]</code>, <code>[gasp]</code>, <code>[sniff]</code>, <code>[groan]</code>, and <code>[clear throat]</code> are for English Turbo/Nano variants only. On the Persian custom multilingual model they (and speaker labels like <code>Speaker 1:</code>) are automatically stripped before synthesis to keep speech clean.</p>
+        `
+      },
+      fa: {
+        title: "راهنمای نگارش متن و تگ‌های Chatterbox",
+        html: `
+          <p style="margin-top:0;"><b>۱. طول بهینه هر برداشت:</b> ۱۵ تا ۳۰ کلمه (زیر ۲۵۰ کاراکتر) برای جلوگیری از کشیدگی یا افت کیفیت انتهای صدا.</p>
+          <p><b>۲. کنترل مکث و احساس در مدل فارسی فعلی:</b><br>
+          • برای مکث کوتاه از ویرگول (<b>،</b>) و برای مکث طولانی یا تعلیق از سه‌نقطه (<b>...</b>) استفاده کنید.<br>
+          • از علائم <b>!</b> و <b>؟</b> برای تغییر آهنگ جمله استفاده کنید و کلمات را دقیقاً به شکل محاوره‌ای (مثلاً «می‌خوام»، «بذار») بنویسید.<br>
+          • شدت احساس و سرعت را با اسلایدرهای <b>Exaggeration</b> و <b>CFG Weight</b> تنظیم کنید.</p>
+          <p><b>۳. تگ‌های غیرکلامی (Paralinguistic Tags):</b><br>
+          تگ‌های <code>[laugh]</code>، <code>[chuckle]</code>، <code>[sigh]</code>، <code>[cough]</code>، <code>[gasp]</code>، <code>[sniff]</code>، <code>[groan]</code> و <code>[clear throat]</code> مخصوص نسخه‌های <b>Turbo / Nano (انگلیسی)</b> هستند. در مدل فارسی فعلی (Multilingual)، برای جلوگیری از خوانده‌شدن اشتباه یا خراب شدن صدا، این تگ‌ها و نام گوینده (مثل <code>Speaker 1:</code>) به‌صورت خودکار قبل از تولید صدا پاک‌سازی می‌شوند.</p>
+        `
+      }
+    }
   };
 
   function detectGuideKey(field) {
@@ -2245,8 +2512,10 @@
   }
 
   function openGuide(key) {
-    const g = GUIDES[key];
-    if (!g) return;
+    const entry = GUIDES[key];
+    if (!entry) return;
+    const lang = (window.hzLang && window.hzLang() === "fa") ? "fa" : "en";
+    const g = entry[lang] || entry.en || entry;
     document.getElementById("guide_title").textContent = g.title;
     document.getElementById("guide_body").innerHTML = g.html;
     document.getElementById("guide_modal").style.display = "flex";
@@ -2301,7 +2570,11 @@ function renderMarkdown(md) {
       if (typeof updateWfCharCounter === "function") updateWfCharCounter(id);
       try { el.dispatchEvent(new Event("input", { bubbles: true })); } catch (_) {}
     }
-    catch { alert("دسترسی کلیپ‌بورد توسط مرورگر مسدود شده است."); }
+    catch {
+      const _clipMsg = "دسترسی کلیپ‌بورد توسط مرورگر مسدود شده است.";
+      if (typeof showRenderError === "function") showRenderError(_clipMsg);
+      else console.warn(_clipMsg);
+    }
   }
   function clearText(id) {
     const el = document.getElementById(id);
@@ -2345,19 +2618,22 @@ function switchTab(tabId, btn) {
     }
   }
 
-  function applyAllowedTabs(allowedTabs) {
+  function applyAllowedTabs(allowedTabs, isGuest) {
     const allowed = new Set(allowedTabs || []);
     applyOfflineSubTabs(allowedTabs);
     const buttons = document.querySelectorAll(".tab-btn[data-tab]");
     let firstVisibleBtn = null;
+    let firstFreeBtn = null;
 
     buttons.forEach(btn => {
       const key = btn.dataset.tab;
       const alt = btn.dataset.tabAlt;
       const altKeys = alt ? alt.split(/\s+/) : [];
-      if (allowed.has(key) || altKeys.some(k => allowed.has(k))) {
+      const isAllowed = allowed.has(key) || altKeys.some(k => allowed.has(k));
+      if (isAllowed || (isGuest && key === "workflow")) {
         btn.style.display = "inline-block";
         if (!firstVisibleBtn) firstVisibleBtn = btn;
+        if (isAllowed && !firstFreeBtn) firstFreeBtn = btn;
       } else {
         btn.style.display = "none";
         btn.classList.remove("active");
@@ -2365,9 +2641,11 @@ function switchTab(tabId, btn) {
     });
 
     document.querySelectorAll(".tab-content").forEach(p => p.classList.remove("active"));
+    syncGuestWorkflowUi();
 
-    if (firstVisibleBtn) {
-      firstVisibleBtn.click();
+    const targetBtn = (isGuest && firstFreeBtn) ? firstFreeBtn : firstVisibleBtn;
+    if (targetBtn) {
+      targetBtn.click();
     }
   }
 
@@ -2476,19 +2754,13 @@ function switchTab(tabId, btn) {
       const net = _readNetError(data);
       if (net) { await authOverlayNet(net); return false; }
       if (!res.ok) throw new Error((data && data.detail) || "خطا در بررسی مجوزهای حساب");
-      const _isFa = (document.documentElement.getAttribute("lang") === "fa");
-      const _uid = data.user_id || "-";
-      const _cb = Number(data.credit_balance ?? 0).toFixed(1);
-      const _tu = Number(data.total_used ?? 0).toFixed(1);
-      document.getElementById("user_badge").textContent = _isFa ? `👤 کاربر: ${_uid}` : `👤 User: ${_uid}`;
-      document.getElementById("credit_badge").textContent = _isFa
-        ? `💰 موجودی: ${_cb} کردیت (مصرف کل: ${_tu})`
-        : `💰 Credit: ${_cb} (total used: ${_tu})`;
+      const isGuest = !!data.is_guest;
+      updateSessionBadges(data);
       const tabs = data.allowed_tabs || [];
-      applyAllowedTabs(tabs);
+      applyAllowedTabs(tabs, isGuest);
       authOverlay(false);
-      // Step B — ورک‌فلوها کاملاً مستقل و غیرمسدودکننده
-      if (tabs.includes("workflow")) { loadWorkflows(); }
+      // Step B — ورک‌فلوها فقط برای کاربران احراز هویت‌شده
+      if (!isGuest && tabs.includes("workflow")) { loadWorkflows(); }
       return true;
     } catch (e) {
       // فروریختن fetch (سرور محلی خاموش، آفلاین) → همان کارت آرام شبکه
@@ -3960,7 +4232,7 @@ function switchTab(tabId, btn) {
   // زبان‌هایی که راست‌به‌چپ نوشته می‌شوند
   const TTS_RTL_LANGS = new Set(["fa_custom", "ar", "he"]);
   const TTS_PLACEHOLDER = {
-    fa_custom: "دیالوگ محاوره‌ای را اینجا بنویس (بهینه: ۱۵ تا ۳۰ کلمه / زیر ۲۵۰ کاراکتر)...",
+    fa_custom: (window.hzLang && window.hzLang() === "fa") ? "دیالوگ محاوره‌ای را اینجا بنویس (بهینه: ۱۵ تا ۳۰ کلمه / زیر ۲۵۰ کاراکتر)..." : "Write dialogue script here (optimal: 15–30 words / under 250 chars)...",
     rtl: "Write the dialogue here (RTL language — Arabic / Hebrew script)...",
     ltr: "Write the dialogue in this language here (15–30 words works best)..."
   };
@@ -3983,6 +4255,9 @@ function switchTab(tabId, btn) {
   }
   // زبان → جهت متن، placeholder و راهنما
   function ttsLanguageChanged() {
+    const __ta = document.getElementById("tts_text");
+    const __sel = document.getElementById("tts_language");
+    if (__ta && __sel) { const __ui = window.hzLang ? window.hzLang() : "en"; __ta.setAttribute("dir", ["fa_custom","ar","he"].includes(__sel.value) ? "rtl" : (__ui === "fa" ? "rtl" : "ltr")); }
     const lang = ttsSelectedLanguage();
     const ta = document.getElementById("tts_text");
     const hint = document.getElementById("tts_lang_hint");
@@ -4006,7 +4281,7 @@ function switchTab(tabId, btn) {
     const n = document.getElementById("tts_notice");
     if (!n) return;
     n.innerHTML = html ? `<div style="padding:8px 12px; border-radius:9px; border:1px solid var(--hz-ok-border);
-      background:var(--hz-ok-bg); color:var(--hz-ok-text); font-size:12.5px; direction:rtl; text-align:right;">${html}</div>` : "";
+      background:var(--hz-ok-bg); color:var(--hz-ok-text); font-size:12.5px; direction:inherit; text-align:start;">${html}</div>` : "";
   }
 
   // ——— ⏱️ زمان هدف اختیاری: کنترل، تخمین زنده و نشان طول برداشت ———
@@ -4774,7 +5049,7 @@ function switchTab(tabId, btn) {
     if (!area) return;
     area.innerHTML = `<div style="padding:10px 12px; border-radius:10px; border:1px solid var(--hz-err-border);
       background:var(--hz-err-bg); color:var(--hz-err-text); font-size:13px; line-height:1.7; white-space:pre-wrap;
-      direction:rtl; text-align:right;">❌ خطا:<br>${String(msg).replace(/</g, "&lt;")}</div>`;
+      direction:inherit; text-align:start;">❌ خطا:<br>${String(msg).replace(/</g, "&lt;")}</div>`;
     laiSyncOutputCard();
   }
 
@@ -4911,7 +5186,7 @@ function switchTab(tabId, btn) {
         return '<div style="padding:5px 0; border-bottom:1px solid #1f2937;"><b>' + clnEsc(it.key) +
           '</b>: ' + clnEsc(it.value) + "</div>";
       }).join("") || "<div>هیچ برچسب متادیتایی یافت نشد.</div>";
-      box.innerHTML = '<div style="border:1px solid var(--hz-border); border-radius:10px; padding:10px; background:var(--hz-card-2); direction:rtl; text-align:right;">' +
+      box.innerHTML = '<div style="border:1px solid var(--hz-border); border-radius:10px; padding:10px; background:var(--hz-card-2); direction:inherit; text-align:start;">' +
         '<div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:8px;">' +
         '<span class="badge">C2PA: ' + c2pa + "</span>" +
         '<span class="badge">متادیتا: ' + Number(data.metadata_count || 0) + "</span>" +
@@ -5498,12 +5773,7 @@ function switchTab(tabId, btn) {
             _updPct(100);
             _updStage("تمام شد");
             _updRenderResult(job);
-            const btnMain = _updEl("updateBtn");
-            if (btnMain) {
-              btnMain.disabled = false;
-              btnMain.style.background = "var(--hz-accent-2)";
-              btnMain.textContent = "☁️ بررسی آپدیت";
-            }
+            _setUpdateBtnLabel(null, false);
             _updEl("upd_close_btn").disabled = false;
             const vb = _updEl("version_badge");
             if (vb && data.remote_version) vb.textContent = `v${data.remote_version}`;
@@ -5519,12 +5789,7 @@ function switchTab(tabId, btn) {
             _updEl("upd_restart").style.display = "none";
             _updErr("upd_result_err", "");
             _updEl("upd_close_btn").disabled = false;
-            const btnC = _updEl("updateBtn");
-            if (btnC) {
-              btnC.disabled = false;
-              btnC.style.background = "var(--hz-accent-2)";
-              btnC.textContent = "☁️ بررسی آپدیت";
-            }
+            _setUpdateBtnLabel(null, false);
           } else if (job.status === "error") {
             UPD.running = false;
             _updReset();
@@ -5537,12 +5802,7 @@ function switchTab(tabId, btn) {
             _updEl("upd_restart").style.display = "none";
             _updErr("upd_result_err", job.error || "خطای نامشخص");
             _updEl("upd_close_btn").disabled = false;
-            const btnMain = _updEl("updateBtn");
-            if (btnMain) {
-              btnMain.disabled = false;
-              btnMain.style.background = "var(--hz-accent-2)";
-              btnMain.textContent = "☁️ بررسی آپدیت";
-            }
+            _setUpdateBtnLabel(null, false);
             ACTIVE_JOBS["upd"] = null;
             _setStopVisible("upd", false);
           }
@@ -5560,19 +5820,30 @@ function switchTab(tabId, btn) {
         _updEl("upd_restart").style.display = "none";
         _updErr("upd_result_err", "خطا در ارسال درخواست آپدیت: " + e.message);
         _updEl("upd_close_btn").disabled = false;
-        const btnMain = _updEl("updateBtn");
-        if (btnMain) {
-          btnMain.disabled = false;
-          btnMain.style.background = "var(--hz-accent-2)";
-          btnMain.textContent = "☁️ بررسی آپدیت";
-        }
+        _setUpdateBtnLabel(null, false);
       });
+  }
+
+  function _setUpdateBtnLabel(text, pending) {
+    const b = document.getElementById("updateBtn");
+    if (b) {
+      b.disabled = false;
+      b.style.background = "";
+      b.style.color = pending ? "#4ade80" : "";
+      const sp = b.querySelector("span[data-i18n]") || b;
+      sp.textContent = text || (window.t ? window.t("topbar.update", "Check for Updates") : "Check for Updates");
+      if (pending) b.dataset.updatePending = "1"; else delete b.dataset.updatePending;
+    }
+    const dot = document.getElementById("hz_update_dot");
+    if (dot) dot.hidden = !pending;
   }
 
   async function checkAppUpdate(silent = true) {
     const btn = document.getElementById("updateBtn");
-    const prevLabel = btn ? btn.textContent : "";
-    if (btn) { btn.disabled = true; btn.textContent = "⏳ بررسی..."; }
+    const btnSpan = btn ? (btn.querySelector("span[data-i18n]") || btn) : null;
+    const prevLabel = btnSpan ? btnSpan.textContent : "";
+    if (btn) btn.disabled = true;
+    if (btnSpan) btnSpan.textContent = window.L ? window.L("Checking...", "در حال بررسی...") : "Checking...";
     try {
       const res = await fetch("/api/updater/check");
       let data = null;
@@ -5602,13 +5873,13 @@ function switchTab(tabId, btn) {
       document.getElementById("version_badge").textContent = `v${data.local_version}`;
 
       if (silent) {
-        // بررسی خودکار در پس‌زمینه: دکمه را برای آپدیت آماده کن، مودال باز نکن
-        if (data.has_update && btn) {
-          btn.style.background = "#16a34a";
-          btn.textContent = `⬆️ نصب آپدیت v${data.remote_version}`;
-          btn.dataset.updatePending = "1";
-        } else if (btn) {
-          btn.textContent = prevLabel || "☁️ بررسی آپدیت";
+        if (data.has_update) {
+          _setUpdateBtnLabel(
+            window.L ? window.L(`Install Update v${data.remote_version}`, `نصب آپدیت v${data.remote_version}`) : `Install Update v${data.remote_version}`,
+            true
+          );
+        } else {
+          _setUpdateBtnLabel(prevLabel || (window.t ? window.t("topbar.update", "Check for Updates") : "Check for Updates"), false);
         }
         return;
       }
@@ -5620,21 +5891,40 @@ function switchTab(tabId, btn) {
       _updErr("upd_err_box", "");
       const startBtn = _updEl("upd_start_btn");
       if (data.has_update) {
-        _updEl("upd_changelog").textContent = data.changelog || "بهبود عملکرد و رفع باگ (بدون توضیح منتشرشده)";
+        _updEl("upd_changelog").textContent = data.changelog || "Performance improvements and bug fixes.";
         if (startBtn) startBtn.style.display = "inline-block";
         _updShow("info");
-        if (btn) {
-          btn.style.background = "#16a34a";
-          btn.textContent = `⬆️ نصب آپدیت v${data.remote_version}`;
-        }
-      } else {
-        _updEl("upd_changelog").textContent = `✅ برنامه شما به‌روز است (نسخه ${data.local_version}).`;
+        const dot = document.getElementById("hz_update_dot");
+        if (dot) dot.hidden = false;
+        const btnLbl = btn ? (btn.querySelector("span[data-i18n]") || btn) : null;
+        if (btn) btn.style.color = "#4ade80";
+        if (btnLbl) btnLbl.textContent = window.L ? window.L(`Install Update v${data.remote_version}`, `نصب آپدیت v${data.remote_version}`) : `Install Update v${data.remote_version}`;
+      } else if (data.not_published) {
+        _updEl("upd_changelog").textContent = window.L
+          ? window.L(`✅ Running v${data.local_version} (no public release published yet).`, `✅ نسخه فعلی v${data.local_version} (هنوز نسخه عمومی منتشر نشده).`)
+          : `✅ Running v${data.local_version} (no public release published yet).`;
         if (startBtn) startBtn.style.display = "none";
         _updShow("info");
-        if (btn) { btn.style.background = "var(--hz-accent-2)"; btn.textContent = "☁️ بررسی آپدیت"; }
+        const dot = document.getElementById("hz_update_dot");
+        if (dot) dot.hidden = true;
+        const btnLbl = btn ? (btn.querySelector("span[data-i18n]") || btn) : null;
+        if (btn) btn.style.color = "";
+        if (btnLbl) btnLbl.textContent = window.L ? window.L("Check for Updates", "بررسی آپدیت") : "Check for Updates";
+      } else {
+        _updEl("upd_changelog").textContent = window.L
+          ? window.L(`✅ You are up to date (v${data.local_version}).`, `✅ برنامه شما به‌روز است (نسخه ${data.local_version}).`)
+          : `✅ You are up to date (v${data.local_version}).`;
+        if (startBtn) startBtn.style.display = "none";
+        _updShow("info");
+        const dot = document.getElementById("hz_update_dot");
+        if (dot) dot.hidden = true;
+        const btnLbl = btn ? (btn.querySelector("span[data-i18n]") || btn) : null;
+        if (btn) btn.style.color = "";
+        if (btnLbl) btnLbl.textContent = window.L ? window.L("Check for Updates", "بررسی آپدیت") : "Check for Updates";
       }
     } catch (e) {
-      if (btn) { btn.disabled = false; btn.textContent = prevLabel || "☁️ بررسی آپدیت"; }
+      if (btn) btn.disabled = false;
+      _setUpdateBtnLabel(prevLabel || (window.t ? window.t("topbar.update", "Check for Updates") : "Check for Updates"), false);
       if (silent) return;
       UPD.data = null;
       UPD.running = false;
@@ -5698,6 +5988,444 @@ function switchTab(tabId, btn) {
       btn.textContent = label;
     }
   }
+
+  /* ---------- Global Index Bilingual Sync (EN default / FA persistent) ---------- */
+  const HZ_IDX_EXACT = {
+    "🛒 خرید کردیت": "🛒 Buy Credits",
+    "🔍 آپ‌اسکیل و حذف نویز": "🔍 Upscale & Denoise",
+    "بزرگ‌نمایی عکس و ویدیو با موتور Vulkan — بدون GPU/CUDA و بدون مصرف کردیت": "Upscale images & videos with Vulkan — no GPU/CUDA or cloud credits needed",
+    "در حال بررسی...": "Checking...",
+    "⬇️ دانلود و نصب موتور": "⬇️ Download & Install Engine",
+    "💡 راهنما و تنظیمات پیشنهادی": "💡 Tips & Recommended Settings",
+    "مدل": "Model",
+    "realesrgan-x4plus (واقع‌گرا)": "realesrgan-x4plus (Photo-realistic)",
+    "realesrgan-x4plus-anime (انیمه)": "realesrgan-x4plus-anime (Anime)",
+    "realesr-animevideov3 (ویدیو انیمه)": "realesr-animevideov3 (Anime Video)",
+    "مقیاس (Scale)": "Scale",
+    "خودکار": "Auto",
+    "پیش‌فرض مدل (۴x برای مدل‌های ۴x-only)": "Model default (4x for 4x-only models)",
+    "مدل‌های x4plus فقط ۴x هستند؛ اگر ۲x/۳x انتخاب شود خودکار به ۴x ارتقا می‌یابد.": "x4plus models are 4x-only; selecting 2x/3x auto-upgrades to 4x.",
+    "ورودی عکس یا ویدیو (JPG, PNG, WEBP, MP4, MOV, MKV)": "Image or Video Input (JPG, PNG, WEBP, MP4, MOV, MKV)",
+    "فایلی انتخاب نشده است.": "No file selected.",
+    "هنوز فایلی انتخاب نشده است.": "No file selected yet.",
+    "🚀 اجرای Real-ESRGAN": "🚀 Run Real-ESRGAN",
+    "حذف نویز (Noise)": "Denoise Level",
+    "-1 (پیشنهادی برای ویدیو)": "-1 (Recommended for video)",
+    "0 (بدون حذف نویز)": "0 (No denoise)",
+    "1 (فقط 2x)": "1 (2x only)",
+    "2 (فقط 2x)": "2 (2x only)",
+    "3 (قوی‌ترین)": "3 (Strongest)",
+    "🚀 اجرای Real-CUGAN": "🚀 Run Real-CUGAN",
+    "آماده برای اجرا": "Ready to run",
+    "آماده": "Ready",
+    "⏹️ توقف": "⏹️ Stop",
+    "پیش‌نمایش خروجی": "Output Preview",
+    "خروجی ابزار (تصویر، ویدیو یا صدا) پس از اجرا اینجا نمایش داده می‌شود.": "Tool output (image, video, or audio) will appear here after running.",
+    "⚡ نرم‌افزار مکمل ویندوز: Winxvideo AI (رایگان برای کاربران ایرانی)": "⚡ Companion Windows App: Winxvideo AI",
+    "آپ‌اسکیل سریع ویدیو و عکس تا 4K، افزایش فریم‌ریت (تا 120/240fps)، لرزش‌گیری و کاهش حجم با شتاب سخت‌افزاری — بدون اینترنت و بدون مصرف کردیت.": "Fast hardware-accelerated 4K video/image upscaling, FPS boost (up to 120/240fps), stabilization & compression — offline with zero credits.",
+    "⬇️ نسخه کامل (Soft98)": "⬇️ Full Version (Soft98)",
+    "⬇️ لینک جایگزین با فعال‌ساز (SoftGozar)": "⬇️ Mirror Link (SoftGozar)",
+    "🎞️ فریم‌ریت و اسلوموشن (RIFE)": "🎞️ FPS & Slow-Mo (RIFE)",
+    "درون‌یابی فریم با هوش مصنوعی — روان‌سازی حرکت و اسلوموشن بدون پرش": "AI frame interpolation — smooth motion & flicker-free slow-mo",
+    "ورودی ویدیو (MP4, MOV, MKV, WEBM) — مشترک RIFE و تبدیل FPS": "Video Input (MP4, MOV, MKV, WEBM) — shared by RIFE & FPS Convert",
+    "همین فایل هم برای RIFE (کارت هوشمند) و هم برای تبدیل سریع FPS (کارت FFmpeg) استفاده می‌شود.": "This file is shared by both RIFE (AI) and quick FFmpeg FPS conversion.",
+    "🤖 فریم ریت و اسلوموشن هوشمند (RIFE AI - Vulkan)": "🤖 AI Frame Interpolation (RIFE - Vulkan)",
+    "حالت درون‌یابی": "Interpolation Mode",
+    "2x — دو برابر کردن FPS": "2x — Double FPS",
+    "4x — چهار برابر کردن FPS": "4x — Quadruple FPS",
+    "slowmo_2x — اسلوموشن ۲x نرم (FPS اصلی حفظ می‌شود)": "slowmo_2x — Smooth 2x slow-mo (keeps original FPS)",
+    "RIFE فقط روی ویدیو کار می‌کند؛ فایل صوتی اصل ویدیو حفظ می‌شود.": "RIFE processes video only; the original audio track is preserved.",
+    "🚀 اجرای RIFE": "🚀 Run RIFE",
+    "⚡ تبدیل سریع فریم ریت (FFmpeg FPS)": "⚡ Fast Frame Rate Convert (FFmpeg FPS)",
+    "فریم‌ریت هدف (Target FPS)": "Target FPS",
+    "بازه مجاز ۱ تا ۲۴۰ — تبدیل سریع با FFmpeg بدون هوش مصنوعی (بدون فریم ساختگی).": "Allowed range 1–240 — fast FFmpeg conversion without AI interpolation.",
+    "شامل صدا (AAC) — اگر ویدیو صدا نداشته باشد خودکار نادیده گرفته می‌شود": "Include audio (AAC) — skipped automatically for silent videos",
+    "🎞 تبدیل FPS کل ویدیو": "🎞 Convert Video FPS",
+    "📝 زیرنویس خودکار (Whisper.cpp)": "📝 Auto Subtitles (Whisper.cpp)",
+    "تبدیل گفتار فارسی/انگلیسی به زیرنویس زمان‌بندی‌شده SRT و متن TXT": "Transcribe speech to timed SRT subtitles and plain TXT",
+    "موتور: در حال بررسی...": "Engine: checking...",
+    "مدل: در حال بررسی...": "Model: checking...",
+    "⬇️ نصب موتور Whisper.cpp": "⬇️ Install Whisper.cpp Engine",
+    "زبان": "Language",
+    "auto (تشخیص خودکار)": "auto (Auto Detect)",
+    "فارسی": "Persian",
+    "انگلیسی": "English",
+    "⬇️ دانلود مدل": "⬇️ Download Model",
+    "حداکثر طول هر زیرنویس": "Max chars per cue",
+    "کوتاه — ریلز / شورتس (۲۵ کاراکتر)": "Short — Reels / Shorts (25 chars)",
+    "استاندارد — پیشنهادی (۴۲ کاراکتر)": "Standard — Recommended (42 chars)",
+    "بلند — یوتیوب / فیلم (۷۵ کاراکتر)": "Long — YouTube / Film (75 chars)",
+    "دقت زمان‌بندی و صوت": "Timing & Audio Precision",
+    "🎯 فیلتر عصبی تشخیص گفتار (Silero VAD) + حذف خودکار افکت‌های صوتی/موسیقی": "🎯 Neural Speech Filter (Silero VAD) + auto-strip SFX/music",
+    "🔊 پاک‌سازی نویز و تقویت گفتار قبل از تشخیص": "🔊 Clean noise & enhance speech before transcription",
+    "ورودی صدا یا ویدیو (MP3, WAV, M4A, MP4, MOV)": "Audio or Video Input (MP3, WAV, M4A, MP4, MOV)",
+    "مدل سریع = پیش‌نویس سریع · مدل medium = دقیق‌ترین فارسی و کندتر. موتور و مدل جداگانه نصب می‌شوند.": "Fast model = quick draft · medium = highest accuracy, slower. Engine & models install separately.",
+    "🚀 ساخت زیرنویس": "🚀 Generate Subtitles",
+    "🧹 پاکساز متادیتا و واترمارک": "🧹 Metadata & Watermark Cleaner",
+    "بازرسی C2PA / EXIF / XMP و پاکسازی سه سطحی SynthID — کاملاً آفلاین و بدون کردیت": "Inspect C2PA / EXIF / XMP & 3-level SynthID cleaning — fully offline",
+    "آفلاین · CPU-only": "Offline · CPU-only",
+    "🌐 تست آنلاین SynthID": "🌐 Online SynthID Check",
+    "🔍 بازرسی فایل": "🔍 Inspect File",
+    "فایل رسانه (عکس، ویدیو یا صدا: JPG, PNG, WEBP, MP4, MOV, MP3, WAV)": "Media File (JPG, PNG, WEBP, MP4, MOV, MP3, WAV)",
+    "با انتخاب فایل، بازرسی C2PA/EXIF/XMP خودکار اجرا می‌شود؛ انتخاب دوباره همان فایل هم دوباره بازرسی می‌کند.": "Selecting a file runs C2PA/EXIF/XMP inspection automatically.",
+    "🔍 بازرسی دستی فایل": "🔍 Inspect Manually",
+    "🧼 پاکسازی": "🧼 Clean Media",
+    "سطح پاکسازی": "Cleaning Level",
+    "۱. متادیتا (بدون تغییر پیکسل)": "1. Metadata only (lossless pixels)",
+    "۲. متعادل (چرخش/برش میکرو — پیشنهادی SynthID)": "2. Balanced (micro-crop/rotate — recommended for SynthID)",
+    "۳. قوی (بازسازی Vulkan + نویز)": "3. Strong (Vulkan rebuild + micro-noise)",
+    "متادیتا فقط برچسب‌ها را حذف می‌کند · متعادل رد SynthID را با تغییر جزئی پیکسل می‌شکند · قوی بازسازی بافتی انجام می‌دهد.": "Metadata strips tags only · Balanced disrupts SynthID subtly · Strong performs texture reconstruction.",
+    "بازسازی Vulkan (Real-ESRGAN)": "Vulkan Rebuild (Real-ESRGAN)",
+    "بله (در صورت نصب)": "Yes (if installed)",
+    "خیر": "No",
+    "فقط در سطح «قوی» استفاده می‌شود.": "Used only in Strong mode.",
+    "🚀 شروع پاکسازی": "🚀 Start Cleaning",
+    "✂️ برش و استخراج فریم": "✂️ Cut & Frame Extract",
+    "FFprobe، استخراج تک‌فریم و برش کلیپ — FFmpeg لوکال": "FFprobe inspection, single-frame grab & clip trim — local FFmpeg",
+    "🎬 ورودی ویدیو این تب": "🎬 Video Input",
+    "🎬 انتخاب ویدیو برای برش و استخراج فریم (MP4, MOV, MKV, WEBM)": "🎬 Select video to trim or extract frames (MP4, MOV, MKV, WEBM)",
+    "✕ پاک کردن": "✕ Clear",
+    "با انتخاب فایل، ویدیو خودکار آپلود و با FFprobe آنالیز می‌شود؛ نیازی به دکمه اضافه نیست.": "Selecting a file uploads and probes it via FFprobe automatically.",
+    "🛠 عملیات‌های این تب": "🛠 Operations",
+    "🖼️ استخراج تک‌فریم (JPG / PNG)": "🖼️ Extract Single Frame (JPG / PNG)",
+    "ابتدا یک ویدیو بارگذاری کنید": "Load a video first",
+    "فریم:": "Frame:",
+    "🖼️ استخراج این فریم": "🖼️ Extract Frame",
+    "✂️ برش کلیپ (بر اساس ثانیه)": "✂️ Trim Clip (by seconds)",
+    "شروع از": "Start From",
+    "انتها (End)": "End",
+    "ابتدا (Beginning)": "Beginning",
+    "زمان دلخواه (Custom)": "Custom time",
+    "شروع از ثانیه": "Start at (s)",
+    "انتخاب «زمان دلخواه» فیلد ثانیه شروع را فعال و هایلایت می‌کند.": "Choosing Custom enables the start-second field.",
+    "مدت (ثانیه)": "Duration (s)",
+    "فریم‌ریت (FPS)": "Frame Rate (FPS)",
+    "شامل صدا (AAC 192 kbps) — برای ویدیوی بی‌صدا خودکار نادیده گرفته می‌شود": "Include audio (AAC 192 kbps) — ignored for silent videos",
+    "✂️ برش و ذخیره کلیپ": "✂️ Trim & Save Clip",
+    "مدت و شروع باید داخل طول ویدیو باشد؛ مقدار بیشتر به انتهای ویدیو محدود می‌شود.": "Start and duration are clamped to the video length.",
+    "📊 اطلاعات فنی ویدیو (FFprobe)": "📊 Technical Info (FFprobe)",
+    "ویدیویی بارگذاری نشده است.": "No video loaded.",
+    "🎙️ استودیو صدا (Chatterbox)": "🎙️ Voice Studio (Chatterbox)",
+    "فارسی اختصاصی + ۲۳ زبان استاندارد Chatterbox Multilingual — CPU-only، ۱ تا ۸ برداشت": "Persian custom + 23 standard Chatterbox Multilingual languages — CPU-only, 1–8 takes",
+    "🔒 CPU-only (قفل‌شده)": "🔒 CPU-only (locked)",
+    "استودیوی صدای Chatterbox (۱ تا ۸ برداشت)": "Chatterbox Voice Studio (1–8 takes)",
+    "زبان (Language)": "Language",
+    "🇮🇷 فارسی اختصاصی (مدل فاین‌تیون — پیش‌فرض)": "🇮🇷 Persian Custom (fine-tuned — default)",
+    "فارسی اختصاصی = مدل فاین‌تیون فارسی. زبان‌های استاندارد با مدل پایه Chatterbox تلفظ می‌شوند.": "Persian custom uses the fine-tuned model; other languages use the base Chatterbox model.",
+    "تعداد برداشت (۱ تا ۸)": "Takes (1–8)",
+    "لحن آماده (Preset)": "Voice Preset",
+    "محاوره‌ای طبیعی": "Natural Conversational",
+    "جدی / کمدی خشک (Deadpan)": "Deadpan / Dry Comedy",
+    "طعنه‌آمیز (Sarcastic)": "Sarcastic",
+    "هیجانی / نمایشی": "Excited / Dramatic",
+    "تصادفی": "Random",
+    "صفر (خودکار)": "Zero (Auto)",
+    "⏱️ تنظیم زمان هدف خروجی (اختیاری)": "⏱️ Target Output Duration (optional)",
+    "زمان هدف (ثانیه)": "Target Duration (s)",
+    "مثلاً 6": "e.g. 6",
+    "تنظیم هوشمند سرعت بدون تغییر زیر و بمی صدا (حفظ Pitch) + ۰.۵ ثانیه مکث طبیعی ثابت روی همه خروجی‌ها": "Smart pitch-preserving tempo fit + 0.5s natural pad on all outputs",
+    "🎛 تنظیمات پیشرفته تولید صدا": "🎛 Advanced Voice Settings",
+    "فایل صدای مرجع برای کلون لهجه و لحن (اختیاری — ۶ تا ۱۰ ثانیه تمیز: WAV, MP3, M4A)": "Reference voice for cloning (optional — 6–10s clean WAV/MP3/M4A)",
+    "بدون صدای مرجع (اختیاری)": "No reference audio (optional)",
+    "متن دیالوگ": "Dialogue Script",
+    "(۰ کاراکتر / ۰ کلمه)": "(0 chars / 0 words)",
+    "کپی": "Copy",
+    "پیست": "Paste",
+    "پاک": "Clear",
+    "دیالوگ محاوره‌ای را اینجا بنویس (بهینه: ۱۵ تا ۳۰ کلمه / زیر ۲۵۰ کاراکتر)...": "Write dialogue script here (optimal: 15–30 words / under 250 chars)...",
+    "🎙 تولید برداشت‌های صدا": "🎙 Generate Voice Takes",
+    "🗑 پاک کردن برداشت‌های اضافه": "🗑 Clean Extra Takes",
+    "راهنما": "Guide",
+    "بستن ✕": "Close ✕",
+    "بدون LoRA (خام)": "No LoRA (Raw)",
+    "🔍 جستجوی LoRA...": "🔍 Search LoRA...",
+    "برای این مدل هنوز LoRA ثبت نشده است": "No LoRA registered for this model yet",
+    "منبع LoRA": "LoRA source",
+    "🖌️ ویرایشگر ماسک (اینپینت / اوتپینت)": "🖌️ Mask Editor (Inpaint / Outpaint)",
+    "🖌️ براش اینپینت (Inpaint)": "🖌️ Inpaint Brush",
+    "🖼️ اوتپینت (گسترش کادر)": "🖼️ Outpaint (Expand)",
+    "اندازه براش": "Brush Size",
+    "نسبت کادر خروجی": "Output Ratio",
+    "🧹 پاک کردن ماسک": "🧹 Clear Mask",
+    "زمینه مشکی / خطوط قرمز (red channel)": "Black background / red stroke (red channel)",
+    "آپلود دستی ماسک (جایگزین)": "Manual mask upload (override)",
+    "انتخاب فایل: کلیک کنید یا فایل را اینجا بکشید": "Choose file: click or drag & drop here",
+    "پخش / توقف پیش‌نمایش": "Play / Pause preview",
+    "کلیک کنید یا فایل را اینجا بکشید": "Click or drag & drop file here",
+    "حذف فایل انتخاب‌شده": "Remove selected file",
+    "متن را اینجا وارد کنید...": "Enter text here...",
+    "اختیاری": "Optional",
+    "فعال": "Enabled",
+    "غیرفعال": "Disabled",
+    "📝 پرامپت و متن‌ها": "📝 Prompts & Text",
+    "📎 فایل‌های ورودی (رسانه)": "📎 Media Inputs",
+    "⚙️ تنظیمات و پارامترها": "⚙️ Settings & Parameters",
+    "🖌️ ویرایش ماسک و اینپینت": "🖌️ Inpaint & Mask",
+    "🎨 کتابخانه LoRA (استایل و مهارت)": "🎨 LoRA Library",
+    "🖼️ تصویر": "🖼️ Image",
+    "🎬 ویدیو": "🎬 Video",
+    "🎵 صدا": "🎵 Audio",
+    "🖼️ تصاویر": "🖼️ Images",
+    "🎬 ویدیوها": "🎬 Videos",
+    "🎵 فایل‌های صوتی": "🎵 Audio Files",
+    "فایلی انتخاب نشده": "No file selected",
+    "هیچ ورکفلویی فعال نیست": "No workflows enabled",
+    "هیچ ورک‌فلویی فعال نیست": "No workflows enabled",
+    "هنوز ورک‌فلویی برای اکانت شما فعال نشده است.": "No workflows are enabled for your account yet.",
+    "در حال دریافت...": "Loading...",
+    "در حال پردازش...": "Processing...",
+    "⏳ در حال توقف...": "⏳ Stopping...",
+    "⏹️ عملیات توسط کاربر متوقف شد": "⏹️ Cancelled by user",
+    "📂 باز کردن پوشه مقصد": "📂 Open Output Folder",
+    "⬇️ دانلود SRT": "⬇️ Download SRT",
+    "⬇️ دانلود TXT": "⬇️ Download TXT",
+    "⬇️ دانلود فایل پاکشده": "⬇️ Download Cleaned File",
+    "فایل‌های ذخیره‌شده:": "Saved files:",
+    "جزئیات فنی (برای پشتیبانی)": "Technical details (for support)",
+    "▸ فهرست فایل‌های به‌روزرسانی‌شده": "▸ Updated files list",
+    "▾ فهرست فایل‌های به‌روزرسانی‌شده": "▾ Updated files list",
+    "☁️ بررسی آپدیت": "☁️ Check Updates",
+    "⏳ بررسی...": "⏳ Checking...",
+    "در حال تست...": "Testing...",
+    "⏳ در حال تست...": "⏳ Testing...",
+    "⚪ مستقیم": "⚪ Direct",
+    "✅ فعال": "✅ Active",
+    "⚠️ ناموفق": "⚠️ Failed",
+    "❌ خطا": "❌ Error",
+    "http://127.0.0.1:7890 یا socks5://127.0.0.1:10808": "http://127.0.0.1:7890 or socks5://127.0.0.1:10808",
+    "— برای عکس و ویدیوی واقعی (چهره، پرتره، طبیعت): جزئیات می‌سازد و هویت چهره را تغییر نمی‌دهد.": "— For real photos & videos (faces, portraits, nature): adds detail while preserving identity.",
+    "بالاترین کیفیت ·": "highest quality ·",
+    "برای انیمه ثابت ·": "for still anime ·",
+    "سریع‌ترین برای ویدیو (2x/3x/4x).": "fastest for video (2x/3x/4x).",
+    "— برای انیمه و تصاویر 2D همراه با حذف نویز. در": "— For anime & 2D art with denoising. At",
+    "فقط نویز": "only denoise levels",
+    "مجاز است (نویز 1 و 2 خودکار غیرفعال می‌شود).": "are allowed (levels 1 & 2 auto-disabled).",
+    "پشتیبانی می‌شود — گزینه‌های 1 و 2 غیرفعال و پنهان می‌شوند.": "are supported — options 1 & 2 are disabled.",
+    "برای ویدیو، فریم‌ها PNG استخراج و پس از آپ‌اسکیل با صدا و FPS اصلی دوباره mux می‌شوند؛ فایل نهایی در پوشه": "For video, frames extract as PNG, upscale, then remux with original audio & FPS into the shot's",
+    "شات ذخیره می‌گردد.": "folder.",
+    "⚠️ در 3x و 4x فقط نویز": "⚠️ At 3x and 4x only denoise",
+    "— تبدیل ۲۴fps به ۴۸fps با حرکت نرم؛ انتخاب امن و پیشنهادی برای بیشتر کلیپ‌ها.": "— Smooth 24fps→48fps doubling; recommended safe pick for most clips.",
+    "— فوق‌نرم (۲۴ → ۹۶fps)؛ دو پاس پشت‌سرهم اجرا می‌شود و زمان پردازش تقریباً دو برابر است.": "— Ultra-smooth (24→96fps); runs 2 passes (~2x render time).",
+    "— اسلوموشن واقعی: FPS خروجی حفظ می‌شود و مدت دو برابر می‌گردد (صدا با": "— True slow-mo: keeps original FPS & doubles duration (audio stretched via",
+    "هم‌زمان کشیده می‌شود).": "in sync).",
+    "برای کلیپ‌های کوتاه H3 (۵ تا ۱۵ ثانیه) بهترین نتیجه را می‌دهد؛ روی ویدیوهای طولانی، فریم‌ها روی دیسک زیاد می‌شوند.": "Best for short clips (5–15s); longer videos create many PNG frames on disk.",
+    "صدا یا ویدیو به WAV 16kHz mono تبدیل می‌شود و خروجی به‌صورت": "Audio/video is converted to 16kHz mono WAV and saved as",
+    "<نام>_whisper.srt": "<name>_whisper.srt",
+    "ذخیره می‌گردد (قابل دانلود از همین تب).": "(downloadable right from this tab).",
+    "— سریع‌ترین، مناسب تست و پیش‌نویس.": "— Fastest, great for drafts.",
+    "— متعادل و بهترین انتخاب روزمره برای فارسی.": "— Balanced daily choice.",
+    "— دقیق‌ترین برای فارسی (دیکشنری محاوره‌ای بهتر)، اما چند برابر کندتر و حجیم‌تر.": "— Highest accuracy, larger & slower.",
+    "اگر فایل انتخابی نصب نشده باشد، دکمه «⬇️ دانلود مدل» زیر همین فیلد ظاهر می‌شود.": "If the selected model is missing, the ⬇️ Download Model button appears below.",
+    "بازه فریم:": "Frame range:",
+    "تا": "to",
+    "تعداد فریم − ۱": "total frames − 1",
+    "— اسلایدر، دکمه‌های پله‌ای و شمارنده هم‌زمان حرکت می‌کنند و پیش‌نمایش همان فریم را نشان می‌دهند.": "— Slider, step buttons, and counter stay synced with live preview.",
+    "انگلیسی - English": "English",
+    "عربی - Arabic": "Arabic",
+    "ترکی - Turkish": "Turkish",
+    "فرانسوی - French": "French",
+    "آلمانی - German": "German",
+    "اسپانیایی - Spanish": "Spanish",
+    "ایتالیایی - Italian": "Italian",
+    "روسی - Russian": "Russian",
+    "پرتغالی - Portuguese": "Portuguese",
+    "چینی - Chinese": "Chinese",
+    "ژاپنی - Japanese": "Japanese",
+    "کره‌ای - Korean": "Korean",
+    "هندی - Hindi": "Hindi",
+    "هلندی - Dutch": "Dutch",
+    "لهستانی - Polish": "Polish",
+    "سوئدی - Swedish": "Swedish",
+    "نروژی - Norwegian": "Norwegian",
+    "دانمارکی - Danish": "Danish",
+    "فنلاندی - Finnish": "Finnish",
+    "یونانی - Greek": "Greek",
+    "عبری - Hebrew": "Hebrew",
+    "مالایی - Malay": "Malay",
+    "سواحیلی - Swahili": "Swahili",
+    "Exaggeration (احساس)": "Exaggeration (Emotion)",
+    "CFG Weight (سرعت/دقت)": "CFG Weight (Speed/Clarity)",
+    "Temperature (تنوع)": "Temperature (Diversity)",
+    "و": "and",
+    "،": ","
+  };
+
+  function _idxSweepEn(root) {
+    if (!root || (window.hzLang && window.hzLang() === "fa")) return;
+    if (window.hzApplyMap) window.hzApplyMap(root, HZ_IDX_EXACT, "en");
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    let node;
+    while ((node = walker.nextNode())) {
+      const p = node.parentElement;
+      if (!p) continue;
+      const tag = p.tagName;
+      if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "CODE" || tag === "PRE") continue;
+      if (p.closest && p.closest("#hzskin-bar, #tab_videoedit, #tab_analyzer, #hz-ad-root, #tts_language, #lai_lang_whisper")) continue;
+      const raw = node.nodeValue;
+      if (/[\u0600-\u06FF]/.test(raw) && window.tWorkflowText) {
+        if (node._hzOrigFa == null) node._hzOrigFa = raw;
+        const tr = window.tWorkflowText(raw);
+        if (tr && !/[\u0600-\u06FF]/.test(tr)) node.nodeValue = tr;
+      }
+    }
+    root.querySelectorAll("[title],[placeholder]").forEach(el => {
+      if (el.closest && el.closest("#hzskin-bar, #tab_videoedit, #tab_analyzer, #hz-ad-root")) return;
+      ["title", "placeholder"].forEach(attr => {
+        if (!el.hasAttribute(attr)) return;
+        const val = el.getAttribute(attr);
+        if (/[\u0600-\u06FF]/.test(val) && window.tWorkflowText) {
+          const key = "hzOrig_" + attr;
+          if (el.dataset[key] == null) el.dataset[key] = val;
+          const tr = window.tWorkflowText(val);
+          if (tr) el.setAttribute(attr, tr);
+        }
+      });
+    });
+  }
+
+  function _captureWfFormValues() {
+    const snap = { values: {}, checks: {}, files: {} };
+    document.querySelectorAll("#dynamic_form_container [data-fkey]").forEach(el => {
+      const k = el.getAttribute("data-fkey");
+      if (!k) return;
+      if (el.type === "checkbox") snap.checks[k] = el.checked;
+      else if (el.type === "file") {
+        if (el.files && el.files.length) snap.files[k] = el.files;
+      } else {
+        snap.values[k] = el.value;
+      }
+    });
+    const ls = document.getElementById("lora_search");
+    if (ls) snap._loraSearch = ls.value;
+    const collapsed = {};
+    document.querySelectorAll("#dynamic_form_container .wf-section-box[data-group-id]").forEach(b => {
+      collapsed[b.getAttribute("data-group-id")] = b.classList.contains("collapsed");
+    });
+    snap._collapsed = collapsed;
+    return snap;
+  }
+
+  function _restoreWfFormValues(snap) {
+    if (!snap) return;
+    document.querySelectorAll("#dynamic_form_container [data-fkey]").forEach(el => {
+      const k = el.getAttribute("data-fkey");
+      if (!k) return;
+      if (el.type === "checkbox" && k in snap.checks) el.checked = snap.checks[k];
+      else if (el.type === "file" && snap.files[k]) {
+        try {
+          el.files = snap.files[k];
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+        } catch (_) {}
+      } else if (k in snap.values) {
+        el.value = snap.values[k];
+        if (el.type === "range") {
+          const valSpan = document.getElementById("val_" + el.id);
+          if (valSpan) valSpan.textContent = el.value;
+        }
+      }
+    });
+    const ls = document.getElementById("lora_search");
+    if (ls && snap._loraSearch) { ls.value = snap._loraSearch; if (typeof filterLoraOptions === "function") filterLoraOptions(); }
+    if (snap._collapsed) {
+      document.querySelectorAll("#dynamic_form_container .wf-section-box[data-group-id]").forEach(b => {
+        const gid = b.getAttribute("data-group-id");
+        if (gid in snap._collapsed) {
+          b.classList.toggle("collapsed", !!snap._collapsed[gid]);
+          const chev = b.querySelector(".wf-section-chevron");
+          if (chev) chev.textContent = snap._collapsed[gid] ? "▸" : "▾";
+        }
+      });
+    }
+  }
+
+  function _applyIndexLang(lang) {
+    lang = lang === "fa" ? "fa" : "en";
+    const roots = ["tab_workflow", "tab_upscale", "tab_promptforge", "guide_modal", "updater_modal", "auth_overlay", "buy_credits_btn"];
+    roots.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (window.hzApplyMap) window.hzApplyMap(el, HZ_IDX_EXACT, lang);
+      if (lang === "en") _idxSweepEn(el);
+    });
+    // Keep intentional language names pure English in EN mode (0 Persian script!)
+    const ttsLang = document.getElementById("tts_language");
+    if (ttsLang) {
+      Array.from(ttsLang.querySelectorAll("optgroup")).forEach(og => {
+        if (!og.dataset.hzOrigFa && /[\u0600-\u06FF]/.test(og.label)) og.dataset.hzOrigFa = og.label;
+        og.label = lang === "fa"
+          ? (og.dataset.hzOrigFa || "🌍 زبان‌های استاندارد Chatterbox")
+          : "🌍 Standard Chatterbox Languages";
+      });
+      Array.from(ttsLang.options).forEach(o => {
+        if (o.value === "fa_custom") {
+          o.textContent = lang === "fa"
+            ? "🇮🇷 فارسی اختصاصی (مدل فاین‌تیون — پیش‌فرض)"
+            : "🇮🇷 Persian (Custom Fine-Tuned — Default)";
+        } else if (o.dataset && o.dataset.hzOrigFa == null && /[\u0600-\u06FF]/.test(o.textContent)) {
+          o.dataset.hzOrigFa = o.textContent;
+        }
+        if (o.value !== "fa_custom") {
+          if (lang === "fa" && o.dataset.hzOrigFa) o.textContent = o.dataset.hzOrigFa;
+          else if (lang === "en" && o.dataset.hzOrigFa && HZ_IDX_EXACT[o.dataset.hzOrigFa.trim()]) {
+            o.textContent = HZ_IDX_EXACT[o.dataset.hzOrigFa.trim()];
+          }
+        }
+      });
+      const ttsTa = document.getElementById("tts_text");
+      if (ttsTa) {
+        const isRtlVoice = ["fa_custom", "ar", "he"].includes(ttsLang.value);
+        ttsTa.setAttribute("dir", isRtlVoice ? "rtl" : (lang === "fa" ? "rtl" : "ltr"));
+      }
+    }
+    const whLang = document.getElementById("lai_lang_whisper");
+    if (whLang) {
+      Array.from(whLang.options).forEach(o => {
+        if (o.value === "fa") o.textContent = lang === "fa" ? "فارسی" : "Persian";
+        if (o.value === "en") o.textContent = lang === "fa" ? "انگلیسی" : "English";
+        if (o.value === "auto") o.textContent = lang === "fa" ? "auto (تشخیص خودکار)" : "auto (Auto Detect)";
+      });
+    }
+    // Re-render workflow sidebar & active form while preserving ALL input values & files
+    if (Array.isArray(WORKFLOWS) && WORKFLOWS.length) {
+      const snap = _captureWfFormValues();
+      wfRenderSidebar(WORKFLOWS, WF_ACTIVE);
+      const wf = WORKFLOWS.find(w => w.key === WF_ACTIVE);
+      if (wf) {
+        const title = document.getElementById("wf_active_title");
+        if (title) title.textContent = window.tWorkflowText ? window.tWorkflowText(wf.label || wf.key) : (wf.label || wf.key);
+        const keyEl = document.getElementById("wf_active_key");
+        if (keyEl) keyEl.textContent = `${wf.key} · ${(wf.schema || []).length} ${lang === "fa" ? "فیلد" : "fields"}`;
+        renderDynamicForm();
+        _restoreWfFormValues(snap);
+      }
+    }
+    try { if (typeof updateTtsCounter === "function") updateTtsCounter(); } catch (_) {}
+    try { if (typeof ttsLanguageChanged === "function") ttsLanguageChanged(); } catch (_) {}
+    try { if (typeof laiSyncEsrganScale === "function") laiSyncEsrganScale(); } catch (_) {}
+    try { if (typeof laiSyncRifeModeBadge === "function") laiSyncRifeModeBadge(); } catch (_) {}
+    try { if (typeof window.renderSessionBadges === "function") window.renderSessionBadges(); } catch (_) {}
+  }
+
+  window.HZ_ON_LANG_CHANGE = window.HZ_ON_LANG_CHANGE || [];
+  window.HZ_ON_LANG_CHANGE.push(_applyIndexLang);
+
+  // Boot index i18n cleanly + watch async DOM updates in EN mode
+  setTimeout(() => {
+    const lang = window.hzLang ? window.hzLang() : "en";
+    _applyIndexLang(lang);
+    if (typeof MutationObserver === "function") {
+      ["tab_upscale", "tab_workflow", "guide_modal", "updater_modal", "auth_overlay"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el || el._hzIdxMo) return;
+        let raf = 0;
+        el._hzIdxMo = new MutationObserver(() => {
+          if ((window.hzLang && window.hzLang() === "fa") || raf) return;
+          raf = requestAnimationFrame(() => { raf = 0; _idxSweepEn(el); });
+        });
+        el._hzIdxMo.observe(el, { childList: true, subtree: true });
+      });
+    }
+  }, 0);
 
   // بررسی خودکار و بی‌صدا هنگام باز شدن برنامه
   checkAppUpdate(true);

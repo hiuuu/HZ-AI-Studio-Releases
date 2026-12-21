@@ -101,13 +101,15 @@ if (m && out.indexOf(m) < 0) out.push(m);
 });
 return out.length ? out : DEFAULT_GEMINI_CHAIN.slice();
 }
+function _L(en, fa) { return (window.L ? window.L(en, fa) : en); }
+function _TS(s) { return (window.tSpecText ? window.tSpecText(s) : s); }
 function loadSpecs(force) {
 if (STATE.specs && !force) return Promise.resolve(STATE.specs);
 var list = $("pf_sidebar_list");
-if (list && !STATE.specs) list.innerHTML = '<div class="pf-empty">در حال بارگذاری مدل‌ها…</div>';
+if (list && !STATE.specs) list.innerHTML = '<div class="pf-empty">' + _L("Loading models…", "در حال بارگذاری مدل‌ها…") + '</div>';
 return fetch("/api/promptforge/specs", { cache: "no-store", credentials: "same-origin" })
 .then(function (r) {
-if (!r.ok) throw new Error("خطای " + r.status + " در دریافت مشخصات مدل‌ها");
+if (!r.ok) throw new Error(_L("Error " + r.status + " loading model specs", "خطای " + r.status + " در دریافت مشخصات مدل‌ها"));
 return r.json();
 })
 .then(function (data) {
@@ -122,7 +124,7 @@ return data;
 })
 .catch(function (e) {
 if (list) list.innerHTML = '<div class="pf-empty">⚠️ ' + esc(e.message) + "</div>";
-showErr("دریافت مشخصات مدل‌ها ناموفق بود: " + e.message);
+showErr(_L("Failed to load model specs: ", "دریافت مشخصات مدل‌ها ناموفق بود: ") + e.message);
 throw e;
 });
 }
@@ -142,7 +144,7 @@ var d = document.createElement("details");
 d.className = "pf-cat";
 d.open = false;
 var s = document.createElement("summary");
-s.innerHTML = '<span class="pf-cat-dot"></span><span>' + esc(cat.label) +
+s.innerHTML = '<span class="pf-cat-dot"></span><span>' + esc(_TS(cat.label)) +
 '</span><span class="pf-count">' + models.length + "</span>";
 d.appendChild(s);
 var body = document.createElement("div");
@@ -155,7 +157,7 @@ b.setAttribute("data-model", m.id);
 b.style.setProperty("--pf-item-color", m.color || cat.color || "var(--hz-accent)");
 b.innerHTML =
 '<span class="pf-dot"></span><span class="pf-item-txt"><b>' + esc(m.title) + "</b>" +
-"<small>" + (m.modes || []).length + " حالت · " + (m.versions || []).length + " نسخه</small></span>";
+"<small>" + (m.modes || []).length + _L(" modes · ", " حالت · ") + (m.versions || []).length + _L(" versions", " نسخه") + "</small></span>";
 body.appendChild(b);
 });
 d.appendChild(body);
@@ -168,7 +170,7 @@ td.className = "pf-cat";
 td.setAttribute("data-tool-cat", "1");
 td.open = false;
 var ts = document.createElement("summary");
-ts.innerHTML = '<span class="pf-cat-dot"></span><span>🧰 جعبهابزار تخصصی</span>' +
+ts.innerHTML = '<span class="pf-cat-dot"></span><span>' + _L("🧰 Pro Toolbox", "🧰 جعبهابزار تخصصی") + '</span>' +
 '<span class="pf-count">' + tools.length + "</span>";
 td.appendChild(ts);
 var tb = document.createElement("div");
@@ -179,8 +181,9 @@ b.type = "button";
 b.className = "pf-item";
 b.setAttribute("data-tool", t.id);
 b.style.setProperty("--pf-item-color", t.color || "#f59e0b");
-b.innerHTML = '<span class="pf-dot"></span><span class="pf-item-txt"><b>' + esc(t.title_fa) +
-"</b><small>" + (t.fields || []).length + " فیلد · ابزار حرفه ای</small></span>";
+var tTitle = _L(t.title_en || _TS(t.title_fa || t.id), t.title_fa || t.id);
+b.innerHTML = '<span class="pf-dot"></span><span class="pf-item-txt"><b>' + esc(tTitle) +
+"</b><small>" + (t.fields || []).length + _L(" fields · Pro Tool", " فیلد · ابزار حرفه ای") + "</small></span>";
 tb.appendChild(b);
 });
 td.appendChild(tb);
@@ -321,7 +324,7 @@ var versions = (m.versions && m.versions.length) ? m.versions : [""];
 versions.forEach(function (v) {
 var o = document.createElement("option");
 o.value = m.id + "::" + v;
-o.textContent = v || "پیشفرض";
+o.textContent = v || _L("Default", "پیشفرض");
 group.appendChild(o);
 });
 sel.appendChild(group);
@@ -338,29 +341,48 @@ sel.value = preferred.id + "::" + version;
 }
 syncTargetState();
 }
+function _pfIsEn() { return (window.hzLang ? window.hzLang() !== "fa" : true); }
+function _pfFieldLabel(f) { return _pfIsEn() ? (f.label_en || _TS(f.label_fa || f.key)) : (f.label_fa || f.key); }
+function _pfFieldPh(f) { return _pfIsEn() ? (f.placeholder_en || _TS(f.placeholder || "")) : (f.placeholder || ""); }
+function _pfFieldOptLabel(f, o, i) {
+if (_pfIsEn() && Array.isArray(f.options_en) && f.options_en[i] != null) return f.options_en[i];
+return _pfIsEn() ? _TS(o) : o;
+}
 function renderToolFields() {
 var box = $("pf_tool_fields");
 var tool = currentTool();
 if (!box) return;
 if (!tool) { box.hidden = true; box.innerHTML = ""; return; }
+var prevVals = {};
+box.querySelectorAll("[data-field]").forEach(function (el) {
+prevVals[el.getAttribute("data-field")] = el.value;
+});
 box.hidden = false;
 box.innerHTML = (tool.fields || []).map(function (f) {
 var id = "pf_field_" + f.key;
-var label = '<label for="' + id + '">' + esc(f.label_fa) + "</label>";
+var lbl = _pfFieldLabel(f);
+var ph = _pfFieldPh(f);
+var label = '<label for="' + id + '">' + esc(lbl) + "</label>";
 var control = "";
 if (f.type === "select") {
-control = '<select id="' + id + '" data-field="' + esc(f.key) + '" data-label="' + esc(f.label_fa) + '">' +
-(f.options || []).map(function (o) { return '<option value="' + esc(o) + '">' + esc(o) + "</option>"; }).join("") +
+control = '<select id="' + id + '" data-field="' + esc(f.key) + '" data-label="' + esc(lbl) + '">' +
+(f.options || []).map(function (o, i) {
+return '<option value="' + esc(o) + '">' + esc(_pfFieldOptLabel(f, o, i)) + "</option>";
+}).join("") +
 "</select>";
 } else if (f.type === "textarea") {
-control = '<textarea id="' + id + '" data-field="' + esc(f.key) + '" data-label="' + esc(f.label_fa) +
-'" rows="3" placeholder="' + esc(f.placeholder || "") + '"></textarea>';
+control = '<textarea id="' + id + '" data-field="' + esc(f.key) + '" data-label="' + esc(lbl) +
+'" rows="3" placeholder="' + esc(ph) + '"></textarea>';
 } else {
-control = '<input id="' + id + '" type="text" data-field="' + esc(f.key) + '" data-label="' + esc(f.label_fa) +
-'" placeholder="' + esc(f.placeholder || "") + '" />';
+control = '<input id="' + id + '" type="text" data-field="' + esc(f.key) + '" data-label="' + esc(lbl) +
+'" placeholder="' + esc(ph) + '" />';
 }
 return '<div class="pf-tool-field">' + label + control + "</div>";
 }).join("");
+box.querySelectorAll("[data-field]").forEach(function (el) {
+var k = el.getAttribute("data-field");
+if (Object.prototype.hasOwnProperty.call(prevVals, k)) el.value = prevVals[k];
+});
 }
 function selectTool(id) {
 if (!STATE.specs) return;
@@ -378,11 +400,11 @@ if (regularMode) regularMode.hidden = true;
 var panel = $("pf_main_panel");
 if (panel) panel.style.setProperty("--pf-accent", tool.color || "#f59e0b");
 var title = $("pf_active_title");
-if (title) title.textContent = tool.title_fa;
+if (title) title.textContent = _L(tool.title_en || _TS(tool.title_fa || id), tool.title_fa || id);
 var meta = $("pf_active_meta");
-if (meta) meta.textContent = "جعبهابزار تخصصی · " + id;
+if (meta) meta.textContent = _L("Pro Toolbox · ", "جعبهابزار تخصصی · ") + id;
 var summary = $("pf_model_summary");
-if (summary) summary.textContent = tool.summary_fa || "";
+if (summary) summary.textContent = _L(tool.summary_en || _TS(tool.summary_fa || ""), tool.summary_fa || "");
 var bar = $("pf_tool_bar");
 if (bar) bar.hidden = false;
 fillTargetModelSelect();
@@ -427,7 +449,7 @@ if (title) title.textContent = model.title;
 var meta = $("pf_active_meta");
 if (meta) meta.textContent = (model.category || "") + " · " + (model.supports_media || "none") + " · " + id;
 var summary = $("pf_model_summary");
-if (summary) summary.textContent = model.summary_fa || "";
+if (summary) summary.textContent = _L(model.summary_en || _TS(model.summary_fa || ""), model.summary_fa || "");
 fillSelect($("pf_version"), (model.versions || []).map(function (v) { return { id: v, label: v }; }), "id", "label");
 fillSelect($("pf_mode"), model.modes || [], "id", "label");
 clearClarify();
@@ -437,7 +459,7 @@ function mountLlmBar() {
 if (window.LLMBar && $("pf_llm_bar")) {
 window.LLMBar.mount("pf_llm_bar", {
 onChange: function (cfg) {
-setChainBadge("🧠 موتور: " + cfg.provider + (cfg.model ? ":" + cfg.model : " (خودکار)"));
+setChainBadge(_L("🧠 Engine: ", "🧠 موتور: ") + cfg.provider + (cfg.model ? ":" + cfg.model : _L(" (auto)", " (خودکار)")));
 }
 });
 }
@@ -471,7 +493,7 @@ if (!box) return;
 if (!STATE.files.length) { box.innerHTML = ""; return; }
 box.innerHTML = STATE.files.map(function (f) {
 return '<span class="pf-chip"><b>' + esc(f.label) + "</b>" + esc(f.name) +
-'<button type="button" data-remove="' + esc(f.id) + '" title="حذف">×</button></span>';
+'<button type="button" data-remove="' + esc(f.id) + '" title="' + _L("Remove", "حذف") + '">×</button></span>';
 }).join("");
 }
 function readFile(file) {
@@ -482,7 +504,7 @@ var s = String(fr.result || "");
 var comma = s.indexOf(",");
 resolve(comma >= 0 ? s.slice(comma + 1) : "");
 };
-fr.onerror = function () { reject(new Error("خواندن فایل ناموفق بود: " + file.name)); };
+fr.onerror = function () { reject(new Error(_L("Failed to read file: ", "خواندن فایل ناموفق بود: ") + file.name)); };
 fr.readAsDataURL(file);
 });
 }
@@ -494,12 +516,12 @@ var chain = Promise.resolve();
 incoming.forEach(function (file) {
 chain = chain.then(function () {
 if (file.size > MAX_FILE_BYTES) {
-showErr("فایل «" + file.name + "» بزرگ‌تر از ۱۵ مگابایت است و اضافه نشد.");
+showErr(_L('File "' + file.name + '" exceeds 15 MB and was not added.', "فایل «" + file.name + "» بزرگ‌تر از ۱۵ مگابایت است و اضافه نشد."));
 return null;
 }
 var kind = kindOf(file);
 if (kind === "other") {
-showErr("نوع فایل «" + file.name + "» پشتیبانی نمی‌شود (تصویر، ویدیو، صدا، PDF).");
+showErr(_L('File type "' + file.name + '" is not supported (image, video, audio, PDF).', "نوع فایل «" + file.name + "» پشتیبانی نمی‌شود (تصویر، ویدیو، صدا، PDF)."));
 return null;
 }
 return readFile(file).then(function (b64) {
@@ -639,7 +661,7 @@ clearTimeout(timer);
 if (userSignal) userSignal.removeEventListener("abort", onUserAbort);
 };
 var timeoutErr = function () {
-var te = new Error("زمان پاسخ‌دهی سرور به پایان رسید.");
+var te = new Error(_L("Server response timed out.", "زمان پاسخ‌دهی سرور به پایان رسید."));
 te.name = "TimeoutError";
 te.retriable = true;
 return te;
@@ -706,9 +728,9 @@ attachments: attachments
 }
 function attemptModel(model) {
 if (signal && signal.aborted) return Promise.reject(abortError());
-setChainBadge("⏳ تلاش با " + (model || cfg.provider) + "…");
+setChainBadge(_L("⏳ Trying ", "⏳ تلاش با ") + (model || cfg.provider) + "…");
 return doLLMRequest(payloadFor(model), timeoutMs, signal).then(function (res) {
-setChainBadge("🧠 پاسخ‌دهنده: " + res.model);
+setChainBadge(_L("🧠 Responder: ", "🧠 پاسخ‌دهنده: ") + res.model);
 if (res.info && res.info.warnings && res.info.warnings.length) {
 showErr("⚠️ " + res.info.warnings.join(" "));
 }
@@ -732,38 +754,38 @@ return attemptModel(manual || chain[0] || null);
 var V = {
 no_em_dash: function (t) {
 var fixed = t.replace(/[\u2014\u2013]/g, "-");
-return { text: fixed, warn: fixed !== t ? "خط تیره بلند (—/–) با «-» جایگزین شد." : "" };
+return { text: fixed, warn: fixed !== t ? _L('Em/en dash (—/–) replaced with "-".', "خط تیره بلند (—/–) با «-» جایگزین شد.") : "" };
 },
 no_filler_words: function (t) {
 var m = t.match(/\b(stunning|epic|masterpiece|breathtaking|hyper-?realistic|award[- ]winning|8k|insanely detailed)\b/i);
-return { text: t, warn: m ? "کلمه تبلیغاتی یافت شد: «" + m[0] + "»" : "" };
+return { text: t, warn: m ? _L('Buzzword detected: "' + m[0] + '"', "کلمه تبلیغاتی یافت شد: «" + m[0] + "»") : "" };
 },
 max_style_1000: function (t) {
-return { text: t, warn: t.length > 1000 ? "متن Style از ۱۰۰۰ کاراکتر عبور کرده (" + t.length + ")." : "" };
+return { text: t, warn: t.length > 1000 ? _L("Style text exceeds 1000 chars (" + t.length + ").", "متن Style از ۱۰۰۰ کاراکتر عبور کرده (" + t.length + ").") : "" };
 },
 require_h3_tags: function (t) {
 var ok = /<(Picture|Subject|Audio|Video)\s*\d+>/i.test(t);
-return { text: t, warn: ok ? "" : "تگ‌های H3 مثل <Picture 1> در پرامپت دیده نمی‌شود." };
+return { text: t, warn: ok ? "" : _L("H3 tags like <Picture 1> were not found in the prompt.", "تگ‌های H3 مثل <Picture 1> در پرامپت دیده نمی‌شود.") };
 },
 require_six_sections: function (t) {
 var need = ["subject", "scene", "action", "camera", "lighting", "audio"];
 var low = t.toLowerCase();
 var miss = need.filter(function (k) { return low.indexOf(k) < 0; });
-return { text: t, warn: miss.length ? "بخش‌های گمشده: " + miss.join(", ") : "" };
+return { text: t, warn: miss.length ? _L("Missing sections: ", "بخش‌های گمشده: ") + miss.join(", ") : "" };
 },
 require_section_tags: function (t) {
 var ok = /\[(verse|chorus|bridge|intro|outro|pre-chorus)/i.test(t);
-return { text: t, warn: ok ? "" : "تگ ساختاری مثل [Verse] / [Chorus] یافت نشد." };
+return { text: t, warn: ok ? "" : _L("No section tag like [Verse] / [Chorus] found.", "تگ ساختاری مثل [Verse] / [Chorus] یافت نشد.") };
 },
 require_lowercase_section_tags: function (t) {
 var bad = /\[(Verse|Chorus|Bridge|Intro|Outro)\]/.test(t);
-return { text: t, warn: bad ? "تگ‌های بخش باید با حروف کوچک باشند: [verse]." : "" };
+return { text: t, warn: bad ? _L("Section tags should be lowercase: [verse].", "تگ‌های بخش باید با حروف کوچک باشند: [verse].") : "" };
 },
 comma_tags: function (t) {
-return { text: t, warn: t.indexOf(",") >= 0 ? "" : "برای این مدل تگ‌ها باید با کاما جدا شوند." };
+return { text: t, warn: t.indexOf(",") >= 0 ? "" : _L("Tags should be comma-separated for this model.", "برای این مدل تگ‌ها باید با کاما جدا شوند.") };
 },
 min_lyrics_400: function (t) {
-return { text: t, warn: t.length < 400 ? "متن آهنگ کوتاه‌تر از ۴۰۰ کاراکتر است (" + t.length + ")." : "" };
+return { text: t, warn: t.length < 400 ? _L("Lyrics shorter than 400 chars (" + t.length + ").", "متن آهنگ کوتاه‌تر از ۴۰۰ کاراکتر است (" + t.length + ").") : "" };
 },
 max_words_60: function (t) { return maxWords(t, 60); },
 max_words_90: function (t) { return maxWords(t, 90); },
@@ -771,34 +793,34 @@ max_words_120: function (t) { return maxWords(t, 120); },
 max_words_200: function (t) { return maxWords(t, 200); },
 single_paragraph: function (t) {
 var paras = t.split(/\n\s*\n/).filter(function (p) { return p.trim(); });
-return { text: t, warn: paras.length > 1 ? "این مدل یک پاراگراف پیوسته می‌خواهد." : "" };
+return { text: t, warn: paras.length > 1 ? _L("This model expects a single continuous paragraph.", "این مدل یک پاراگراف پیوسته می‌خواهد.") : "" };
 },
 present_tense: function (t) {
-return { text: t, warn: /\b(will|would|was going to)\b/i.test(t) ? "زمان آینده/گذشته دیده شد؛ زمان حال لازم است." : "" };
+return { text: t, warn: /\b(will|would|was going to)\b/i.test(t) ? _L("Future/past tense detected; present tense is required.", "زمان آینده/گذشته دیده شد؛ زمان حال لازم است.") : "" };
 },
 no_negative_prompt: function (t) {
-return { text: t, warn: /negative prompt/i.test(t) ? "این مدل پرامپت منفی درون متن را پشتیبانی نمی‌کند." : "" };
+return { text: t, warn: /negative prompt/i.test(t) ? _L("This model does not support inline negative prompts.", "این مدل پرامپت منفی درون متن را پشتیبانی نمی‌کند.") : "" };
 },
 require_camera_move: function (t) {
 var ok = /(dolly|pan|tilt|track|crane|orbit|handheld|zoom|push in|pull back|static|wide|close-up)/i.test(t);
-return { text: t, warn: ok ? "" : "حرکت دوربین مشخص نشده است." };
+return { text: t, warn: ok ? "" : _L("Camera movement is not specified.", "حرکت دوربین مشخص نشده است.") };
 },
 require_shot_labels: function (t) {
-return { text: t, warn: /shot\s*\d/i.test(t) ? "" : "برچسب شات‌ها (Shot 1، Shot 2) یافت نشد." };
+return { text: t, warn: /shot\s*\d/i.test(t) ? "" : _L("Shot labels (Shot 1, Shot 2) were not found.", "برچسب شات‌ها (Shot 1، Shot 2) یافت نشد.") };
 },
 require_audio_block: function (t) {
 var ok = /(ambien|soundscape|sfx|audio|music|dialogue)/i.test(t);
-return { text: t, warn: ok ? "" : "بخش صدا (ambience/SFX/dialogue) مشخص نشده است." };
+return { text: t, warn: ok ? "" : _L("Audio section (ambience/SFX/dialogue) is missing.", "بخش صدا (ambience/SFX/dialogue) مشخص نشده است.") };
 },
 require_quote_text: function (t) {
 var ok = /"[^"]{2,}"/.test(t) || /«[^»]{2,}»/.test(t);
-return { text: t, warn: ok ? "" : "متن دقیق داخل کوتیشن قرار نگرفته است." };
+return { text: t, warn: ok ? "" : _L("Exact text is not wrapped in quotes.", "متن دقیق داخل کوتیشن قرار نگرفته است.") };
 },
 validate_h3_structure: function (t, ctx) {
 ctx = ctx || {};
 var warns = [];
 var fixed = String(t || "").replace(/[\u2014\u2013]/g, "-");
-if (fixed !== t) warns.push("خط تیره بلند (—/–) با «-» جایگزین شد.");
+if (fixed !== t) warns.push(_L('Em/en dash (—/–) replaced with "-".', "خط تیره بلند (—/–) با «-» جایگزین شد."));
 var text = fixed.trim();
 var low = text.toLowerCase();
 var mode = String(ctx.mode || "").toLowerCase();
@@ -816,10 +838,10 @@ headers.forEach(function (h) {
 var m = new RegExp("^\\s*" + escRe(h), "im").exec(text);
 if (!m) { missing.push(h); pos.push(-1); } else pos.push(m.index);
 });
-if (missing.length) warns.push("بخش‌های گمشده " + label + ": " + missing.join(", "));
+if (missing.length) warns.push(_L("Missing " + label + " sections: ", "بخش‌های گمشده " + label + ": ") + missing.join(", "));
 var last = -1, bad = false;
 pos.forEach(function (p) { if (p >= 0) { if (p < last) bad = true; last = p; } });
-if (bad) warns.push("ترتیب بخش‌های " + label + " نادرست است.");
+if (bad) warns.push(_L("Section order in " + label + " is incorrect.", "ترتیب بخش‌های " + label + " نادرست است."));
 }
 var lines = text.split(/\r?\n/);
 var firstLine = (lines[0] || "").trim();
@@ -829,20 +851,20 @@ checkOrder(["subject_definitions:", "summary:", "retention_analysis:", "detailed
 checkOrder(["integrated_multimodal_description:", "overall_soundscape:", "non_diegetic_music:"], mode);
 if (mode === "i2va") {
 if (!/^For the target video, at 0\.00 seconds into the target video, <Picture 1> \(from \[Shot 1\]\) is fully referenced\.?$/i.test(firstLine)) {
-warns.push("هدر هم‌ترازی i2va در خط ۱ وجود ندارد یا دقیق نیست.");
+warns.push(_L("The i2va alignment header on line 1 is missing or inexact.", "هدر هم‌ترازی i2va در خط ۱ وجود ندارد یا دقیق نیست."));
 }
 } else if (mode === "fl2va") {
 if (!/^How the reference pictures align with the target video - Picture 1 \(from Shot 1\) aligns with the 0\.00-second mark of the target video; Picture 2 \(from Shot \d+\) aligns with the \d{2}\.\d{2}-second mark of the target video\.?$/i.test(firstLine)) {
-warns.push("هدر هم‌ترازی fl2va در خط ۱ وجود ندارد یا دقیق نیست.");
+warns.push(_L("The fl2va alignment header on line 1 is missing or inexact.", "هدر هم‌ترازی fl2va در خط ۱ وجود ندارد یا دقیق نیست."));
 }
 } else if (mode === "l2va") {
 if (!/^How the reference pictures align with the target video - <Picture 1> \(from \[Shot \d+\]\) aligns with the \d{2}\.\d{2}-second mark of the target video\.?$/i.test(firstLine)) {
-warns.push("هدر هم‌ترازی l2va در خط ۱ وجود ندارد یا دقیق نیست.");
+warns.push(_L("The l2va alignment header on line 1 is missing or inexact.", "هدر هم‌ترازی l2va در خط ۱ وجود ندارد یا دقیق نیست."));
 }
 }
 }
 if (/\[Shot 1\]\s*(?:At\s+)?\d{1,2}:\d{2}(?:[.:]\d{1,3})?/i.test(text)) {
-warns.push("شات اول [Shot 1] نباید تایم‌استمپ داشته باشد.");
+warns.push(_L("First shot [Shot 1] must not have a timestamp.", "شات اول [Shot 1] نباید تایم‌استمپ داشته باشد."));
 }
 var dialogueWords = 0;
 var hasFa = false;
@@ -854,7 +876,7 @@ if (/^\s*\[fa\]/i.test(inner)) hasFa = true;
 var stripped = inner.replace(/^\s*\[[^\]]+\]\s*/, "").trim();
 dialogueWords += stripped.split(/\s+/).filter(Boolean).length;
 }
-if (hasFa) warns.push("تگ زبان [fa] استفاده شده؛ از نام کامل انگلیسی [Persian] استفاده کنید.");
+if (hasFa) warns.push(_L("Use full English language tag [Persian] instead of [fa].", "تگ زبان [fa] استفاده شده؛ از نام کامل انگلیسی [Persian] استفاده کنید."));
 var dur = 15;
 var durMatch = text.match(/(?:duration|clip(?:\s+length)?|length)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*(?:s\b|sec(?:ond)?s?\b)/i)
 || text.match(/\b(\d+(?:\.\d+)?)\s*(?:-?\s*second|seconds)\b/i);
@@ -865,19 +887,22 @@ if (parsed >= 4 && parsed <= 15) dur = parsed;
 if (dialogueWords > 0) {
 var maxByDur = dur * 2.6;
 if (dialogueWords > maxByDur || (dur >= 15 && dialogueWords > 38)) {
-warns.push("تعداد کلمات دیالوگ (" + dialogueWords + ") از بودجهٔ طبیعی " + dur + " ثانیه (" + Math.round(maxByDur) + " کلمه) بیشتر است.");
+warns.push(_L(
+"Dialogue word count (" + dialogueWords + ") exceeds the natural budget for " + dur + "s (" + Math.round(maxByDur) + " words).",
+"تعداد کلمات دیالوگ (" + dialogueWords + ") از بودجهٔ طبیعی " + dur + " ثانیه (" + Math.round(maxByDur) + " کلمه) بیشتر است."
+));
 }
 }
 return { text: fixed, warn: warns.join(" ") };
 },
 no_artist_names: function (t) { return { text: t, warn: "" }; },
 no_deprecated_tags: function (t) {
-return { text: t, warn: /\b(omni-?1\.1|1\.1-flash)\b/i.test(t) ? "ارجاع به نسخه منسوخ 1.1 دیده شد." : "" };
+return { text: t, warn: /\b(omni-?1\.1|1\.1-flash)\b/i.test(t) ? _L("Reference to deprecated version 1.1 detected.", "ارجاع به نسخه منسوخ 1.1 دیده شد.") : "" };
 }
 };
 function maxWords(t, n) {
 var w = t.trim().split(/\s+/).filter(Boolean).length;
-return { text: t, warn: w > n ? "طول پرامپت " + w + " کلمه است (حدود " + n + ")." : "" };
+return { text: t, warn: w > n ? _L("Prompt length is " + w + " words (recommended ~" + n + ").", "طول پرامپت " + w + " کلمه است (حدود " + n + ").") : "" };
 }
 function applyValidators(text, model, ctx) {
 var out = { text: text, warnings: [] };
@@ -905,8 +930,8 @@ if (!panel) return;
 STATE.questions = questions || [];
 STATE.answers = {};
 panel.innerHTML =
-'<div class="pf-clarify-head">🧠 ارزیابی اولیه و پرسش‌های مهندسی</div>' +
-'<div class="pf-analysis">' + esc(analysisText || "درخواست بررسی شد.") + "</div>" +
+'<div class="pf-clarify-head">' + _L("🧠 Initial Analysis & Engineering Questions", "🧠 ارزیابی اولیه و پرسش‌های مهندسی") + '</div>' +
+'<div class="pf-analysis">' + esc(analysisText || _L("Request reviewed.", "درخواست بررسی شد.")) + "</div>" +
 '<div class="pf-q-grid">' +
 STATE.questions.map(function (q, i) {
 var opts = (q.options || []).map(function (o) {
@@ -914,15 +939,15 @@ return '<button type="button" class="pf-opt" data-q="' + esc(q.id) + '" data-val
 }).join("");
 return '<div class="pf-q" data-qid="' + esc(q.id) + '">' +
 '<div class="pf-q-title">' + (i + 1) + ". " + esc(q.question_fa) +
-(q.required ? '<span class="pf-req">ضروری</span>' : "") + "</div>" +
+(q.required ? '<span class="pf-req">' + _L("Required", "ضروری") + '</span>' : "") + "</div>" +
 '<div class="pf-q-opts">' + opts + "</div>" +
-'<input type="text" class="pf-q-input" dir="rtl" data-qinput="' + esc(q.id) + '" placeholder="یا پاسخ دلخواه…">' +
+'<input type="text" class="pf-q-input" dir="auto" data-qinput="' + esc(q.id) + '" placeholder="' + _L("Or enter a custom answer…", "یا پاسخ دلخواه…") + '">' +
 "</div>";
 }).join("") +
 "</div>" +
 '<div class="pf-clarify-actions">' +
-'<button type="button" class="pf-primary" id="pf_clarify_confirm">✨ تایید پاسخ‌ها و ساخت پرامپت نهایی</button>' +
-'<button type="button" class="pf-secondary" id="pf_clarify_skip">⏭️ ادامه با پیش‌فرض‌های هوشمند</button>' +
+'<button type="button" class="pf-primary" id="pf_clarify_confirm">' + _L("✨ Confirm Answers & Build Prompt", "✨ تایید پاسخ‌ها و ساخت پرامپت نهایی") + '</button>' +
+'<button type="button" class="pf-secondary" id="pf_clarify_skip">' + _L("⏭️ Continue with Smart Defaults", "⏭️ ادامه با پیش‌فرض‌های هوشمند") + '</button>' +
 "</div>";
 panel.hidden = false;
 Array.prototype.forEach.call(panel.querySelectorAll(".pf-opt"), function (b) {
@@ -978,24 +1003,24 @@ var badge = v.tool ? '<span class="pf-out-badge">' + esc(v.tool) +
 return '<div class="pf-out">' +
 '<div class="pf-out-head">' +
 '<div class="pf-out-title">' + badge + '<b>' + esc(v.title) + '</b><span class="pf-out-len">' + (v.prompt || "").length + " chars</span></div>" +
-'<button type="button" class="pf-copy-main" data-copy="' + i + '"' + dis + ">📋 کپی پرامپت</button>" +
+'<button type="button" class="pf-copy-main" data-copy="' + i + '"' + dis + ">" + _L("📋 Copy Prompt", "📋 کپی پرامپت") + "</button>" +
 "</div>" +
-'<textarea class="pf-out-text" data-out="' + i + '" spellcheck="false">' + esc(v.prompt) + "</textarea>" +
+'<textarea class="pf-out-text" dir="ltr" data-out="' + i + '" spellcheck="false">' + esc(v.prompt) + "</textarea>" +
 (warns ? '<div class="pf-warn">' + warns + "</div>" : "") +
-(v.critique ? '<div class="pf-critique"><b>🛡️ نقد:</b> ' + esc(v.critique) + "</div>" : "") +
+(v.critique ? '<div class="pf-critique"><b>' + _L("🛡️ Critique:", "🛡️ نقد:") + '</b> ' + esc(v.critique) + "</div>" : "") +
 '<div class="pf-out-foot">' +
-'<button type="button" class="mini-btn" data-refine="' + i + '" data-mode="short"' + dis + ">✂️ کوتاه‌تر</button>" +
-'<button type="button" class="mini-btn" data-refine="' + i + '" data-mode="detail"' + dis + ">🔍 جزئیات بیشتر</button>" +
-'<button type="button" class="mini-btn" data-critic="' + i + '"' + dis + ">🛡️ نقد و ارتقا (Critic)</button>" +
-'<input type="text" class="pf-refine-input" dir="rtl" id="pf_refine_input_' + i + '" placeholder="تغییر دلخواه…">' +
-'<button type="button" class="mini-btn" data-refine="' + i + '" data-mode="custom"' + dis + ">✨ اعمال</button>" +
+'<button type="button" class="mini-btn" data-refine="' + i + '" data-mode="short"' + dis + ">" + _L("✂️ Shorter", "✂️ کوتاه‌تر") + "</button>" +
+'<button type="button" class="mini-btn" data-refine="' + i + '" data-mode="detail"' + dis + ">" + _L("🔍 More Detail", "🔍 جزئیات بیشتر") + "</button>" +
+'<button type="button" class="mini-btn" data-critic="' + i + '"' + dis + ">" + _L("🛡️ Critique & Upgrade", "🛡️ نقد و ارتقا (Critic)") + "</button>" +
+'<input type="text" class="pf-refine-input" dir="auto" id="pf_refine_input_' + i + '" placeholder="' + _L("Custom tweak…", "تغییر دلخواه…") + '">' +
+'<button type="button" class="mini-btn" data-refine="' + i + '" data-mode="custom"' + dis + ">" + _L("✨ Apply", "✨ اعمال") + "</button>" +
 "</div></div>";
 }).join("");
 if (STATE.busy) lockActions(true);
 }
 var busyTimer = null;
 var busyStartTs = 0;
-var busyStage = "در حال پردازش";
+var busyStage = "Processing";
 function busyTick() {
 var el = $("pf_busy_text");
 if (!el || !STATE.busy) return;
@@ -1030,7 +1055,7 @@ function setBusy(isBusy, stageText) {
 STATE.busy = isBusy;
 var bar = $("pf_busy_bar");
 if (isBusy) {
-busyStage = stageText || "در حال پردازش";
+busyStage = stageText || _L("Processing", "در حال پردازش");
 busyStartTs = Date.now();
 if (bar) bar.hidden = false;
 busyTick();
@@ -1041,22 +1066,22 @@ if (busyTimer) { clearInterval(busyTimer); busyTimer = null; }
 if (bar) bar.hidden = true;
 }
 var g = $("pf_generate"), s = $("pf_stop");
-if (g) { g.disabled = isBusy; g.textContent = isBusy ? "⏳ در حال پردازش…" : "🔍 ارزیابی و ساخت پرامپت"; }
+if (g) { g.disabled = isBusy; g.textContent = isBusy ? _L("⏳ Processing…", "⏳ در حال پردازش…") : _L("🔍 Analyze & Build Prompt", "🔍 ارزیابی و ساخت پرامپت"); }
 if (s) s.disabled = !isBusy;
 lockActions(isBusy);
 }
 function startRun(allowEmpty) {
 if (STATE.busy) return null;
 var model = currentTool() ? targetModel() : currentModel();
-if (!model) { showErr("ابتدا یک مدل را از سایدبار انتخاب کنید."); return null; }
+if (!model) { showErr(_L("Select a model from the sidebar first.", "ابتدا یک مدل را از سایدبار انتخاب کنید.")); return null; }
 var ideaEl = $("pf_idea");
 var idea = ideaEl ? ideaEl.value.trim() : "";
 var toolCtx = toolContextText();
 if (toolCtx) idea = (idea ? idea + "\n\n" : "") + toolCtx;
-if (!allowEmpty && !idea && !STATE.files.length) { showErr("ایده را بنویسید یا حداقل یک فایل پیوست کنید."); return null; }
+if (!allowEmpty && !idea && !STATE.files.length) { showErr(_L("Write an idea or attach at least one file.", "ایده را بنویسید یا حداقل یک فایل پیوست کنید.")); return null; }
 hideErr();
 STATE.abort = new AbortController();
-setBusy(true, "در حال پردازش");
+setBusy(true, _L("Processing", "در حال پردازش"));
 return { model: model, idea: idea };
 }
 function endRun() {
@@ -1064,7 +1089,7 @@ STATE.abort = null;
 setBusy(false);
 }
 function handleError(prefix, e) {
-if (e && e.name === "AbortError") showErr("عملیات متوقف شد.");
+if (e && e.name === "AbortError") showErr(_L("Operation stopped.", "عملیات متوقف شد."));
 else showErr(prefix + (e && e.message ? e.message : e));
 }
 function onPrimary() {
@@ -1074,7 +1099,7 @@ runAnalyze();
 function runAnalyze() {
 var ctx = startRun();
 if (!ctx) return;
-setStage("در حال ارزیابی ایده بر اساس قوانین " + ctx.model.title);
+setStage(_L("Analyzing idea against " + ctx.model.title + " rules", "در حال ارزیابی ایده بر اساس قوانین " + ctx.model.title));
 var version = activeVersion();
 var mode = activeMode();
 var sys = buildAnalyzePrompt(ctx.model, version, mode);
@@ -1083,7 +1108,7 @@ var next = null;
 callLLM(fullPrompt, STATE.files, ANALYZE_SCHEMA, STATE.abort.signal,
 { timeoutMs: ANALYZE_TIMEOUT_MS, temperature: 0.2, maxTokens: 2048 })
 .then(function (res) {
-setChainBadge("🧠 تحلیل: " + res.model);
+setChainBadge(_L("🧠 Analysis: ", "🧠 تحلیل: ") + res.model);
 var data = res.parsed || parseJsonLoose(res.text);
 if (!data || typeof data !== "object") {
 STATE.analysis = null;
@@ -1103,7 +1128,7 @@ var note = STATE.analysis;
 next = function () { runGenerate(true, note); };
 }
 })
-.catch(function (e) { handleError("ارزیابی ناموفق بود: ", e); })
+.catch(function (e) { handleError(_L("Analysis failed: ", "ارزیابی ناموفق بود: "), e); })
 .then(function () {
 endRun();
 if (next) next();
@@ -1112,7 +1137,7 @@ if (next) next();
 function runGenerate(fromAnalyze, analysisNote) {
 var ctx = startRun();
 if (!ctx) return;
-setStage("در حال ساخت پرامپت نهایی");
+setStage(_L("Building final prompt", "در حال ساخت پرامپت نهایی"));
 var model = ctx.model;
 var version = activeVersion();
 var mode = activeMode();
@@ -1129,24 +1154,24 @@ renderOutputs();
 callLLM(fullPrompt, STATE.files, GENERATE_SCHEMA, STATE.abort.signal,
 { timeoutMs: GENERATE_TIMEOUT_MS, temperature: 0.45, maxTokens: 4096 })
 .then(function (res) {
-setChainBadge("🧠 پاسخ‌دهنده: " + res.model);
+setChainBadge(_L("🧠 Responder: ", "🧠 پاسخ‌دهنده: ") + res.model);
 var data = res.parsed || parseJsonLoose(res.text);
 var list = [];
 if (data && Array.isArray(data.variants)) {
 list = data.variants.map(function (v, i) {
-return { title: String(v.title || ("نسخه " + (i + 1))), prompt: String(v.prompt || "") };
+return { title: String(v.title || (_L("Variant ", "نسخه ") + (i + 1))), prompt: String(v.prompt || "") };
 });
 } else if (Array.isArray(data)) {
 list = data.map(function (v, i) {
-return { title: String((v && v.title) || ("نسخه " + (i + 1))), prompt: String((v && v.prompt) || v || "") };
+return { title: String((v && v.title) || (_L("Variant ", "نسخه ") + (i + 1))), prompt: String((v && v.prompt) || v || "") };
 });
 } else if (data && (data.prompt || data.text)) {
-list = [{ title: "نسخه ۱", prompt: String(data.prompt || data.text) }];
+list = [{ title: _L("Variant 1", "نسخه ۱"), prompt: String(data.prompt || data.text) }];
 } else if (res.text) {
-list = [{ title: "نسخه ۱", prompt: res.text }];
+list = [{ title: _L("Variant 1", "نسخه ۱"), prompt: res.text }];
 }
 list = list.filter(function (v) { return v.prompt.trim(); });
-if (!list.length) throw new Error("پاسخ مدل قابل خواندن نبود.");
+if (!list.length) throw new Error(_L("Model response could not be parsed.", "پاسخ مدل قابل خواندن نبود."));
 STATE.outputs = list.slice(0, want).map(function (v) {
 var check = applyValidators(v.prompt, model, { mode: mode });
 return { title: v.title, prompt: check.text, warnings: check.warnings, critique: "",
@@ -1155,13 +1180,13 @@ tool: toolName(), target: targetName() };
 renderOutputs();
 pushHistory(ctx.idea, model, version, mode);
 })
-.catch(function (e) { handleError("تولید ناموفق بود: ", e); })
+.catch(function (e) { handleError(_L("Generation failed: ", "تولید ناموفق بود: "), e); })
 .then(endRun);
 }
 function runCritic(index) {
 var ctx = startRun(true);
 if (!ctx) return;
-setStage("در حال نقد و ارتقا (Critic)");
+setStage(_L("Critiquing & upgrading (Critic)", "در حال نقد و ارتقا (Critic)"));
 var v = STATE.outputs[index];
 if (!v) { endRun(); return; }
 var sys = buildCriticPrompt(ctx.model, v.prompt, activeVersion(), activeMode());
@@ -1169,9 +1194,9 @@ var fullPrompt = sys + "\n\n=== TASK ===\nAudit the prompt above and return the 
 callLLM(fullPrompt, [], CRITIC_SCHEMA, STATE.abort.signal,
 { timeoutMs: GENERATE_TIMEOUT_MS, temperature: 0.45, maxTokens: 4096 })
 .then(function (res) {
-setChainBadge("🛡️ نقد: " + res.model);
+setChainBadge(_L("🛡️ Critique: ", "🛡️ نقد: ") + res.model);
 var data = res.parsed || parseJsonLoose(res.text);
-if (!data || !data.improved_prompt) throw new Error("پاسخ نقد قابل خواندن نبود.");
+if (!data || !data.improved_prompt) throw new Error(_L("Critique response could not be parsed.", "پاسخ نقد قابل خواندن نبود."));
 var check = applyValidators(String(data.improved_prompt), ctx.model, { mode: activeMode() });
 STATE.outputs[index] = {
 title: v.title,
@@ -1183,13 +1208,13 @@ target: v.target
 };
 renderOutputs();
 })
-.catch(function (e) { handleError("نقد و ارتقا ناموفق بود: ", e); })
+.catch(function (e) { handleError(_L("Critique failed: ", "نقد و ارتقا ناموفق بود: "), e); })
 .then(endRun);
 }
 function refine(index, mode) {
 var ctx = startRun(true);
 if (!ctx) return;
-setStage("در حال اصلاح پرامپت");
+setStage(_L("Refining prompt", "در حال اصلاح پرامپت"));
 var v = STATE.outputs[index];
 if (!v) { endRun(); return; }
 var instruction = "";
@@ -1198,7 +1223,7 @@ else if (mode === "detail") instruction = "Add more concrete visual and audio de
 else {
 var el = $("pf_refine_input_" + index);
 instruction = (el && el.value.trim()) || "";
-if (!instruction) { endRun(); showErr("متن تغییر دلخواه را وارد کنید."); return; }
+if (!instruction) { endRun(); showErr(_L("Enter the custom change you want.", "متن تغییر دلخواه را وارد کنید.")); return; }
 }
 var version = activeVersion();
 var modeId = activeMode();
@@ -1207,19 +1232,19 @@ var fullPrompt = sys + "\n\n=== TASK ===\nPREVIOUS PROMPT:\n" + v.prompt + "\n\n
 callLLM(fullPrompt, [], GENERATE_SCHEMA, STATE.abort.signal,
 { timeoutMs: GENERATE_TIMEOUT_MS, temperature: 0.45, maxTokens: 4096 })
 .then(function (res) {
-setChainBadge("🧠 اصلاح: " + res.model);
+setChainBadge(_L("🧠 Refined: ", "🧠 اصلاح: ") + res.model);
 var data = res.parsed || parseJsonLoose(res.text);
 var prompt = "";
 if (data && Array.isArray(data.variants) && data.variants.length) prompt = String(data.variants[0].prompt || "");
 else if (data && (data.prompt || data.text)) prompt = String(data.prompt || data.text);
 else prompt = res.text;
-if (!prompt.trim()) throw new Error("پاسخ مدل قابل خواندن نبود.");
+if (!prompt.trim()) throw new Error(_L("Model response could not be parsed.", "پاسخ مدل قابل خواندن نبود."));
 var check = applyValidators(prompt, ctx.model, { mode: modeId });
 STATE.outputs[index] = { title: v.title, prompt: check.text, warnings: check.warnings,
 critique: v.critique || "", tool: v.tool, target: v.target };
 renderOutputs();
 })
-.catch(function (e) { handleError("اصلاح ناموفق بود: ", e); })
+.catch(function (e) { handleError(_L("Refinement failed: ", "اصلاح ناموفق بود: "), e); })
 .then(endRun);
 }
 function stop() { if (STATE.abort) STATE.abort.abort(); }
@@ -1235,7 +1260,7 @@ clearClarify();
 hideErr();
 var direct = $("pf_direct");
 if (direct) direct.checked = false;
-setChainBadge("🧠 موتور: آماده");
+setChainBadge(_L("🧠 Engine: Ready", "🧠 موتور: آماده"));
 if (idea) idea.focus();
 }
 function loadHistory() {
@@ -1269,11 +1294,11 @@ var list = $("pf_history_list");
 var cnt = $("pf_hist_count");
 if (cnt) cnt.textContent = STATE.history.length;
 if (!list) return;
-if (!STATE.history.length) { list.innerHTML = '<div class="pf-empty">تاریخچه خالی است.</div>'; return; }
+if (!STATE.history.length) { list.innerHTML = '<div class="pf-empty">' + _L("History is empty.", "تاریخچه خالی است.") + '</div>'; return; }
 list.innerHTML = STATE.history.map(function (h) {
 var when = String(h.ts || "").replace("T", " ").slice(0, 16);
 return '<div class="pf-hist-item"><div class="pf-hist-txt"><b>' + esc(h.title || h.model) +
-"</b><small>" + esc(when) + " · " + (h.variants || []).length + " نسخه</small></div>" +
+"</b><small>" + esc(when) + " · " + (h.variants || []).length + _L(" variants", " نسخه") + "</small></div>" +
 '<div class="pf-hist-actions"><button type="button" class="mini-btn" data-hist-load="' + esc(h.id) + '">↩️</button>' +
 '<button type="button" class="mini-btn" data-hist-del="' + esc(h.id) + '">🗑️</button></div></div>';
 }).join("");
@@ -1301,7 +1326,7 @@ var done = function () {
 if (!btn) return;
 var old = btn.getAttribute("data-label") || btn.textContent;
 btn.setAttribute("data-label", old);
-btn.textContent = "✅ کپی شد!";
+btn.textContent = _L("✅ Copied!", "✅ کپی شد!");
 btn.classList.add("copied");
 setTimeout(function () {
 btn.textContent = btn.getAttribute("data-label");
@@ -1377,7 +1402,7 @@ var pasteBtn = $("pf_idea_paste");
 if (pasteBtn) pasteBtn.addEventListener("click", function () {
 if (navigator.clipboard && navigator.clipboard.readText) {
 navigator.clipboard.readText().then(function (t) { if (idea) idea.value = t; }).catch(function () {
-showErr("دسترسی به کلیپ‌بورد توسط مرورگر مسدود شده است.");
+showErr(_L("Clipboard access blocked by the browser.", "دسترسی به کلیپ‌بورد توسط مرورگر مسدود شده است."));
 });
 }
 });
@@ -1443,10 +1468,50 @@ var first = (STATE.specs.models || [])[0];
 if (first) selectModel(first.id);
 }
 }
+function applyPromptForgeLang() {
+if (STATE.specs) {
+renderSidebar();
+var ct = currentTool();
+var cm = currentModel();
+if (ct) {
+var tt = $("pf_active_title"); if (tt) tt.textContent = _L(ct.title_en || _TS(ct.title_fa || ct.id), ct.title_fa || ct.id);
+var tm = $("pf_active_meta"); if (tm) tm.textContent = _L("Pro Toolbox · ", "جعبهابزار تخصصی · ") + ct.id;
+var ts = $("pf_model_summary"); if (ts) ts.textContent = _L(ct.summary_en || _TS(ct.summary_fa || ""), ct.summary_fa || "");
+renderToolFields();
+} else if (cm) {
+var mt = $("pf_active_title"); if (mt) mt.textContent = cm.title;
+var ms = $("pf_model_summary"); if (ms) ms.textContent = _L(cm.summary_en || _TS(cm.summary_fa || ""), cm.summary_fa || "");
+}
+}
+if (STATE.outputs && STATE.outputs.length) {
+var saved = [];
+document.querySelectorAll("#pf_outputs textarea.pf-out-text").forEach(function (ta) {
+var i = parseInt(ta.getAttribute("data-out"), 10);
+if (!isNaN(i) && STATE.outputs[i]) STATE.outputs[i].prompt = ta.value;
+});
+renderOutputs();
+}
+var g = $("pf_generate");
+if (g && !STATE.busy) g.textContent = _L("🔍 Analyze & Build Prompt", "🔍 ارزیابی و ساخت پرامپت");
+var st = $("pf_stop");
+if (st) st.textContent = _L("⏹️ Stop", "⏹️ توقف");
+var rs = $("pf_reset");
+if (rs) rs.textContent = _L("🔄 Reset & Start Over", "🔄 ریست و شروع مجدد");
+var badge = $("pf_chain_badge");
+if (badge && !STATE.busy) {
+var cfg = (window.LLMBar && window.LLMBar.getConfig) ? window.LLMBar.getConfig() : null;
+if (cfg) setChainBadge(_L("🧠 Engine: ", "🧠 موتور: ") + cfg.provider + (cfg.model ? ":" + cfg.model : _L(" (auto)", " (خودکار)")));
+else setChainBadge(_L("🧠 Engine: Ready", "🧠 موتور: آماده"));
+}
+renderHistory();
+renderChips();
+}
 if (typeof window !== "undefined") {
 window.initPromptForge = initPromptForge;
 window.pfSelectModel = selectModel;
 window.pfSelectTool = selectTool;
+window.HZ_ON_LANG_CHANGE = window.HZ_ON_LANG_CHANGE || [];
+window.HZ_ON_LANG_CHANGE.push(applyPromptForgeLang);
 }
 if (typeof module !== "undefined" && module.exports) {
 module.exports = { validate_h3_structure: V.validate_h3_structure, V: V };

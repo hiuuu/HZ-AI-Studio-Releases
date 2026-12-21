@@ -4,16 +4,28 @@ var KEY_ACCENT = "hz_accent";
 var KEY_STYLE = "hz_skin";
 var KEY_MODE = "hz_mode";
 var ACCENTS = [
-{ id: "cyan", color: "#22d3ee", label: "Cyan" },
-{ id: "emerald", color: "#34d399", label: "Emerald" },
-{ id: "violet", color: "#a78bfa", label: "Violet" },
-{ id: "amber", color: "#fbbf24", label: "Amber" }
+{ id: "cyan", color: "#22d3ee", label: "Cyan", fa: "فیروزه‌ای" },
+{ id: "emerald", color: "#34d399", label: "Emerald", fa: "زمردی" },
+{ id: "violet", color: "#a78bfa", label: "Violet", fa: "بنفش" },
+{ id: "amber", color: "#fbbf24", label: "Amber", fa: "کهربایی" }
 ];
 var STYLES = [
-{ id: "0", label: "اصلی", title: "ظاهر اصلی برنامه (Default)" },
-{ id: "1", label: "S1", title: "پوسته تیره کدنویسی" },
-{ id: "2", label: "S2", title: "پوسته شیشه مایع" }
+{ id: "0", label: { en: "Original", fa: "اصلی" }, title: { en: "Default app look", fa: "ظاهر اصلی برنامه (Default)" } },
+{ id: "1", label: { en: "S1", fa: "S1" }, title: { en: "Dark precision IDE skin", fa: "پوسته تیره کدنویسی" } },
+{ id: "2", label: { en: "S2", fa: "S2" }, title: { en: "Liquid glass skin", fa: "پوسته شیشه مایع" } }
 ];
+var KEY_LANG = "hz_lang";
+function currentLang() {
+var attr = document.documentElement.getAttribute("lang");
+if (attr === "fa" || attr === "en") return attr;
+return store(KEY_LANG) === "fa" ? "fa" : "en";
+}
+function styleLabel(style, lang) {
+return (style.label && style.label[lang]) || style.label.en;
+}
+function styleTitle(style, lang) {
+return (style.title && style.title[lang]) || style.title.en;
+}
 function store(key, value) {
 try {
 if (value === undefined) return localStorage.getItem(key);
@@ -56,10 +68,64 @@ mode = mode === "light" ? "light" : "dark";
 document.documentElement.dataset.hzMode = mode;
 document.documentElement.setAttribute("data-hz-mode", mode);
 if (!silent) store(KEY_MODE, mode);
+var lang = currentLang();
 var btn = document.querySelector("#hzskin-bar .hz-mode");
 if (btn) {
+if (lang === "fa") {
 btn.textContent = mode === "light" ? "🌙 تاریک" : "☀️ روشن";
+btn.title = "تغییر حالت روشن / تاریک";
+} else {
+btn.textContent = mode === "light" ? "🌙 Dark" : "☀️ Light";
+btn.title = "Toggle Light / Dark mode";
+}
 btn.setAttribute("aria-pressed", mode === "light" ? "true" : "false");
+}
+}
+function syncLangBar(lang) {
+lang = lang === "fa" ? "fa" : "en";
+var segs = document.querySelectorAll("#hzskin-bar .hz-seg > button");
+for (var i = 0; i < segs.length; i++) {
+var sid = segs[i].getAttribute("data-style");
+for (var j = 0; j < STYLES.length; j++) {
+if (STYLES[j].id === sid) {
+segs[i].textContent = styleLabel(STYLES[j], lang);
+segs[i].title = styleTitle(STYLES[j], lang);
+break;
+}
+}
+}
+var swatches = document.querySelectorAll("#hzskin-bar .hz-sw");
+for (var s = 0; s < swatches.length; s++) {
+var aid = swatches[s].getAttribute("data-accent");
+for (var a = 0; a < ACCENTS.length; a++) {
+if (ACCENTS[a].id === aid) {
+var lbl = lang === "fa" ? ACCENTS[a].fa : ACCENTS[a].label;
+swatches[s].title = lbl;
+swatches[s].setAttribute("aria-label", (lang === "fa" ? "رنگ " : "Accent ") + lbl);
+break;
+}
+}
+}
+var lbtns = document.querySelectorAll("#hzskin-bar .hz-lang-seg > button");
+for (var l = 0; l < lbtns.length; l++) {
+var isAct = lbtns[l].getAttribute("data-lang") === lang;
+lbtns[l].setAttribute("aria-pressed", isAct ? "true" : "false");
+lbtns[l].classList.toggle("active", isAct);
+}
+var lseg = document.querySelector("#hzskin-bar .hz-lang-seg");
+if (lseg) lseg.title = lang === "fa" ? "تغییر زبان (EN / FA)" : "Switch language (EN / FA)";
+setMode(currentMode(), true);
+requestAnimationFrame(syncLens);
+}
+function switchLang(lang) {
+lang = lang === "fa" ? "fa" : "en";
+if (typeof window.applyLang === "function") {
+window.applyLang(lang, true);
+} else {
+store(KEY_LANG, lang);
+document.documentElement.setAttribute("lang", lang);
+document.documentElement.setAttribute("dir", lang === "fa" ? "rtl" : "ltr");
+syncLangBar(lang);
 }
 }
 function setStyle(id, silent) {
@@ -90,6 +156,7 @@ var bar = document.createElement("div");
 bar.id = "hzskin-bar";
 bar.setAttribute("role", "contentinfo");
 bar.setAttribute("aria-label", "HZ Studio Skin");
+var lang = currentLang();
 var seg = document.createElement("div");
 seg.className = "hz-seg";
 seg.setAttribute("role", "group");
@@ -97,8 +164,8 @@ seg.setAttribute("aria-label", "Style");
 STYLES.forEach(function (style) {
 var b = document.createElement("button");
 b.type = "button";
-b.textContent = style.label;
-b.title = style.title;
+b.textContent = styleLabel(style, lang);
+b.title = styleTitle(style, lang);
 b.setAttribute("data-style", style.id);
 b.setAttribute("aria-pressed", "false");
 b.addEventListener("click", function () {
@@ -116,8 +183,9 @@ sw.style.backgroundColor = accent.color;
 sw.style.color = accent.color;
 sw.setAttribute("data-accent", accent.id);
 sw.setAttribute("aria-pressed", accent.id === active ? "true" : "false");
-sw.setAttribute("aria-label", "Accent " + accent.label);
-sw.title = accent.label;
+var lbl = lang === "fa" ? accent.fa : accent.label;
+sw.setAttribute("aria-label", (lang === "fa" ? "رنگ " : "Accent ") + lbl);
+sw.title = lbl;
 sw.addEventListener("click", function () {
 applyAccent(accent.id);
 });
@@ -126,14 +194,38 @@ bar.appendChild(sw);
 var mb = document.createElement("button");
 mb.type = "button";
 mb.className = "hz-mode";
-mb.title = "تغییر حالت روشن / تاریک";
+mb.title = lang === "fa" ? "تغییر حالت روشن / تاریک" : "Toggle Light / Dark mode";
 mb.addEventListener("click", function () {
 setMode(currentMode() === "light" ? "dark" : "light");
 });
 bar.appendChild(mb);
+var lsep = document.createElement("span");
+lsep.className = "hz-bar-sep";
+lsep.setAttribute("aria-hidden", "true");
+bar.appendChild(lsep);
+var lseg = document.createElement("div");
+lseg.className = "hz-lang-seg";
+lseg.id = "hz_lang_switcher";
+lseg.setAttribute("role", "group");
+lseg.setAttribute("aria-label", "Language");
+lseg.title = lang === "fa" ? "تغییر زبان (EN / FA)" : "Switch language (EN / FA)";
+["en", "fa"].forEach(function (code) {
+var lb = document.createElement("button");
+lb.type = "button";
+lb.id = "lang_" + code;
+lb.textContent = code.toUpperCase();
+lb.setAttribute("data-lang", code);
+lb.setAttribute("aria-pressed", code === lang ? "true" : "false");
+lb.classList.toggle("active", code === lang);
+lb.addEventListener("click", function () {
+switchLang(code);
+});
+lseg.appendChild(lb);
+});
+bar.appendChild(lseg);
 document.body.appendChild(bar);
 applyAccent(active);
-setMode(currentMode(), true);
+syncLangBar(lang);
 }
 function syncLens() {
 var tabs = document.querySelector(".tabs");
@@ -250,12 +342,37 @@ var PANEL_SELECTOR = [
 ".card",
 ".wf-sidebar",
 ".wf-main",
+".wf-section-box",
+".wf-media-card:not(.is-filled)",
+".wf-guest-gate",
 ".lai-sidebar",
 ".lai-main",
+".lai-card",
+".lai-guide",
+".lai-pane2",
 ".is-sidebar",
 ".is-main",
 ".pf-sidebar",
 ".pf-main",
+".pf-card",
+".pf-out",
+".pf-clarify",
+".pf-tool-bar",
+".az-sidebar",
+".az-main",
+".az-card",
+".az-media",
+".az-advanced",
+".az-output",
+".hzv-card",
+".hzv-panel",
+".hzv-side-panel",
+".hzv-tl-wrap",
+".hzv-sub-wrap",
+".hzv-sub-studio",
+".hzv-mb-item",
+".llm-bar",
+".hz-settings-pop",
 ".auth-load-card",
 ".modal-card"
 ].join(",");
@@ -436,7 +553,7 @@ if (typeof MutationObserver === "function") {
 try {
 var pending = 0;
 var mo = new MutationObserver(function () {
-if (!light.panels.length) return;
+if (document.documentElement.getAttribute("data-hz-style") !== "1") return;
 light.boxesDirty = true;
 if (pending) return;
 pending = requestAnimationFrame(function () {
@@ -445,7 +562,12 @@ light.collect();
 light.kick();
 });
 });
-mo.observe(document.body, { childList: true, subtree: true });
+mo.observe(document.body, {
+childList: true,
+subtree: true,
+attributes: true,
+attributeFilter: ["class", "open", "hidden"]
+});
 } catch (e) {
 }
 }
@@ -468,8 +590,13 @@ watchRanges();
 watchSpecular();
 watchLight();
 setStyle(normalizeStyle(store(KEY_STYLE) || "0"), true);
-setMode(currentMode(), true);
+syncLangBar(currentLang());
 }
+window.HZ_ON_LANG_CHANGE = window.HZ_ON_LANG_CHANGE || [];
+window.HZ_ON_LANG_CHANGE.push(function (lang) { syncLangBar(lang); });
+document.addEventListener("hz-lang-changed", function (ev) {
+syncLangBar((ev && ev.detail && ev.detail.lang) || currentLang());
+});
 if (document.readyState === "loading") {
 document.addEventListener("DOMContentLoaded", start);
 } else {

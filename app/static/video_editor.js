@@ -8,6 +8,512 @@ var MIN_A = 0.08;
 var MIN_D = 0.08;
 var ENV_HZ = 100;
 var HIST_MAX = 60;
+function _veLang() {
+if (window.hzLang) return window.hzLang();
+return document.documentElement.getAttribute('lang') === 'fa' ? 'fa' : 'en';
+}
+function _veIsFa() { return _veLang() === 'fa'; }
+function _veToLatinDigits(s) {
+return String(s).replace(/[۰-۹]/g, function (d) { return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); });
+}
+var VE_EXACT = {
+'ادیتور ویدیو': 'Video Editor',
+'تایم‌لاین چندلایه، برش و چسباندن کلیپ‌ها': 'Multi-track timeline, trim & merge clips',
+'نام پروژه…': 'Project name…',
+'نام پروژه برای ذخیره یا بازکردن': 'Project name to save or open',
+'💾 ذخیره پروژه': '💾 Save Project',
+'ذخیره پروژه: کلیپ‌ها، تایم‌لاین، زیرنویس‌ها، موزیک و تنظیمات': 'Save project: clips, timeline, subtitles, music & settings',
+'— پروژه‌های ذخیره‌شده —': '— Saved projects —',
+'پروژه‌های ذخیره‌شده': 'Saved projects',
+'📂 بازکردن': '📂 Open',
+'بازکردن پروژه انتخاب‌شده': 'Open selected project',
+'حذف پروژه انتخاب‌شده': 'Delete selected project',
+'پیش‌نمایش': 'Preview',
+'نمایش محدوده امن اینستاگرام/تیک‌تاک/یوتیوب روی پیش‌نمایش': 'Toggle Instagram/TikTok/YouTube Safe-Zone overlay',
+'ویدیوها را داخل این تب رها کن': 'Drop videos into this tab',
+'یا «انتخاب فایل» را بزن': 'or click "Choose Files"',
+'قطعه قبلی': 'Previous clip',
+'قطعه بعدی': 'Next clip',
+'▶ پخش': '▶ Play',
+'⏸ توقف': '⏸ Pause',
+'بکشید برای تغییر اندازه (دوبار کلیک = پیش‌فرض)': 'Drag to resize (double-click = reset)',
+'بکشید برای تغییر ارتفاع تایم‌لاین (دوبار کلیک = پیش‌فرض)': 'Drag to resize timeline height (double-click = reset)',
+'📁 فایل‌ها': '📁 Media',
+'⚙️ تنظیمات و موزیک': '⚙️ Settings & BGM',
+'💡 راهنما': '💡 Tips',
+'رها کردن ویدیو / عکس / صدا': 'Drop video / image / audio',
+'ویدیوها و تصاویر به ترتیب روی لاین تصویر می‌نشینند؛ فایل‌های صوتی (MP3/WAV) به لاین «صداگذاری» می‌روند و هوشمند همگام می‌شوند.': 'Videos & images stack on the video lane; audio files (MP3/WAV) go to the dub lane and smart-sync automatically.',
+'انتخاب فایل...': 'Choose Files...',
+'کتابخانه فایل‌ها': 'Media Bin',
+'۰ فایل': '0 files',
+'نسبت تصویر': 'Aspect Ratio',
+'9:16 — عمودی': '9:16 — Vertical',
+'16:9 — افقی': '16:9 — Landscape',
+'1:1 — مربعی': '1:1 — Square',
+'کادر خروجی': 'Framing',
+'پر کردن کادر (کراپ وسط)': 'Cover (center crop)',
+'جا دادن کامل (پس‌زمینه مشکی)': 'Contain (black bars)',
+'رزولوشن': 'Resolution',
+'1080×1920 — Full HD عمودی': '1080×1920 — Full HD Vertical',
+'720×1280 — HD عمودی': '720×1280 — HD Vertical',
+'1920×1080 — Full HD افقی': '1920×1080 — Full HD Landscape',
+'1280×720 — HD افقی': '1280×720 — HD Landscape',
+'1080×1080 — Full HD مربعی': '1080×1080 — Full HD Square',
+'720×720 — HD مربعی': '720×720 — HD Square',
+'نرخ فریم': 'Frame Rate',
+'🎵 انتخاب موزیک': '🎵 Pick Music',
+'انتخاب موزیک پس‌زمینه (MP3/WAV)': 'Pick background music (MP3/WAV)',
+'بدون موزیک': 'No music',
+'حذف موزیک پس‌زمینه': 'Remove background music',
+'صدای موزیک': 'Music Volume',
+'داکینگ خودکار روی گفتار': 'Auto-ducking on speech',
+'تکرار خودکار (Loop)': 'Auto-loop',
+'✨ ترنزیشن بین کلیپ‌ها': '✨ Clip Transition',
+'بدون ترنزیشن': 'No transition',
+'Wipe چپ': 'Wipe Left',
+'Wipe راست': 'Wipe Right',
+'Slide بالا': 'Slide Up',
+'مدت (ثانیه)': 'Duration (s)',
+'📌 چیدمان خودکار با مارکر': '📌 Auto-layout with markers',
+'چیدمان خودکار تصاویر و کلیپ‌ها بر اساس مارکرهای متنی': 'Auto-arrange images & clips from text markers',
+'ساخت زیرنویس از متن مارکرها': 'Create subtitle cues from markers',
+'✨ چیدمان خودکار روی تایم‌لاین': '✨ Apply Marker Layout',
+'پخش تصاویر/کلیپ‌ها به ترتیب روی مدت هر مارکر': 'Distribute images/clips across each marker duration',
+'تایم‌لاین': 'Timeline',
+'۰ قطعه': '0 clips',
+'پاک کردن همه': 'Clear All',
+'↶ بازگردانی': '↶ Undo',
+'بازگردانی آخرین تغییر (Ctrl+Z)': 'Undo last change (Ctrl+Z)',
+'↷ ازنو': '↷ Redo',
+'ازنوی تغییرِ بازگردانی‌شده (Ctrl+Y)': 'Redo undone change (Ctrl+Y)',
+'✂ برش در خط پخش': '✂ Split at Playhead',
+'✂ برش صداگذاری در خط پخش': '✂ Split Dub at Playhead',
+'برش قطعه در محل خط پخش (کلید S)': 'Split clip at playhead (key S)',
+'برش صداگذاری انتخاب‌شده در محل خط پخش (کلید S) — ویدیو دست نمی‌خورد': 'Split selected dub at playhead (key S) — video untouched',
+'🗑 حذف قطعه': '🗑 Delete Clip',
+'حذف قطعه انتخاب‌شده (کلید Delete)': 'Delete selected clip (key Delete)',
+'🔗 صدا متصل': '🔗 Linked Audio',
+'🔗 صدا متصل به ویدیو': '🔗 Audio Linked to Video',
+'🔓 صدا جدا از ویدیو': '🔓 Audio Unlinked',
+'اتصال یا جدا کردن صدای قطعه از ویدیو': 'Link or unlink clip audio from video',
+'🔇 بی‌صدای صدای اصلی': '🔇 Mute Original Audio',
+'🔊 صدای اصلی بی‌صدا (بازگرداندن)': '🔊 Unmute Original Audio',
+'بی‌صدا کردن صدای اصلی ویدیو — در پیش‌نمایش و خروجی اثری از صدای اصلی نمی‌ماند؛ صداگذاری‌ها دست‌نخورده‌اند': 'Mute original video audio — keeps dub lane intact',
+'🔕 حذف صدای اصلی': '🔕 Delete Original Audio',
+'حذف صدای اصلی ویدیو برای همیشه — بعد از آن خروجی فقط صداگذاری (یا سکوت) دارد (Ctrl+Z برمی‌گرداند)': 'Delete original audio permanently (undoable via Ctrl+Z)',
+'🎙 افزودن صداگذاری': '🎙 Add Dub Audio',
+'افزودن فایل صدا (MP3 / WAV / M4A) به لاین صداگذاری': 'Add audio file (MP3 / WAV / M4A) to the dub lane',
+'🎯 همگام‌سازی هوشمند': '🎯 Smart Sync',
+'همگام‌سازی هوشمند صداگذاری با موج صدای اصلی': 'Smart-sync dub audio against the original waveform',
+'📏 هم‌اندازه با صداگذاری': '📏 Fit to Dub',
+'ابتدای صداگذاری را به ابتدای ویدیوی زیر آن می‌چسباند و با تنظیم سرعت ویدیو، طول ویدیو را دقیقاً برابر صداگذاری می‌کند (تصویر و صدا هم‌زمان)': 'Align dub start with video and adjust video speed to match dub length',
+'🧠 هم‌ترازی هوشمند امواج': '🧠 Wave Align',
+'هم‌ترازی هوشمند امواج: فقط از بخش‌های بی‌صدای صداگذاری برش می‌زند تا هر دیالوگ روی موج صدای اصلی ویدیو بنشیند — تصویر و خود صدا دست نمی‌خورند': 'Trim only silent gaps in dub audio to align speech with original waveform',
+'زوم': 'Zoom',
+'جا شدن': 'Fit',
+'جا شدن ✓': 'Fit ✓',
+'تنظیم زوم برای دیدن کل تایم‌لاین': 'Fit zoom to show the entire timeline',
+'⏩ سرعت': '⏩ Speed',
+'⏩ سرعت ویدیو': '⏩ Video Speed',
+'🎙 سرعت صداگذاری': '🎙 Dub Speed',
+'🎧 سرعت صدای اصلی (جدا از ویدیو)': '🎧 Original Audio Speed (unlinked)',
+'کاهش سرعت — ۰٫۰۵ (با Shift: ۰٫۰۱)': 'Decrease speed by 0.05 (Shift: 0.01)',
+'افزایش سرعت — ۰٫۰۵ (با Shift: ۰٫۰۱)': 'Increase speed by 0.05 (Shift: 0.01)',
+'کشیدن برای تنظیم سرعت': 'Drag to adjust speed',
+'مقدار دقیق سرعت (۰٫۱ تا ۸) — مثلاً 1.25': 'Exact speed value (0.1 to 8) — e.g. 1.25',
+'زمان': 'Time',
+'ویدیو': 'Video',
+'صدا': 'Audio',
+'صداگذاری': 'Dub',
+'زیرنویس': 'Subtitles',
+'عکس': 'Image',
+'موزیک': 'Music',
+'سکوت': 'Silence',
+'بدون صدا': 'No Audio',
+'جایگزین با صداگذاری': 'Replaced by Dub',
+'هنوز قطعه‌ای نیست — ویدیوها را داخل همین تب رها کن یا «انتخاب فایل» را بزن': 'No clips yet — drop videos here or click "Choose Files"',
+'هنوز فایلی اضافه نشده — ویدیو، عکس یا صدا را رها کن یا «انتخاب فایل...» را بزن.': 'No media added yet — drop video, image, or audio, or click "Choose Files...".',
+'فایل صدای دوم (MP3 / WAV / M4A) را اینجا رها کن یا «افزودن صداگذاری» را بزن — هوشمند روی صدای اصلی همگام می‌شود': 'Drop a dub audio file (MP3/WAV/M4A) here or click "Add Dub Audio" to smart-sync',
+'زیرنویسی نیست — «📝 استودیوی زیرنویس» پایین را باز کن یا فایل SRT/VTT را رها کن': 'No subtitles yet — open Subtitle Studio below or drop an SRT/VTT file',
+'▾ 📝 استودیوی زیرنویس': '▾ 📝 Subtitle Studio',
+'▸ 📝 استودیوی زیرنویس': '▸ 📝 Subtitle Studio',
+'باز و بسته کردن استودیوی زیرنویس': 'Expand or collapse Subtitle Studio',
+'۰ زیرنویس': '0 cues',
+'🤖 زیرنویس خودکار': '🤖 Auto Subtitles',
+'ساخت خودکار زیرنویس از صدای تایم‌لاین با Whisper': 'Generate subtitles automatically with Whisper',
+'زبان گفتار': 'Speech language',
+'تشخیص خودکار': 'Auto detect',
+'مدل Whisper': 'Whisper model',
+'حداکثر طول هر زیرنویس': 'Max chars per cue',
+'۴۲ کاراکتر (استاندارد)': '42 chars (Standard)',
+'۲۵ کاراکتر (ریلز)': '25 chars (Reels)',
+'۷۵ کاراکتر (بلند)': '75 chars (Long)',
+'فیلتر عصبی تشخیص گفتار Silero VAD': 'Silero VAD neural speech filter',
+'🎯 فیلتر عصبی گفتار (Silero VAD)': '🎯 Neural VAD (Silero)',
+'📂 ایمپورت SRT/VTT': '📂 Import SRT/VTT',
+'➕ ردیف جدید': '➕ Add Cue',
+'افزودن زیرنویس جدید در محل خط پخش': 'Add new subtitle cue at playhead',
+'🛠️ رفع خطاها': '🛠️ Fix Errors',
+'اصلاح خودکار هم‌پوشانی، طول، شکست خط و حروف عربی/فارسی': 'Auto-fix overlaps, durations, line breaks & Persian/Arabic glyphs',
+'⏱️ شیفت (ثانیه)': '⏱️ Shift (s)',
+'مقدار جابه‌جایی زمانی همه زیرنویس‌ها (مثبت یا منفی)': 'Time shift all cues (positive or negative seconds)',
+'اعمال': 'Apply',
+'💾 ASS': '💾 ASS',
+'دانلود فایل ASS با استایل کامل (قابل استفاده در پریمیر/کپ‌کات/FFmpeg)': 'Download styled ASS subtitle file',
+'🔍 جستجو/جایگزینی': '🔍 Find / Replace',
+'نمایش یا بستن جستجو و جایگزینی': 'Toggle Find & Replace bar',
+'🔍 جستجو': '🔍 Find',
+'متن مورد جستجو...': 'Text to find...',
+'جایگزینی با': 'Replace with',
+'متن جایگزین...': 'Replacement text...',
+'🔁 جایگزینی همه': '🔁 Replace All',
+'جایگزینی همه موارد در تمام زیرنویس‌ها (یک مرحله بازگشت)': 'Replace all matches across all cues (single undo step)',
+'🎨 پریست‌های آماده': '🎨 CapCut Presets',
+'💾 ذخیره استایل من': '💾 Save My Style',
+'ذخیره استایل فعلی به‌عنوان «استایل من»': 'Save current style as "My Style"',
+'⭐ استایل من': '⭐ My Style',
+'اعمال استایل ذخیره‌شده من': 'Apply saved custom style',
+'استایل ذخیره‌شده من': 'My saved style',
+'کلاسیک سفید': 'Classic White',
+'کپ‌کات زرد پاپ': 'CapCut Pop Yellow',
+'نئون فیروزه‌ای': 'Neon Cyan',
+'باکس سینمایی': 'Cinema Box',
+'وایرال بولد': 'Viral Bold',
+'کارائوکه سبز': 'Karaoke Green',
+'تیتر خبری': 'News Lower-Third',
+'مینیمال تمیز': 'Minimal Clean',
+'🎨 استایل و رنگ': '🎨 Style & Color',
+'🖼 کادر و موقعیت': '🖼 Box & Position',
+'🌐 دوزبانه و ترجمه': '🌐 Bilingual & Translate',
+'فونت': 'Font',
+'اندازه فونت': 'Font Size',
+'ضخیم (B)': 'Bold (B)',
+'کج (I)': 'Italic (I)',
+'فاصله حروف': 'Letter Spacing',
+'جهت متن': 'Text Direction',
+'خودکار': 'Auto',
+'راست‌به‌چپ (RTL)': 'RTL',
+'چپ‌به‌راست (LTR)': 'LTR',
+'رنگ اصلی': 'Primary Color',
+'رنگ کلمه فعال': 'Active Word Color',
+'افکت کلمه‌ای': 'Word Effect',
+'عادی (خاموش)': 'Normal (Off)',
+'هایلایت کلمه (CapCut)': 'Word Highlight (CapCut)',
+'پاپ کلمه (Pop)': 'Word Pop',
+'باکس کلمه (Pill)': 'Word Box (Pill)',
+'رنگ دورخط': 'Outline Color',
+'ضخامت دورخط': 'Outline Width',
+'رنگ سایه': 'Shadow Color',
+'عمق سایه': 'Shadow Depth',
+'شفافیت سایه (٪)': 'Shadow Opacity (%)',
+'جعبه پس‌زمینه': 'Background Box',
+'رنگ پس‌زمینه': 'Background Color',
+'شفافیت پس‌زمینه (٪)': 'Background Opacity (%)',
+'پدینگ کادر': 'Box Padding',
+'موقعیت عمودی': 'Vertical Position',
+'پایین': 'Bottom',
+'وسط': 'Middle',
+'بالا': 'Top',
+'چینش افقی': 'Horizontal Align',
+'راست': 'Right',
+'چپ': 'Left',
+'فاصله از لبه': 'Edge Margin',
+'سوزاندن زیرنویس در خروجی MP4': 'Burn subtitles into MP4 export',
+'اگر فعال باشد، زیرنویس‌ها هنگام خروجی MP4 روی تصویر سوزانده می‌شوند': 'When enabled, subtitles are burned onto the exported MP4 video',
+'نمایش خط دوم (دوزبانه)': 'Show second line (bilingual)',
+'نمایش خط دوم ترجمه زیر خط اول': 'Show translated second line below primary line',
+'رنگ خط دوم': 'Second Line Color',
+'اندازه خط دوم (٪)': 'Second Line Scale (%)',
+'زبان مقصد': 'Target Language',
+'حالت ترجمه': 'Translation Mode',
+'افزودن به‌عنوان خط دوم (دوزبانه)': 'Add as second line (bilingual)',
+'جایگزینی متن اصلی': 'Replace primary text',
+'🌐 ترجمه خودکار (Gemini رایگان)': '🌐 Auto-Translate (Free Gemini)',
+'ترجمه خودکار همه زیرنویس‌ها با Gemini رایگان': 'Auto-translate all cues with free Gemini',
+'📂 ایمپورت SRT خط دوم': '📂 Import 2nd-Line SRT',
+'جفت‌سازی آفلاین خط دوم از فایل SRT ترجمه‌شده': 'Pair translated second-line SRT offline',
+'هنوز زیرنویسی نیست — «زیرنویس خودکار (Whisper)» را بزن، فایل SRT/VTT ایمپورت کن یا «ردیف جدید» بساز.': 'No cues yet — run Auto Subtitles, import SRT/VTT, or click Add Cue.',
+'⬇ خروجی صدا MP3': '⬇ Export Audio MP3',
+'⏹️ توقف': '⏹️ Stop',
+'توقف خروجی‌گرفتن در حال اجرا': 'Cancel running export',
+'آماده': 'Ready',
+'📂 باز کردن پوشه مقصد': '📂 Open Output Folder',
+'+ تایم‌لاین': '+ Timeline',
+'افزودن دوباره این فایل به تایم‌لاین': 'Re-add this file to the timeline',
+'حذف از کتابخانه': 'Remove from media bin',
+'برای حذف قطعی دوباره بزن': 'Click again to confirm deletion',
+'تأیید؟': 'Confirm?',
+'متن زیرنویس...': 'Subtitle text...',
+'خط دوم / ترجمه...': 'Second line / translation...',
+'شروع (ثانیه)': 'Start (s)',
+'پایان (ثانیه)': 'End (s)',
+'تقسیم در محل خط پخش': 'Split at playhead',
+'ادغام با زیرنویس بعدی': 'Merge with next cue',
+'حذف زیرنویس': 'Delete cue',
+'زیرنویس جدید': 'New subtitle',
+'کشیدن برای برش ابتدای ویدیو': 'Drag to trim video start',
+'کشیدن برای برش انتهای ویدیو': 'Drag to trim video end',
+'کشیدن برای برش ابتدای صدا': 'Drag to trim audio start',
+'کشیدن برای برش انتهای صدا': 'Drag to trim audio end',
+'کشیدن برای برش ابتدای صداگذاری': 'Drag to trim dub start',
+'کشیدن برای برش انتهای صداگذاری': 'Drag to trim dub end',
+'کشیدن برای تغییر زمان شروع زیرنویس': 'Drag to change cue start',
+'کشیدن برای تغییر زمان پایان زیرنویس': 'Drag to change cue end',
+'تصویر ثابت — تا ۶۰ ثانیه قابل کشیدن است': 'Still image — draggable up to 60s',
+'صدای اصلی این قطعه بی‌صدا شده — در پیش‌نمایش و خروجی پخش نمی‌شود': 'Original audio muted for this clip',
+'سرعت پخش ویدیو': 'Video playback speed',
+'سرعت پخش صداگذاری': 'Dub playback speed',
+'شباهت موج صدا با صدای اصلی': 'Waveform similarity vs original audio',
+'برش هوشمند: فقط سکوت‌ها برش خورده — دیالوگ روی موج صدای اصلی': 'Smart trim: only silences cut to match original speech',
+'ویدیوها را داخل همین تب رها کن؛ هر کدام روی لایه‌ی «ویدیو» و صدایش روی لایه‌ی «صدا» می‌نشیند.': 'Drop videos here; each clip lands on Video with its waveform on Audio.',
+'برش: لبه‌ی چپ یا راست قطعه را بکش؛ یا خط پخش را وسط قطعه بگذار و «برش در خط پخش» (S) را بزن.': 'Trim: drag clip edges, or place the playhead and press Split (S).',
+'برای برش جدا از تصویر، اول «صدا جدا» را بزن یا مستقیم لبه‌ی موج صدا را بکش؛ صدا تا انتهای قطعه با سکوت پر می‌شود.': 'Unlink audio or drag the waveform edge to trim sound independently from video.',
+'لاین «صداگذاری»: فایل صدای دوم (MP3/WAV) را رها کن؛ موج صدا با صدای اصلی مقایسه و روی همان نقطه همگام می‌شود و جای صدای اصلی را می‌گیرد — بدون هوش مصنوعی.': 'Dub lane: drop MP3/WAV voiceover to smart-sync with the original waveform (no AI required).',
+'خروجی ویدیو MP4 با نسبت تصویر انتخابی است: 9:16 عمودی، 16:9 افقی یا 1:1 مربعی (کادر و رزولوشن با هم هماهنگ می‌شوند)؛ خروجی صدا یک MP3 جداگانه دقیقاً مطابق لایه‌ی صدا (با صداگذاری‌ها).': 'Export MP4 in 9:16, 16:9, or 1:1 aspect ratio, or export a standalone MP3 matching the active audio mix.',
+'Ctrl+Z بازگردانی و Ctrl+Y ازنو. اگر یک صداگذاری انتخاب باشد، «برش در خط پخش» (S) فقط همان صداگذاری را برش می‌زند و به ویدیو کاری ندارد؛ برای برش ویدیو اول یک قطعه‌ی ویدیو را انتخاب کن.': 'Ctrl+Z Undo / Ctrl+Y Redo. Split (S) cuts only the selected dub if active, or the selected video clip.',
+'سرعت: روی هر کلیپ (ویدیو یا صداگذاری) کلیک کن و از نوار «سرعت» مقدار دقیق را بده — ۱ عادی، ۲ دو برابر سریع‌تر، ۰٫۵ دو برابر آهسته‌تر. صدای اول به‌طور پیش‌فرض همراه ویدیو تغییر می‌کند؛ با دوبار کلیک روی موج صدا، سرعت صدای اول را جدا از ویدیو تنظیم کن.': 'Speed: select any clip or dub to adjust speed (0.1x–8x). Double-click an audio waveform to unlink and adjust audio speed separately.',
+'دو دکمه‌ی کمکی صداگذاری (اول صداگذاری را انتخاب کن): «📏 هم‌اندازه با صداگذاری» ابتدای صداگذاری را به ابتدای ویدیو می‌چسباند و با افزایش سرعت ویدیو طولش را برابر صداگذاری می‌کند؛ «🧠 هم‌ترازی هوشمند امواج» فقط از بخش‌های بی‌صدای صداگذاری برش می‌زند تا دیالوگ‌ها دقیقاً روی موج صدای اصلی بنشینند — بدون تغییر تصویر. برای بهترین نتیجه اول «هم‌اندازه» و بعد «هم‌ترازی امواج».': 'Dub helpers: "Fit to Dub" adjusts video speed to match dub length; "Wave Align" cuts only silent gaps in dub audio to align dialogue cleanly.',
+'صدای اصلی: «🔇 بی‌صدای صدای اصلی» صدای اصلی ویدیو را بی‌صدا می‌کند (در پیش‌نمایش و خروجی MP4/MP3 پخش نمی‌شود، ولی موج و برش‌هایش سر جای خود می‌مانند و با یک کلیک دیگر برمی‌گردد)؛ «🔕 حذف صدای اصلی» صدای اصلی را برای همیشه از تایم‌لاین پاک می‌کند تا خروجی فقط صداگذاری (یا سکوت) داشته باشد — بعد از پایان کار بزن. اگر یک قطعه‌ی ویدیو انتخاب باشد فقط همان، وگرنه همه‌ی ویدیوها.': 'Original audio: Mute hides original sound while preserving cuts/waveforms; Delete removes original audio permanently (undoable via Ctrl+Z).'
+};
+var VE_PHRASES = [
+['خروجی ویدیو MP4', 'Export Video MP4'],
+['چیزی برای بازگردانی نیست', 'Nothing to undo'],
+['چیزی برای ازنو نیست', 'Nothing to redo'],
+['↶ بازگردانی شد', '↶ Undone'],
+['مرحله‌ی دیگر هم قابل بازگردانی است', 'more steps available'],
+['↷ ازنو شد', '↷ Redone'],
+['فایل ویدیویی، تصویری یا صوتی مناسبی پیدا نشد', 'No compatible video, image, or audio file found'],
+['در حال افزودن صداگذاری', 'Adding dub audio'],
+['در حال افزودن موزیک', 'Adding music'],
+['در حال افزودن', 'Adding'],
+['به تایم‌لاین اضافه شد', 'added to timeline'],
+['دوباره به لاین صداگذاری اضافه شد', 're-added to dub lane'],
+['دوباره به تایم‌لاین اضافه شد', 're-added to timeline'],
+['خطا در افزودن صداگذاری', 'Error adding dub audio'],
+['خطا در افزودن موزیک', 'Error adding music'],
+['خطا در افزودن', 'Error adding'],
+['خطا در آپلود صداگذاری', 'Error uploading dub audio'],
+['خطا در آپلود موزیک', 'Error uploading music'],
+['خطا در آپلود', 'Error uploading'],
+['ارتباط با سرور برقرار نشد', 'Could not connect to the server'],
+['تایم‌لاین پاک شد — با Ctrl+Z می‌توانی بازگردانی کنی', 'Timeline cleared — press Ctrl+Z to undo'],
+['تایم‌لاین پاک شد', 'Timeline cleared'],
+['تایم‌لاین خالی شد', 'Timeline is empty'],
+['تایم‌لاین خالی است', 'Timeline is empty'],
+['تایم‌لاین خیلی کوتاه است', 'Timeline is too short'],
+['هیچ صداگذاری‌ای در لاین سوم نیست', 'No dub clips on the dub lane'],
+['هیچ صداگذاری آماده‌ای در لاین سوم نیست', 'No ready dub clips on the dub lane'],
+['اول حداقل یک ویدیو به تایم‌لاین اضافه کن', 'Add at least one video to the timeline first'],
+['اول حداقل یک ویدیو اضافه کن', 'Add at least one video first'],
+['اول تصویر یا ویدیو اضافه کن', 'Add an image or video first'],
+['اول ویدیو اضافه کن', 'Add a video first'],
+['اول یک قطعه را در تایم‌لاین انتخاب کن', 'Select a clip on the timeline first'],
+['صبر کن تا افزودن کلیپ‌ها تمام شود', 'Wait until clip uploads finish'],
+['همگام‌سازی خوب', 'Good sync'],
+['همگام‌سازی متوسط', 'Fair sync'],
+['هم‌ترازی خوب', 'Good alignment'],
+['هم‌ترازی متوسط', 'Fair alignment'],
+['شباهت کم — با کشیدن دستی تنظیم کن', 'Low match — drag to fine-tune'],
+['شباهت کم — دستی تنظیم کن', 'Low match — adjust manually'],
+['صداگذاری روی صدای اصلی همگام شد', 'Dub synced to original audio'],
+['همگام‌سازی هوشمند', 'Smart sync'],
+['انجام شد', 'completed'],
+['انجام نشد', 'failed'],
+['دلیل نامشخص', 'Unknown reason'],
+['خطای نامشخص', 'Unknown error'],
+['در حال ساخت ویدیو', 'Rendering video'],
+['در حال ساخت فایل MP3', 'Building MP3 audio'],
+['در حال ساخت زیرنویس خودکار', 'Generating auto subtitles'],
+['در حال ساخت فایل SRT', 'Generating SRT file'],
+['در حال ساخت فایل ASS با استایل کامل', 'Generating styled ASS file'],
+['در حال بررسی و اصلاح زیرنویس‌ها', 'Checking & fixing subtitles'],
+['در حال ترجمه', 'Translating'],
+['در حال ذخیره پروژه', 'Saving project'],
+['در حال بازکردن پروژه', 'Opening project'],
+['در حال توقف خروجی‌گرفتن', 'Cancelling export'],
+['رندر ویدیو', 'Video render'],
+['ساخت MP3', 'Audio export'],
+['تمام شد ✓', 'Done ✓'],
+['خروجی‌گرفتن متوقف شد', 'Export cancelled'],
+['خروجی‌گرفتن ناموفق بود', 'Export failed'],
+['پریست', 'Preset'],
+['اعمال شد', 'applied'],
+['استایل من', 'My Style'],
+['استایل فعلی به‌عنوان', 'Current style saved as'],
+['ذخیره شد', 'saved'],
+['فایل زیرنویس', 'subtitle file'],
+['ایمپورت شد', 'imported'],
+['دانلود شد', 'downloaded'],
+['حذف شد', 'deleted'],
+['باز شد', 'opened'],
+['به‌روز شد', 'updated'],
+['شیفت شدند', 'shifted'],
+['جایگزین شد', 'replaced'],
+['در دسترس نبود', 'unavailable'],
+['آخرین ذخیره:', 'Last saved:'],
+['هنوز پروژه‌ای ذخیره نشده', 'No saved projects yet'],
+['نام پروژه را وارد کن', 'Enter a project name'],
+['از فهرست یک پروژه انتخاب کن', 'Select a project from the list'],
+['موزیک پس‌زمینه', 'Background music'],
+['بدون موزیک', 'No music'],
+['موزیک نامشخص', 'Unknown music'],
+['آغاز', 'Start'],
+['شروع', 'Start'],
+['پایان', 'End'],
+['طول روی تایم‌لاین', 'Timeline length'],
+['طول قطعه', 'Clip length'],
+['طول صداگذاری', 'Dub length'],
+['طول ویدیو', 'Video length'],
+['سرعت ویدیو', 'Video speed'],
+['سرعت صداگذاری', 'Dub speed'],
+['سرعت صدای اصلی', 'Original audio speed'],
+['صدای اصلی', 'Original audio'],
+['صداگذاری', 'Dub'],
+['زیرنویس‌ها', 'Subtitles'],
+['زیرنویس', 'Subtitle'],
+['قطعه', 'clip'],
+['فایل', 'file'],
+['کلیپ', 'clip'],
+['ثانیه', 's'],
+['پیکسل بر ثانیه', 'px/s'],
+['شباهت', 'match'],
+['سرعت', 'speed'],
+['برش', 'Trim'],
+['خطا:', 'Error:'],
+['خطا در', 'Error in'],
+['خطا', 'Error'],
+['پخش به پایان رسید', 'Playback finished'],
+['تصویر ثابت', 'Still image'],
+['صدا دارد', 'Has audio'],
+['بی‌صدا', 'Muted'],
+['جدا از ویدیو', 'Unlinked'],
+['متصل به ویدیو', 'Linked'],
+['همراه ویدیو', 'Linked'],
+['بازگرداندن', 'Restore'],
+['اندازه پیش‌فرض بازگردانده شد', 'Default panel size restored'],
+['ارتفاع پیش‌فرض تایم‌لاین بازگردانده شد', 'Default timeline height restored'],
+['ترنزیشن بین کلیپ‌ها خاموش شد', 'Clip transitions turned off'],
+['ترنزیشن بین کلیپ‌ها:', 'Clip transition:'],
+['راهنمای Safe-Zone روشن شد — نواحی خطر UI را خالی نگه دار', 'Safe-Zone overlay ON — keep UI danger areas clear'],
+['راهنمای Safe-Zone خاموش شد', 'Safe-Zone overlay OFF'],
+['نمایش خط دوم (دوزبانه) روشن شد', 'Bilingual second line ON'],
+['نمایش خط دوم خاموش شد', 'Bilingual second line OFF'],
+['مارکری پیدا نشد', 'No valid markers found'],
+['مارکر روی تایم‌لاین چیده شد', 'markers arranged on timeline'],
+['زیرنویس خودکار آماده شد', 'Auto subtitles ready'],
+['زیرنویس خودکار متوقف شد', 'Auto subtitles cancelled'],
+['زیرنویس خودکار ناموفق بود', 'Auto subtitles failed'],
+['پروژه‌های ذخیره‌شده', 'Saved projects'],
+['ویدیویی بارگذاری نشده', 'No video loaded'],
+['برای تنظیم جدا سرعت صدا، روی موج صدا دوبار کلیک کن', 'Double-click the audio waveform to adjust audio speed independently'],
+['روی یک کلیپ (ویدیو یا صداگذاری) کلیک کن تا سرعتش را تنظیم کنی', 'Click any clip or dub to adjust its speed'],
+['قطعه انتخاب شد', 'Clip selected'],
+['قطعه انتخاب‌شده:', 'Selected clip:'],
+['صداگذاری انتخاب شد:', 'Dub selected:'],
+['زیرنویس انتخاب شد:', 'Cue selected:'],
+['جابه‌جایی صداگذاری:', 'Moving dub:'],
+['جابه‌جایی زیرنویس:', 'Moving cue:'],
+['زمان زیرنویس:', 'Cue timing:'],
+['پخش شد', 'played'],
+['اضافه شد', 'added'],
+['برش خورد', 'split'],
+['تا', 'to'],
+['از', 'from'],
+['و', '&'],
+['٪', '%'],
+['،', ','],
+['«', '"'],
+['»', '"']
+];
+function _veTr(s) {
+if (s == null) return '';
+var raw = String(s);
+if (_veIsFa() || !/[\u0600-\u06FF]/.test(raw)) return raw;
+var trimmed = raw.trim();
+if (VE_EXACT[trimmed]) {
+var lead = raw.match(/^\s*/)[0];
+var trail = raw.match(/\s*$/)[0];
+return lead + VE_EXACT[trimmed] + trail;
+}
+var out = _veToLatinDigits(raw);
+for (var i = 0; i < VE_PHRASES.length; i++) {
+var fa = VE_PHRASES[i][0], en = VE_PHRASES[i][1];
+if (out.indexOf(fa) !== -1) out = out.split(fa).join(en);
+}
+out = out.replace(/[\u0600-\u06FF\u200c]+/g, '').replace(/\(\s*\)/g, '').replace(/\s{2,}/g, ' ').trim();
+return out || raw;
+}
+function _veApplyDomLang(lang) {
+var root = document.getElementById('tab_videoedit');
+if (!root) return;
+if (window.hzApplyMap) window.hzApplyMap(root, VE_EXACT, lang);
+var subLang = document.getElementById('hzv-sub-lang');
+if (subLang) {
+Array.prototype.forEach.call(subLang.options, function (opt) {
+if (opt.value === 'fa') opt.textContent = lang === 'fa' ? 'فارسی (fa)' : 'Persian (fa)';
+else if (opt.value === 'ar') opt.textContent = lang === 'fa' ? 'العربية (ar)' : 'Arabic (ar)';
+else if (opt.value === 'auto') opt.textContent = lang === 'fa' ? 'تشخیص خودکار' : 'Auto detect';
+});
+}
+var trLang = document.getElementById('hzv-sub-tr-lang');
+if (trLang) {
+Array.prototype.forEach.call(trLang.options, function (opt) {
+if (opt.value === 'fa') opt.textContent = lang === 'fa' ? 'فارسی' : 'Persian';
+else if (opt.value === 'ar') opt.textContent = lang === 'fa' ? 'العربية' : 'Arabic';
+});
+}
+var ar = (ui && ui.aspect && ui.aspect.value) || '9:16';
+if (ui && ui.expVideo) ui.expVideo.textContent = lang === 'fa' ? ('⬇ خروجی ویدیو MP4 (' + ar + ')') : ('⬇ Export Video MP4 (' + ar + ')');
+var mt = document.getElementById('hzv-marker-text');
+if (mt) mt.setAttribute('placeholder', lang === 'fa'
+? '00:00 معرفی\n00:05 صحنه اول\n00:12 صحنه دوم\nیا JSON: [{"start":0,"end":5,"text":"معرفی"}]'
+: '00:00 Intro\n00:05 Scene 1\n00:12 Scene 2\nOr JSON: [{"start":0,"end":5,"text":"Intro"}]');
+try { renderPresets(state.subPresetActive); } catch (e) {}
+try { updateToolbar(); } catch (e) {}
+try { updateSpeedUI(); } catch (e) {}
+try { renderMediaBin(); } catch (e) {}
+try { if (ui && ui.status && ui.status.dataset.hzRawStatus) ui.status.textContent = _veTr(ui.status.dataset.hzRawStatus); } catch (e) {}
+try { renderTimeline(); } catch (e) {}
+try { renderSubRows(); } catch (e) {}
+try { renderBgmUI(); } catch (e) {}
+try { if (ui && ui.projList && ui.projList.options && ui.projList.options.length) {
+var o0 = ui.projList.options[0];
+if (o0 && o0.value === '') o0.textContent = _veTr(o0.dataset.hzOrigFa || o0.textContent);
+} } catch (e) {}
+if (lang === 'en') {
+_veSweepEn(root);
+}
+}
+function _veSweepEn(root) {
+if (!root || _veIsFa()) return;
+var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+var node;
+while ((node = walker.nextNode())) {
+var p = node.parentElement;
+if (!p) continue;
+var tag = p.tagName;
+if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'CODE' || tag === 'PRE') continue;
+if (p.closest && p.closest('#hzv-sub-lang, #hzv-sub-tr-lang')) continue;
+var raw = node.nodeValue;
+if (/[\u0600-\u06FF]/.test(raw)) {
+if (node._hzOrigFa == null) node._hzOrigFa = raw;
+node.nodeValue = _veTr(raw);
+}
+}
+root.querySelectorAll('[title],[placeholder],[aria-label]').forEach(function (el) {
+['title', 'placeholder', 'aria-label'].forEach(function (attr) {
+if (!el.hasAttribute(attr)) return;
+var val = el.getAttribute(attr);
+if (/[\u0600-\u06FF]/.test(val)) {
+var key = 'hzOrig_' + attr;
+if (el.dataset[key] == null) el.dataset[key] = val;
+el.setAttribute(attr, _veTr(val));
+}
+});
+});
+}
+window.HZ_ON_LANG_CHANGE = window.HZ_ON_LANG_CHANGE || [];
+window.HZ_ON_LANG_CHANGE.push(function (lang) { _veApplyDomLang(lang); });
 var SPEED_MIN = 0.1;
 var SPEED_MAX = 8;
 var SPEED_PRESETS = [0.5, 0.75, 1, 1.25, 1.5, 2];
@@ -297,7 +803,8 @@ return false;
 }
 function setStatus(text, kind) {
 if (!ui.status) return;
-ui.status.textContent = text || '';
+ui.status.dataset.hzRawStatus = text || '';
+ui.status.textContent = _veTr(text || '');
 ui.status.className = 'hzv-status' + (kind ? ' is-' + kind : '');
 }
 function setProgress(p) {
@@ -309,7 +816,7 @@ function showBanner(text) {
 if (!ui.banner) return;
 if (!text) { ui.banner.hidden = true; ui.banner.textContent = ''; return; }
 ui.banner.hidden = false;
-ui.banner.textContent = text;
+ui.banner.textContent = _veTr(text);
 }
 function focusPanel() {
 if (!ui.panel) return;
@@ -729,6 +1236,18 @@ renderTimeline();
 updateSubOverlay();
 renderBgmUI();
 refreshProjectList('');
+_veApplyDomLang(_veLang());
+if (typeof MutationObserver === 'function' && !panel._hzVeMo) {
+var _veRaf = 0;
+panel._hzVeMo = new MutationObserver(function () {
+if (_veIsFa() || _veRaf) return;
+_veRaf = requestAnimationFrame(function () {
+_veRaf = 0;
+_veSweepEn(panel);
+});
+});
+panel._hzVeMo.observe(panel, { childList: true, subtree: true });
+}
 return true;
 }
 function cacheUi(panel) {
@@ -2003,12 +2522,13 @@ if (!ui.subPresets) return;
 if (activeId === undefined) activeId = state.subPresetActive || '';
 var html = '';
 SUB_PRESETS.forEach(function (p) {
+var label = _veTr(p.name);
 html += '<button type="button" class="hzv-sub-preset' + (p.id === activeId ? ' is-on' : '') +
-'" data-pid="' + p.id + '" title="' + esc(p.name) + '">' + p.icon + ' ' + esc(p.name) + '</button>';
+'" data-pid="' + p.id + '" title="' + esc(label) + '">' + p.icon + ' ' + esc(label) + '</button>';
 });
 if (localStorageHasCustom()) {
 html += '<button type="button" class="hzv-sub-preset' + (activeId === 'custom' ? ' is-on' : '') +
-'" data-pid="custom" title="استایل ذخیره‌شده من">⭐ استایل من</button>';
+'" data-pid="custom" title="' + esc(_veTr('My saved style')) + '">⭐ ' + esc(_veTr('My Style')) + '</button>';
 }
 ui.subPresets.innerHTML = html;
 }
@@ -4545,7 +5065,7 @@ ui.phone.style.aspectRatio = ar.replace(':', ' / ');
 ui.phone.classList.remove('ar-9x16', 'ar-16x9', 'ar-1x1');
 ui.phone.classList.add('ar-' + ar.replace(':', 'x'));
 }
-if (ui.expVideo) ui.expVideo.textContent = '⬇ خروجی ویدیو MP4 (' + ar + ')';
+if (ui.expVideo) ui.expVideo.textContent = _veIsFa() ? ('⬇ خروجی ویدیو MP4 (' + ar + ')') : ('⬇ Export Video MP4 (' + ar + ')');
 if (ui.aspect && ui.res) {
 var opts = ui.res.querySelectorAll('option');
 var firstMatch = null;
@@ -5581,7 +6101,11 @@ el.addEventListener('pointermove', function (e) {
 if (!dragging) return;
 var rect = host.getBoundingClientRect();
 if (!rect.width) return;
-var pct = clamp(((rect.right - e.clientX) / rect.width) * 100, min, max);
+var isRtl = document.documentElement.dir === 'rtl';
+var rawPct = isRtl
+? ((rect.right - e.clientX) / rect.width) * 100
+: ((e.clientX - rect.left) / rect.width) * 100;
+var pct = clamp(rawPct, min, max);
 host.style.setProperty(cssVar, pct.toFixed(1) + '%');
 saveNum(key, pct);
 });

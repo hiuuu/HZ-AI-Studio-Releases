@@ -415,10 +415,37 @@ See the License for the specific language governing permissions and
 limitations under the License.`;
 var CSS = `
 .credit-box { flex-wrap: wrap; }
-.hz-meta-btn { background: var(--hz-card-2, #1e293b); color: var(--hz-text, #e5e7eb); border: 1px solid var(--hz-border, #334155); border-radius: 20px; padding: 4px 10px; font-size: 12px; line-height: 1.45; font-family: inherit; cursor: pointer; white-space: nowrap; transition: border-color .15s, color .15s, background .15s; }
-.hz-meta-btn:hover { border-color: var(--hz-accent, #38bdf8); color: var(--hz-accent, #38bdf8); }
-#hz_donate_btn { border-color: var(--hz-accent-border, var(--hz-accent, #38bdf8)); color: var(--hz-accent, #38bdf8); }
-#hz_donate_btn:hover { background: var(--hz-accent-soft, rgba(56,189,248,.12)); }
+.hz-meta-btn { background: var(--hz-card-2, #1e293b); color: var(--hz-text, #e5e7eb); border: 1px solid var(--hz-border, #334155); border-radius: 999px; padding: 5px 12px; font-size: 12px; line-height: 1.4; font-family: inherit; cursor: pointer; white-space: nowrap; transition: border-color .15s, color .15s, background .15s, transform .15s, box-shadow .15s; }
+.hz-meta-btn:hover { border-color: var(--hz-accent, #38bdf8); color: var(--hz-accent, #38bdf8); transform: translateY(-1px); }
+#hz_donate_btn {
+display: inline-flex; align-items: center; gap: 5px; font-weight: 700;
+background: linear-gradient(135deg, rgba(251,191,36,.20), rgba(245,158,11,.14));
+border: 1px solid rgba(251,191,36,.55);
+color: #fde68a;
+box-shadow: 0 4px 14px -8px rgba(245,158,11,.65), inset 0 1px 0 rgba(255,255,255,.16);
+}
+#hz_donate_btn:hover {
+background: linear-gradient(135deg, #f59e0b, #d97706);
+border-color: #fbbf24;
+color: #111827;
+box-shadow: 0 8px 20px -8px rgba(245,158,11,.8);
+transform: translateY(-1px);
+}
+html[data-hz-mode="light"] #hz_donate_btn {
+background: linear-gradient(135deg, rgba(245,158,11,.16), rgba(217,119,6,.10));
+border-color: rgba(217,119,6,.48);
+color: #92400e;
+box-shadow: 0 3px 10px -6px rgba(217,119,6,.35);
+}
+html[data-hz-mode="light"] #hz_donate_btn:hover {
+background: linear-gradient(135deg, #f59e0b, #d97706);
+color: #fff;
+border-color: #d97706;
+}
+.hz-ad-lic-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--hz-border, #334155); }
+.hz-ad-lic-box > summary { cursor: pointer; font-weight: 700; font-size: 13px; color: var(--hz-accent, #38bdf8); padding: 4px 0; list-style-position: inside; }
+.hz-ad-lic-box .hz-ad-summary { margin-top: 8px; margin-bottom: 8px; }
+.hz-ad-lic-box .hz-ad-license { max-height: 240px; }
 html.hz-ad-lock, html.hz-ad-lock body { overflow: hidden; }
 .hz-ad-backdrop { position: fixed; inset: 0; z-index: 10050; background: rgba(2, 6, 23, .66); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; direction: inherit; }
 .hz-ad-backdrop[hidden] { display: none; }
@@ -536,9 +563,15 @@ html += '<div class="hz-ad-backdrop" id="hz_about_modal" role="dialog" aria-moda
 '<button type="button" class="hz-ad-mini" data-hz-copy="' + EMAIL + '" title="Copy email" data-i18n="about.copy_email">Copy</button></div>' +
 '<div class="hz-ad-k" data-i18n="about.license">License</div><div class="hz-ad-v"><button type="button" class="hz-ad-linkbtn" id="hz_about_open_license">Apache License 2.0</button></div>' +
 '<div class="hz-ad-k" data-i18n="about.repo">GitHub Repository</div><div class="hz-ad-v"><a class="hz-ad-link" href="' + REPO_URL + '" target="_blank" rel="noopener noreferrer">' + REPO_URL + '</a></div>' +
-'<div class="hz-ad-k" data-i18n="about.copyright">Copyright</div><div class="hz-ad-v" dir="ltr" style="text-align:right">© 2025–2026 Hamed Zandieh. All rights reserved under Apache-2.0.</div>' +
-'<div class="hz-ad-k" data-i18n="about.arch">Architecture &amp; Platform</div><div class="hz-ad-v" dir="ltr" style="text-align:right" data-i18n="about.arch_value">AI Production Studio (FastAPI + Local Offline Engines + Cloud Render Gateway)</div>' +
+'<div class="hz-ad-k" data-i18n="about.copyright">Copyright</div><div class="hz-ad-v" dir="ltr" style="text-align:start">© 2025–2026 Hamed Zandieh. All rights reserved under Apache-2.0.</div>' +
+'<div class="hz-ad-k" data-i18n="about.arch">Architecture &amp; Platform</div><div class="hz-ad-v" dir="ltr" style="text-align:start" data-i18n="about.arch_value">AI Production Studio (FastAPI + Local Offline Engines + Cloud Render Gateway)</div>' +
 '</div>' +
+'<details class="hz-ad-lic-box" id="hz_about_license_details">' +
+'<summary>📜 Apache License 2.0</summary>' +
+'<p class="hz-ad-summary" data-i18n="license.summary">Freedom to use, modify and distribute commercially/non-commercially while keeping copyright and license notices, with no warranty / AS-IS.</p>' +
+'<div class="hz-ad-actions"><button type="button" class="hz-ad-btn" data-hz-copy-license="1" data-i18n="license.copy">📋 Copy license text</button></div>' +
+'<pre class="hz-ad-license" id="hz_about_license_pre" dir="ltr"></pre>' +
+'</details>' +
 '</div></div>';
 html += '<div class="hz-ad-backdrop" id="hz_license_modal" role="dialog" aria-modal="true" aria-labelledby="hz_license_title" hidden>' +
 '<div class="hz-ad-modal" role="document">' +
@@ -575,6 +608,8 @@ wrap.innerHTML = html;
 document.body.appendChild(wrap);
 var pre = document.getElementById("hz_license_pre");
 if (pre) pre.textContent = APACHE_LICENSE_TEXT;
+var apre = document.getElementById("hz_about_license_pre");
+if (apre) apre.textContent = APACHE_LICENSE_TEXT;
 wrap.addEventListener("click", function (e) {
 var t = e.target;
 if (!t || !t.closest) return;
@@ -588,8 +623,11 @@ if (t.classList && t.classList.contains("hz-ad-backdrop")) closeModal(t.id);
 });
 var openLic = document.getElementById("hz_about_open_license");
 if (openLic) openLic.addEventListener("click", function () {
-closeModal("hz_about_modal");
-openModal("hz_license_modal");
+var det = document.getElementById("hz_about_license_details");
+if (det) {
+det.open = true;
+det.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
 });
 document.addEventListener("keydown", function (e) {
 if (e.key !== "Escape" && e.key !== "Esc") return;
@@ -617,31 +655,28 @@ for (var i = 0; i < all.length; i++) if (!all[i].hidden) any = true;
 if (!any) document.documentElement.classList.remove("hz-ad-lock");
 }
 function injectTopbarButtons() {
-var box = document.querySelector(".credit-box");
+var menu = document.getElementById("hz_settings_menu");
+var box = menu || document.querySelector(".credit-box");
 if (!box || document.getElementById("hz_about_btn")) return;
-var anchor = document.getElementById("version_badge");
-function mk(id, key, label, title, fn) {
+function mkMenuItem(id, key, label, svgInner, fn) {
 var b = document.createElement("button");
 b.type = "button";
 b.id = id;
-b.className = "btn-sm hz-meta-btn";
-b.setAttribute("data-i18n", key);
-b.setAttribute("data-i18n-title", key + "_title");
-b.title = title;
-b.textContent = label;
-b.addEventListener("click", fn);
+b.className = menu ? "hz-pop-item" : "btn-sm hz-meta-btn";
+if (id === "hz_donate_btn" && menu) b.className += " hz-pop-donate";
+b.innerHTML =
+'<svg class="hz-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + svgInner + '</svg>' +
+'<span data-i18n="' + key + '">' + label + '</span>';
+b.addEventListener("click", function () {
+if (typeof window.closeHzSettings === "function") window.closeHzSettings();
+fn();
+});
 return b;
 }
-var btns = [
-mk("hz_about_btn", "topbar.about", "ℹ️ About", "About", function () { openModal("hz_about_modal"); }),
-mk("hz_license_btn", "topbar.license", "📜 Apache 2.0", "Apache 2.0 license", function () { openModal("hz_license_modal"); })
-];
-if (ENABLE_DONATE) btns.push(mk("hz_donate_btn", "topbar.donate", "💛 Donate", "Donate", function () { openModal("hz_donate_modal"); }));
-if (anchor && anchor.parentNode === box) {
-for (var i = 0; i < btns.length; i++) box.insertBefore(btns[i], anchor);
-} else {
-for (var j = 0; j < btns.length; j++) box.appendChild(btns[j]);
-}
+var heartSvg = '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>';
+var infoSvg = '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>';
+if (ENABLE_DONATE) box.appendChild(mkMenuItem("hz_donate_btn", "topbar.donate", "Support / Donate", heartSvg, function () { openModal("hz_donate_modal"); }));
+box.appendChild(mkMenuItem("hz_about_btn", "topbar.about", "About & Apache 2.0 License", infoSvg, function () { openModal("hz_about_modal"); }));
 if (window.applyLang) window.applyLang(window.hzLang ? window.hzLang() : "en", false);
 }
 function init() {

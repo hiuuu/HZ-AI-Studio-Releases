@@ -104,6 +104,29 @@ def find_browser() -> Tuple[Optional[str], Optional[str], Optional[str]]:
     return None, None, None
 
 
+def get_work_area() -> Tuple[int, int, int, int]:
+    """Usable monitor work area (excluding taskbar): (left, top, width, height)."""
+    if sys.platform == "win32":
+        try:
+            import ctypes
+            from ctypes import wintypes
+            try:
+                ctypes.windll.user32.SetProcessDPIAware()
+            except Exception:
+                pass
+            rect = wintypes.RECT()
+            # SPI_GETWORKAREA = 0x0030
+            if ctypes.windll.user32.SystemParametersInfoW(0x0030, 0, ctypes.byref(rect), 0):
+                w = int(rect.right - rect.left)
+                h = int(rect.bottom - rect.top)
+                if w > 0 and h > 0:
+                    return int(rect.left), int(rect.top), w, h
+        except Exception:
+            pass
+    sw, sh = get_monitor_size()
+    return 0, 0, sw, sh
+
+
 def get_monitor_size() -> Tuple[int, int]:
     """Primary screen size: ctypes on Windows, tkinter on macOS/Linux, fallback 1440x900."""
     if sys.platform == "win32":
@@ -137,31 +160,129 @@ def get_monitor_size() -> Tuple[int, int]:
     return 1440, 900
 
 
-def compute_window_geometry(screen_w: int = 1920, screen_h: int = 1080) -> Tuple[int, int, int, int]:
-    """پنجرهٔ ۹۰٪ ابعاد مانیتور، وسط‌چین: (win_w, win_h, pos_x, pos_y)."""
-    win_w = max(960, int(screen_w * 0.90))
-    win_h = max(640, int(screen_h * 0.90))
-    pos_x = max(0, (screen_w - win_w) // 2)
-    pos_y = max(0, (screen_h - win_h) // 2)
+def compute_window_geometry(
+    work_w: int = 1920,
+    work_h: int = 1080,
+    work_left: int = 0,
+    work_top: int = 0,
+) -> Tuple[int, int, int, int]:
+    """Centered 90% work-area geometry: (win_w, win_h, pos_x, pos_y)."""
+    win_w = max(960, int(work_w * 0.90))
+    win_h = max(640, int(work_h * 0.90))
+    win_w = min(win_w, max(960, work_w))
+    win_h = min(win_h, max(640, work_h))
+    pos_x = work_left + max(0, (work_w - win_w) // 2)
+    pos_y = work_top + max(0, (work_h - win_h) // 2)
     return win_w, win_h, pos_x, pos_y
 
 
-def window_flags(screen_w: Optional[int] = None, screen_h: Optional[int] = None) -> List[str]:
-    """آرگومان‌های اندازه/موقعیت پنجره برای مرورگرهای Chromium (Edge/Chrome/Brave)."""
-    if screen_w is None or screen_h is None:
-        screen_w, screen_h = get_monitor_size()
-    win_w, win_h, pos_x, pos_y = compute_window_geometry(screen_w, screen_h)
+def window_flags(
+    work_w: Optional[int] = None,
+    work_h: Optional[int] = None,
+    work_left: int = 0,
+    work_top: int = 0,
+) -> List[str]:
+    """Chromium window size/position flags for Edge/Chrome/Brave --app mode."""
+    if work_w is None or work_h is None:
+        work_left, work_top, work_w, work_h = get_work_area()
+    win_w, win_h, pos_x, pos_y = compute_window_geometry(work_w, work_h, work_left, work_top)
     return [
+        "--new-window",
         f"--window-size={win_w},{win_h}",
         f"--window-position={pos_x},{pos_y}",
     ]
 
 
+def _win32_force_window_bounds(
+    pos_x: int,
+    pos_y: int,
+    win_w: int,
+    win_h: int,
+    timeout: float = 8.0,
+) -> bool:
+    """Poll Win32 windows for up to 8s and enforce centered 90% work-area bounds."""
+    if sys.platform != "win32":
+        return False
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        user32 = ctypes.windll.user32
+        EnumWindowsProc = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+        targets = ("h.z. ai studio", f"{HOST}:{PORT}".lower())
+        SW_RESTORE = 9
+        deadline = time.time() + timeout
+        found_hwnd = None
+
+        while time.time() < deadline and not found_hwnd:
+            matches: List[int] = []
+
+            def _cb(hwnd, _lparam):
+                try:
+                    if not user32.IsWindowVisible(hwnd):
+                        return True
+                    length = user32.GetWindowTextLengthW(hwnd)
+                    if length <= 0:
+                        return True
+                    buf = ctypes.create_unicode_buffer(length + 1)
+                    user32.GetWindowTextW(hwnd, buf, length + 1)
+                    title = buf.value.lower()
+                    if any(t in title for t in targets):
+                        # Skip console server window ("H.Z. AI Studio Server")
+                        if "server" in title and "http" not in title:
+                            return True
+                        matches.append(int(hwnd))
+                except Exception:
+                    pass
+                return True
+
+            user32.EnumWindows(EnumWindowsProc(_cb), 0)
+            if matches:
+                found_hwnd = matches[0]
+                break
+            time.sleep(0.25)
+
+        if found_hwnd:
+            # Small settle so Chromium finishes restoring cached bounds before MoveWindow
+            time.sleep(0.15)
+            user32.ShowWindow(found_hwnd, SW_RESTORE)
+            user32.MoveWindow(found_hwnd, int(pos_x), int(pos_y), int(win_w), int(win_h), True)
+            _safe_log(f"[UI] Enforced window bounds: {win_w}x{win_h} at {pos_x},{pos_y}")
+            return True
+    except Exception:
+        pass
+    return False
+
+
+def _safe_log(msg: str) -> None:
+    """Print safely even when running under pythonw.exe (stdout may be None)."""
+    try:
+        if sys.stdout is not None:
+            print(msg, flush=True)
+    except Exception:
+        pass
+
+
 def wait_for_server(timeout: float = 60.0) -> bool:
+    import urllib.request
+    import urllib.error
+
     deadline = time.time() + timeout
+    health_url = f"{URL}/api/heartbeat"
     while time.time() < deadline:
         try:
             with socket.create_connection((HOST, PORT), timeout=1.0):
+                pass
+            try:
+                req = urllib.request.Request(health_url, method="GET")
+                with urllib.request.urlopen(req, timeout=1.5) as resp:
+                    if resp.status < 500:
+                        return True
+            except urllib.error.HTTPError as e:
+                if e.code < 500:
+                    return True
+            except Exception:
+                # Server socket is open and accepting connections
                 return True
         except OSError:
             time.sleep(0.4)
@@ -170,21 +291,21 @@ def wait_for_server(timeout: float = 60.0) -> bool:
 
 def launch(dry_run: bool = False) -> int:
     label, exe, mode = find_browser()
-    sw, sh = get_monitor_size()
-    win_w, win_h, pos_x, pos_y = compute_window_geometry(sw, sh)
+    wl, wt, ww, wh = get_work_area()
+    win_w, win_h, pos_x, pos_y = compute_window_geometry(ww, wh, wl, wt)
 
     if dry_run:
         if label:
-            print(f"[UI] Browser detected: {label} ({exe}) mode={mode}")
+            _safe_log(f"[UI] Browser detected: {label} ({exe}) mode={mode}")
         else:
-            print("[UI] No Edge/Chrome/Brave/Firefox found — will use the system default browser")
-        print(f"[UI] Screen: {sw}x{sh} -> window {win_w}x{win_h} at {pos_x},{pos_y}")
-        print(f"[UI] URL: {URL}")
+            _safe_log("[UI] No Edge/Chrome/Brave/Firefox found — will use the system default browser")
+        _safe_log(f"[UI] WorkArea: {ww}x{wh} (+{wl},{wt}) -> window {win_w}x{win_h} at {pos_x},{pos_y}")
+        _safe_log(f"[UI] URL: {URL}")
         return 0
 
     if label and exe:
         if mode == "app":
-            args = [exe, *window_flags(sw, sh), f"--app={URL}"]
+            args = [exe, *window_flags(ww, wh, wl, wt), f"--app={URL}"]
         else:
             args = [exe, URL]
         try:
@@ -194,39 +315,41 @@ def launch(dry_run: bool = False) -> int:
                 stderr=subprocess.DEVNULL,
                 close_fds=True,
             )
-            print(f"[UI] Launched {label} ({'app window' if mode == 'app' else 'tab'}) -> {URL}")
+            _safe_log(f"[UI] Launched {label} ({'app window' if mode == 'app' else 'tab'}) -> {URL}")
+            if mode == "app" and sys.platform == "win32":
+                _win32_force_window_bounds(pos_x, pos_y, win_w, win_h, timeout=8.0)
             return 0
         except Exception:
-            pass  # در سکوت به fallback می‌رویم
+            pass  # Fall through silently to system default browser
 
     if sys.platform == "win32":
         try:
             os.startfile(URL)  # type: ignore[attr-defined]
-            print(f"[UI] Opened in the Windows default browser -> {URL}")
+            _safe_log(f"[UI] Opened in the Windows default browser -> {URL}")
             return 0
         except Exception:
             pass
     elif sys.platform == "darwin":
         try:
             subprocess.Popen(["open", URL], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            print(f"[UI] Opened with macOS 'open' -> {URL}")
+            _safe_log(f"[UI] Opened with macOS 'open' -> {URL}")
             return 0
         except Exception:
             pass
     else:
         try:
             subprocess.Popen(["xdg-open", URL], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            print(f"[UI] Opened with xdg-open -> {URL}")
+            _safe_log(f"[UI] Opened with xdg-open -> {URL}")
             return 0
         except Exception:
             pass
 
     try:
         webbrowser.open(URL)
-        print(f"[UI] Opened in the default browser -> {URL}")
+        _safe_log(f"[UI] Opened in the default browser -> {URL}")
         return 0
     except Exception:
-        print(f"[UI] Open this address in your browser: {URL}")
+        _safe_log(f"[UI] Open this address in your browser: {URL}")
         return 0
 
 
@@ -236,7 +359,7 @@ def main(argv: List[str]) -> int:
 
     if not dry_run and not no_wait:
         if not wait_for_server():
-            print(f"[UI] Server is still starting — open this address manually: {URL}")
+            _safe_log(f"[UI] Server is still starting — open this address manually: {URL}")
             return 0
 
     return launch(dry_run=dry_run)

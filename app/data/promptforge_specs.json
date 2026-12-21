@@ -69,7 +69,8 @@
       "validators": [
         "no_filler_words",
         "no_em_dash"
-      ]
+      ],
+      "summary_en": "Precise image generation and targeted editing with crisp bilingual text rendering; ideal when only part of a photo should change."
     },
     {
       "id": "flux2_krea",
@@ -103,7 +104,8 @@
       "validators": [
         "no_filler_words",
         "no_em_dash"
-      ]
+      ],
+      "summary_en": "Natural, cinematic photography with realistic textures; prefers flowing prose and penalizes buzzwords like masterpiece or 8k."
     },
     {
       "id": "z_image",
@@ -140,7 +142,8 @@
       "validators": [
         "no_filler_words",
         "no_em_dash"
-      ]
+      ],
+      "summary_en": "Fast model for portraits, posters, and clean bilingual text; works best with short, direct, focused sentences."
     },
     {
       "id": "h3_image",
@@ -178,7 +181,8 @@
         "require_h3_tags",
         "no_em_dash",
         "no_filler_words"
-      ]
+      ],
+      "summary_en": "Locks character identity across multiple frames and character sheets using <Picture N> reference tags."
     },
     {
       "id": "nano_banana",
@@ -216,7 +220,8 @@
       "validators": [
         "no_filler_words",
         "no_em_dash"
-      ]
+      ],
+      "summary_en": "Google image model for generation, local edits, and multi-reference compositing with strong text and detail accuracy."
     },
     {
       "id": "gpt_image",
@@ -257,7 +262,8 @@
       ],
       "validators": [
         "no_em_dash"
-      ]
+      ],
+      "summary_en": "Structured briefs, multi-image compositing, transparent backgrounds, and targeted edits separating kept vs. changed elements."
     },
     {
       "id": "grok_image",
@@ -289,7 +295,8 @@
       "validators": [
         "no_filler_words",
         "no_em_dash"
-      ]
+      ],
+      "summary_en": "Fast, high-contrast frames following a strict subject, action, scene, lighting, camera, and style order."
     },
     {
       "id": "minimax_h3",
@@ -345,7 +352,8 @@
         "fl2va": "MODE fl2va (First + Last Frame): Line 1 MUST be exactly: How the reference pictures align with the target video - Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot N) aligns with the S.SS-second mark of the target video. Replace N with the final shot number and S.SS with the total duration to two decimal places (e.g. 08.00). Favor 1 continuous shot unless cuts are explicitly requested. Then ONE blank line, then exactly 3 fields in order: integrated_multimodal_description: (starts with [Shot 1], no timestamp on [Shot 1]), overall_soundscape:, non_diegetic_music:.",
         "l2va": "MODE l2va (Last Frame): Line 1 MUST be exactly: How the reference pictures align with the target video - <Picture 1> (from [Shot N]) aligns with the S.SS-second mark of the target video. Replace N with the final shot number and S.SS with the total duration to two decimal places (e.g. 08.00). Then ONE blank line, then exactly 3 fields in order: integrated_multimodal_description: (starts with [Shot 1], no timestamp on [Shot 1]), overall_soundscape:, non_diegetic_music:.",
         "r2v": "MODE r2v / Ref2VA (Full Reference): Output exactly 6 sections in English in this exact order: subject_definitions: (one line per <Subject N>; standalone <Picture N> only for frame anchors/storyboards; <Video N> for whole-video edit/continuation/motion; <Audio N> numbered independently, binding speaker IDs like <Audio 1> is the voice-timbre reference for <Subject 1> (S1).), summary: (one short paragraph starting with bracketed task-type prefix [reference generation] / [keyframe completion] / [video editing] / [video continuation] / [audio reuse] / [audio reference], combined with \" + \" as needed), retention_analysis: (one line per reference label; ONLY official markers: visual fully_preserved / partially_preserved / attribute_transfer / weak_reference, audio fully_copy / partially_copy / reference / weak_reference; NEVER write (Sx) here), detailed_description: (1-2 English visual-style sentences BEFORE [Shot 1], then shot-by-shot playback order; [Shot 1] NO timestamp; [Shot N] At MM:SS.mmm, ...; show composition, appearance, position, environment, lighting, physical actions, camera motion, diegetic sound, and exact points where each <Subject N>/<Picture N>/<Video N>/<Audio N> applies), overall_soundscape: (1-4 English sentences or N/A), non_diegetic_music: (1-3 English sentences or N/A)."
-      }
+      },
+      "summary_en": "Audio-video generation with dialogue using a strict 6-section format, <Subject N> and <d> tags, and zero em-dashes."
     },
     {
       "id": "seedance",
@@ -385,7 +393,8 @@
       ],
       "validators": [
         "no_em_dash"
-      ]
+      ],
+      "summary_en": "Multi-shot cinematic sequences with realistic physics, camera motion, and cross-shot lighting continuity."
     },
     {
       "id": "veo",
@@ -431,7 +440,8 @@
       "validators": [
         "no_em_dash",
         "no_filler_words"
-      ]
+      ],
+      "summary_en": "Native audio-video generation with cinematic lens grammar, combining camera movement, lighting, ambience, SFX, and dialogue."
     },
     {
       "id": "wan",
@@ -477,7 +487,8 @@
       ],
       "validators": [
         "no_em_dash"
-      ]
+      ],
+      "summary_en": "Alibaba video model for generation and editing with motion control, references, and separate negative prompts."
     },
     {
       "id": "ltx",
@@ -521,7 +532,8 @@
       ],
       "validators": [
         "no_em_dash"
-      ]
+      ],
+      "summary_en": "Smooth clips with synchronized camera motion and sound; rewards clear subject movement, lens, and ambience descriptions."
     },
     {
       "id": "omni_flash",
@@ -564,7 +576,8 @@
       ],
       "validators": [
         "no_em_dash"
-      ]
+      ],
+      "summary_en": "Cohesive scene generation with tight control over motion, lighting, and audio using concise, direct prompts."
     },
     {
       "id": "grok_video",
@@ -604,7 +617,8 @@
       ],
       "validators": [
         "no_em_dash"
-      ]
+      ],
+      "summary_en": "Video generation with motion control, timed keyframes, and dialogue/audio cues in v1.5."
     },
     {
       "id": "suno",
@@ -645,7 +659,8 @@
       ],
       "validators": [
         "max_style_1000"
-      ]
+      ],
+      "summary_en": "Full song creation with Style (under 1000 chars), separate Exclude tags, and structured lyric metatags."
     },
     {
       "id": "ace_step",
@@ -681,7 +696,8 @@
       ],
       "validators": [
         "no_em_dash"
-      ]
+      ],
+      "summary_en": "Music and vocal generation with comma-separated descriptor tags and clearly labeled lyric sections."
     },
     {
       "id": "stable_audio",
@@ -717,7 +733,8 @@
       ],
       "validators": [
         "no_em_dash"
-      ]
+      ],
+      "summary_en": "Sound effects (SFX), ambience beds, and short musical cues with precise source, space, and duration details."
     },
     {
       "id": "lyria",
@@ -754,7 +771,8 @@
       ],
       "validators": [
         "no_em_dash"
-      ]
+      ],
+      "summary_en": "Instrumental scoring and soundtracks with detailed direction for instrumentation, rhythm, emotional arc, and mix."
     },
     {
       "id": "yue2",
@@ -789,7 +807,8 @@
       ],
       "validators": [
         "no_em_dash"
-      ]
+      ],
+      "summary_en": "Vocal music generation using style tags and structured lyrics; concise lines improve clarity and pronunciation."
     }
   ],
   "pro_tools": [
@@ -813,28 +832,38 @@
             "modeling_3d_pro",
             "full_production_pack",
             "custom_layout"
-          ]
+          ],
+          "label_en": "Layout",
+          "placeholder_en": "Select a sheet layout"
         },
         {
           "key": "char_desc",
           "label_fa": "توضیح کاراکتر",
           "type": "textarea",
-          "placeholder": "سن، جثه، لباس، رنگ مو، نشانههای شناسایی"
+          "placeholder": "سن، جثه، لباس، رنگ مو، نشانههای شناسایی",
+          "label_en": "Character Description",
+          "placeholder_en": "Age, build, wardrobe, hair color, signature traits"
         },
         {
           "key": "pose_notes",
           "label_fa": "یادداشت پوزها",
           "type": "textarea",
-          "placeholder": "پوز هر سلول را جداگانه مشخص کنید"
+          "placeholder": "پوز هر سلول را جداگانه مشخص کنید",
+          "label_en": "Pose Notes",
+          "placeholder_en": "Specify the pose for each panel separately"
         },
         {
           "key": "extra_notes",
           "label_fa": "توضیحات اضافی",
           "type": "text",
-          "placeholder": "پسزمینه، نور، کادر"
+          "placeholder": "پسزمینه، نور، کادر",
+          "label_en": "Extra Notes",
+          "placeholder_en": "Background, lighting, framing"
         }
       ],
-      "tool_rules": "CHARACTER SHEET DIRECTIVES: Build a single coherent contact sheet, never a montage of unrelated people. Lock identity across every cell: same face geometry, skin tone, hair color/length, wardrobe details and signature props unless a cell explicitly changes them. Enforce the selected layout grid exactly; enumerate every cell with its view (front, 3/4, profile, back, close-up, full body) and keep consistent scale and horizon line. Use neutral seamless background unless the brief specifies otherwise; keep even, diffused lighting and identical camera height across cells. Reserve clear negative space between panels, align baselines, and never place text inside the artwork unless the target model supports in-image text. When reference images are attached, assign each a role in the prompt (<Picture N> for H3, natural 'use Picture N as ... reference' for Qwen/Flux) and preserve identity from the IDENTITY slot. No praise adjectives, no invented brands."
+      "tool_rules": "CHARACTER SHEET DIRECTIVES: Build a single coherent contact sheet, never a montage of unrelated people. Lock identity across every cell: same face geometry, skin tone, hair color/length, wardrobe details and signature props unless a cell explicitly changes them. Enforce the selected layout grid exactly; enumerate every cell with its view (front, 3/4, profile, back, close-up, full body) and keep consistent scale and horizon line. Use neutral seamless background unless the brief specifies otherwise; keep even, diffused lighting and identical camera height across cells. Reserve clear negative space between panels, align baselines, and never place text inside the artwork unless the target model supports in-image text. When reference images are attached, assign each a role in the prompt (<Picture N> for H3, natural 'use Picture N as ... reference' for Qwen/Flux) and preserve identity from the IDENTITY slot. No praise adjectives, no invented brands.",
+      "title_en": "Character Sheet (8 Layouts)",
+      "summary_en": "Build a consistent production character sheet across 8 standard layouts with precise pose notes."
     },
     {
       "id": "location_sheet",
@@ -846,28 +875,38 @@
           "key": "env_desc",
           "label_fa": "توضیح محیط",
           "type": "textarea",
-          "placeholder": "مکان، دوره، بافت، عناصر ثابت"
+          "placeholder": "مکان، دوره، بافت، عناصر ثابت",
+          "label_en": "Environment Description",
+          "placeholder_en": "Place, era, textures, recurring landmarks"
         },
         {
           "key": "arch_style",
           "label_fa": "سبک معماری",
           "type": "text",
-          "placeholder": "مثلاً industrial brutalist / victorian"
+          "placeholder": "مثلاً industrial brutalist / victorian",
+          "label_en": "Architectural Style",
+          "placeholder_en": "e.g. industrial brutalist / Victorian"
         },
         {
           "key": "lighting_mood",
           "label_fa": "نور و حال و هوا",
           "type": "text",
-          "placeholder": "زمان روز، دمای رنگ، سایهها"
+          "placeholder": "زمان روز، دمای رنگ، سایهها",
+          "label_en": "Lighting & Mood",
+          "placeholder_en": "Time of day, color temperature, shadows"
         },
         {
           "key": "extra_notes",
           "label_fa": "توضیحات اضافی",
           "type": "textarea",
-          "placeholder": " جزئیات قابل تکرار در تمام زوایا"
+          "placeholder": " جزئیات قابل تکرار در تمام زوایا",
+          "label_en": "Extra Notes",
+          "placeholder_en": "Details that must repeat across all angles"
         }
       ],
-      "tool_rules": "ENVIRONMENT / LOCATION SHEET DIRECTIVES: Produce six clearly separated angles of ONE location: wide establishing, entrance, interior left, interior right, detail close-up, and reverse/exit view. Maintain a single continuous floor plan — doors, windows, furniture and light sources must stay in the same relative positions in every panel. Lock architecture, materials, color palette and weather across all views. Use the same camera height and lens family; label each panel by angle only if the target model supports text. Attached images act as STYLE_ONLY or SETTING references; never copy people from them into the environment. Avoid filler adjectives; specify concrete materials, surface wear, light direction and depth cues."
+      "tool_rules": "ENVIRONMENT / LOCATION SHEET DIRECTIVES: Produce six clearly separated angles of ONE location: wide establishing, entrance, interior left, interior right, detail close-up, and reverse/exit view. Maintain a single continuous floor plan — doors, windows, furniture and light sources must stay in the same relative positions in every panel. Lock architecture, materials, color palette and weather across all views. Use the same camera height and lens family; label each panel by angle only if the target model supports text. Attached images act as STYLE_ONLY or SETTING references; never copy people from them into the environment. Avoid filler adjectives; specify concrete materials, surface wear, light direction and depth cues.",
+      "title_en": "Location Sheet (6 Angles)",
+      "summary_en": "Design a cohesive environment sheet with 6 standard architectural and camera angles."
     },
     {
       "id": "sheet_to_pose",
@@ -879,7 +918,9 @@
           "key": "pose_action",
           "label_fa": "ژست جدید",
           "type": "text",
-          "placeholder": "مثلاً نشسته روی پله، دست چپ بالا"
+          "placeholder": "مثلاً نشسته روی پله، دست چپ بالا",
+          "label_en": "New Pose / Action",
+          "placeholder_en": "e.g. seated on stairs, left hand raised"
         },
         {
           "key": "bg_preset",
@@ -893,16 +934,22 @@
             "office_interior",
             "studio_gradient",
             "custom"
-          ]
+          ],
+          "label_en": "Background",
+          "placeholder_en": "Choose background preset"
         },
         {
           "key": "camera_framing",
           "label_fa": "کادر دوربین",
           "type": "text",
-          "placeholder": "مثلاً medium full-body, 35mm, eye level"
+          "placeholder": "مثلاً medium full-body, 35mm, eye level",
+          "label_en": "Camera Framing",
+          "placeholder_en": "e.g. medium full-body, 35mm, eye level"
         }
       ],
-      "tool_rules": "POSE TRANSFER DIRECTIVES: Treat the attached character sheet strictly as IDENTITY + WARDROBE reference. Reproduce the exact same character — face, hair, body proportions, clothing layers, logos and props — while replacing only the pose, camera framing and background. Describe the new pose with explicit joint positions and weight distribution; avoid ambiguous action verbs. Keep lighting direction consistent with the new background and add contact shadows under feet/props. Never invent a second character or change gender, age or ethnicity. If the target model uses reference tags, bind the sheet to <Picture 1> (H3) or 'Picture 1 as IDENTITY and WARDROBE' (Qwen/Flux); lock every other detail as 'unchanged'."
+      "tool_rules": "POSE TRANSFER DIRECTIVES: Treat the attached character sheet strictly as IDENTITY + WARDROBE reference. Reproduce the exact same character — face, hair, body proportions, clothing layers, logos and props — while replacing only the pose, camera framing and background. Describe the new pose with explicit joint positions and weight distribution; avoid ambiguous action verbs. Keep lighting direction consistent with the new background and add contact shadows under feet/props. Never invent a second character or change gender, age or ethnicity. If the target model uses reference tags, bind the sheet to <Picture 1> (H3) or 'Picture 1 as IDENTITY and WARDROBE' (Qwen/Flux); lock every other detail as 'unchanged'.",
+      "title_en": "Sheet to Pose",
+      "summary_en": "Extract a character from a sheet and place them into a new pose and background."
     },
     {
       "id": "faceswap",
@@ -914,22 +961,30 @@
           "key": "target_desc",
           "label_fa": "توضیح سوژه هدف",
           "type": "textarea",
-          "placeholder": "چهره، زاویه، نور، لباس سوژه دوم"
+          "placeholder": "چهره، زاویه، نور، لباس سوژه دوم",
+          "label_en": "Target Subject",
+          "placeholder_en": "Face angle, lighting, wardrobe of target subject"
         },
         {
           "key": "preserve_notes",
           "label_fa": "موارد قابل حفظ",
           "type": "textarea",
-          "placeholder": "لباس، مو، پسزمینه، ژست — تغییر نکنند"
+          "placeholder": "لباس، مو، پسزمینه، ژست — تغییر نکنند",
+          "label_en": "Preserve Elements",
+          "placeholder_en": "Wardrobe, hair, background, pose — keep unchanged"
         },
         {
           "key": "lighting_match",
           "label_fa": "تطبیق نور",
           "type": "text",
-          "placeholder": "جهت نور، دمای رنگ، سایه"
+          "placeholder": "جهت نور، دمای رنگ، سایه",
+          "label_en": "Lighting Match",
+          "placeholder_en": "Light direction, color temperature, shadows"
         }
       ],
-      "tool_rules": "FACE SWAP DIRECTIVES: Consent-safe usage only; treat Picture 1 as FACE IDENTITY and Picture 2 as TARGET BODY/SCENE. Transfer only facial identity: bone structure, eye spacing, nose shape, lips, skin texture and expression. Preserve the target's pose, hairline interaction, wardrobe, background and camera angle exactly. Match skin tone to the target's lighting with color temperature and shadow direction; add subtle contact and occlusion shadows so the face is not pasted on. Never reshape the target body, never change outfit, and never alter the background. If only one reference is attached, state explicitly that face identity comes from that image and the body stays generative. Output grammar must follow the selected target model (H3 <Picture N> tags or natural edit instructions)."
+      "tool_rules": "FACE SWAP DIRECTIVES: Consent-safe usage only; treat Picture 1 as FACE IDENTITY and Picture 2 as TARGET BODY/SCENE. Transfer only facial identity: bone structure, eye spacing, nose shape, lips, skin texture and expression. Preserve the target's pose, hairline interaction, wardrobe, background and camera angle exactly. Match skin tone to the target's lighting with color temperature and shadow direction; add subtle contact and occlusion shadows so the face is not pasted on. Never reshape the target body, never change outfit, and never alter the background. If only one reference is attached, state explicitly that face identity comes from that image and the body stays generative. Output grammar must follow the selected target model (H3 <Picture N> tags or natural edit instructions).",
+      "title_en": "Face Swap",
+      "summary_en": "Blend a reference face onto a target subject while matching lighting and skin texture."
     },
     {
       "id": "style_transfer",
@@ -941,7 +996,9 @@
           "key": "style_desc",
           "label_fa": "توضیح استایل",
           "type": "textarea",
-          "placeholder": "مثلاً آبرنگ سنتی ژاپنی، خطوط ضخیم، پالت محدود"
+          "placeholder": "مثلاً آبرنگ سنتی ژاپنی، خطوط ضخیم، پالت محدود",
+          "label_en": "Style Description",
+          "placeholder_en": "e.g. traditional Japanese watercolor, bold ink, limited palette"
         },
         {
           "key": "intensity",
@@ -952,16 +1009,27 @@
             "ملایم",
             "متعادل",
             "قوی"
+          ],
+          "label_en": "Intensity",
+          "placeholder_en": "Select transfer strength",
+          "options_en": [
+            "Subtle",
+            "Balanced",
+            "Strong"
           ]
         },
         {
           "key": "preserve_subject",
           "label_fa": "حفظ سوژه",
           "type": "text",
-          "placeholder": "چه چیزهایی باید کاملاً ثابت بمانند"
+          "placeholder": "چه چیزهایی باید کاملاً ثابت بمانند",
+          "label_en": "Preserve Subject",
+          "placeholder_en": "What must remain completely unchanged"
         }
       ],
-      "tool_rules": "STYLE TRANSFER DIRECTIVES: Separate CONTENT from STYLE explicitly. CONTENT = subject identity, pose, composition and all objects in the source image; these are immutable. STYLE = brushwork, line quality, texture, palette, contrast curve and era, borrowed only from the STYLE_ONLY reference. Map the chosen intensity to concrete parameters: subtle = slight texture and restrained palette shift; balanced = clear medium-specific texture with subject readable; strong = full medium conversion while silhouette stays identical. Never copy people, logos or lettering from the style reference. Cite the style image by its assigned role and keep target-model grammar: H3 tags, Qwen/Flux natural prose."
+      "tool_rules": "STYLE TRANSFER DIRECTIVES: Separate CONTENT from STYLE explicitly. CONTENT = subject identity, pose, composition and all objects in the source image; these are immutable. STYLE = brushwork, line quality, texture, palette, contrast curve and era, borrowed only from the STYLE_ONLY reference. Map the chosen intensity to concrete parameters: subtle = slight texture and restrained palette shift; balanced = clear medium-specific texture with subject readable; strong = full medium conversion while silhouette stays identical. Never copy people, logos or lettering from the style reference. Cite the style image by its assigned role and keep target-model grammar: H3 tags, Qwen/Flux natural prose.",
+      "title_en": "Style Transfer",
+      "summary_en": "Apply a reference visual style to a subject with adjustable intensity and identity lock."
     },
     {
       "id": "product_placement",
@@ -973,22 +1041,30 @@
           "key": "product_desc",
           "label_fa": "توضیح محصول",
           "type": "textarea",
-          "placeholder": "شکل، متریال، رنگ، لوگو، اندازه"
+          "placeholder": "شکل، متریال، رنگ، لوگو، اندازه",
+          "label_en": "Product Description",
+          "placeholder_en": "Shape, material, color, logo, scale"
         },
         {
           "key": "scene_setting",
           "label_fa": "محل قرارگیری",
           "type": "text",
-          "placeholder": "مثلاً روی میز چوبی کنار پنجره"
+          "placeholder": "مثلاً روی میز چوبی کنار پنجره",
+          "label_en": "Placement Setting",
+          "placeholder_en": "e.g. on a wooden table by a sunlit window"
         },
         {
           "key": "lighting_style",
           "label_fa": "سبک نور",
           "type": "text",
-          "placeholder": "مثلاً softbox چپ، ریم لایت گرم"
+          "placeholder": "مثلاً softbox چپ، ریم لایت گرم",
+          "label_en": "Lighting Style",
+          "placeholder_en": "e.g. left softbox, warm rim light"
         }
       ],
-      "tool_rules": "PRODUCT PLACEMENT DIRECTIVES: The product is the hero. Pin its silhouette, proportions, material finish, label position and brand marks exactly as supplied in the PRODUCT reference. Place it on a credible support surface with correct perspective, scale relative to nearby objects, contact shadow and ambient occlusion. Keep the background uncluttered and subordinate; use depth of field only if it does not soften the product edges. Describe key/fill/rim lights by direction and color temperature, plus specular highlights on reflective materials. Never distort packaging text, never invent a new logo, never add extra products unless requested. Reference roles must be explicit for multi-image inputs."
+      "tool_rules": "PRODUCT PLACEMENT DIRECTIVES: The product is the hero. Pin its silhouette, proportions, material finish, label position and brand marks exactly as supplied in the PRODUCT reference. Place it on a credible support surface with correct perspective, scale relative to nearby objects, contact shadow and ambient occlusion. Keep the background uncluttered and subordinate; use depth of field only if it does not soften the product edges. Describe key/fill/rim lights by direction and color temperature, plus specular highlights on reflective materials. Never distort packaging text, never invent a new logo, never add extra products unless requested. Reference roles must be explicit for multi-image inputs.",
+      "title_en": "Commercial Product Placement",
+      "summary_en": "Stage a product inside a scene with realistic commercial lighting and contact shadows."
     },
     {
       "id": "virtual_tryon",
@@ -1000,22 +1076,30 @@
           "key": "garment_desc",
           "label_fa": "توضیح لباس",
           "type": "textarea",
-          "placeholder": "مدل، پارچه، رنگ، دوخت، لوگو"
+          "placeholder": "مدل، پارچه، رنگ، دوخت، لوگو",
+          "label_en": "Garment Description",
+          "placeholder_en": "Cut, fabric, color, stitching, logo"
         },
         {
           "key": "fit_fabric",
           "label_fa": "تناسب و پارچهدوخت",
           "type": "text",
-          "placeholder": "مث<arg_value:6124c78e>لاً آزاد، کشی، وزن متوسط پارچه"
+          "placeholder": "مث<arg_value:6124c78e>لاً آزاد، کشی، وزن متوسط پارچه",
+          "label_en": "Fit & Fabric",
+          "placeholder_en": "e.g. relaxed fit, stretchy, mid-weight weave"
         },
         {
           "key": "preserve_pose",
           "label_fa": "حفظ ژست",
           "type": "text",
-          "placeholder": "ژست، دستها، دوربین — ثابت بماند"
+          "placeholder": "ژست، دستها، دوربین — ثابت بماند",
+          "label_en": "Preserve Pose",
+          "placeholder_en": "Pose, hands, camera angle — keep unchanged"
         }
       ],
-      "tool_rules": "VIRTUAL TRY-ON DIRECTIVES: Use Picture 1 as GARMENT and Picture 2 as PERSON/POSE. Transfer the garment's cut, seams, fabric weight, drape, pattern, buttons and logos onto the person without changing their face, body proportions, skin tone, hairstyle or pose. Reconstruct occluded fabric realistically behind arms and torso; add fold direction and gravity-consistent hemline. Match garment lighting to the person's scene and add soft contact shadows where cloth meets body. Keep camera angle and framing identical to the person reference. Never expose skin that the garment covers, never move limbs, never invent a different outfit."
+      "tool_rules": "VIRTUAL TRY-ON DIRECTIVES: Use Picture 1 as GARMENT and Picture 2 as PERSON/POSE. Transfer the garment's cut, seams, fabric weight, drape, pattern, buttons and logos onto the person without changing their face, body proportions, skin tone, hairstyle or pose. Reconstruct occluded fabric realistically behind arms and torso; add fold direction and gravity-consistent hemline. Match garment lighting to the person's scene and add soft contact shadows where cloth meets body. Keep camera angle and framing identical to the person reference. Never expose skin that the garment covers, never move limbs, never invent a different outfit.",
+      "title_en": "Virtual Try-On",
+      "summary_en": "Dress a model in a reference garment while preserving pose and body proportions."
     },
     {
       "id": "relight",
@@ -1035,22 +1119,38 @@
             "سینمایی شب",
             "نور پنجره طبیعی",
             "نورپردازی دراماتیک"
+          ],
+          "label_en": "Lighting Preset",
+          "placeholder_en": "Select lighting preset",
+          "options_en": [
+            "Golden Hour",
+            "Rembrandt Studio",
+            "Cyberpunk Neon",
+            "Cinematic Night",
+            "Natural Window Light",
+            "Dramatic Key Light"
           ]
         },
         {
           "key": "light_direction",
           "label_fa": "جهت نور",
           "type": "text",
-          "placeholder": "مثلاً بالا-چپ ۴۵ درجه"
+          "placeholder": "مثلاً بالا-چپ ۴۵ درجه",
+          "label_en": "Light Direction",
+          "placeholder_en": "e.g. top-left 45 degrees"
         },
         {
           "key": "mood_notes",
           "label_fa": "یادداشت حال و هوا",
           "type": "textarea",
-          "placeholder": "کنتراست، دمای رنگ، سایهها"
+          "placeholder": "کنتراست، دمای رنگ، سایهها",
+          "label_en": "Mood Notes",
+          "placeholder_en": "Contrast, color temperature, shadow falloff"
         }
       ],
-      "tool_rules": "RELIGHT DIRECTIVES: Geometry, camera, subjects, wardrobe and background objects are immutable — change illumination only. Declare key light direction, distance, size and color temperature; then fill, rim and ambient levels. For golden hour use long warm shadows and low sun angle; Rembrandt uses a single hard key with triangular cheek light and deep falloff; cyberpunk neon uses dual colored rim lights with wet reflective surfaces; night cinema uses cool ambient with motivated practicals; window light uses soft directional daylight with visible window-shaped falloff; dramatic uses high contrast and controlled negative fill. Preserve skin texture and material response; add matched shadow direction under every object. Never repaint surfaces or move objects."
+      "tool_rules": "RELIGHT DIRECTIVES: Geometry, camera, subjects, wardrobe and background objects are immutable — change illumination only. Declare key light direction, distance, size and color temperature; then fill, rim and ambient levels. For golden hour use long warm shadows and low sun angle; Rembrandt uses a single hard key with triangular cheek light and deep falloff; cyberpunk neon uses dual colored rim lights with wet reflective surfaces; night cinema uses cool ambient with motivated practicals; window light uses soft directional daylight with visible window-shaped falloff; dramatic uses high contrast and controlled negative fill. Preserve skin texture and material response; add matched shadow direction under every object. Never repaint surfaces or move objects.",
+      "title_en": "Relight Scene",
+      "summary_en": "Rebuild scene lighting using 6 cinematic presets while preserving exact geometry."
     },
     {
       "id": "photo_restore",
@@ -1062,7 +1162,9 @@
           "key": "damage_type",
           "label_fa": "نوع آسیب",
           "type": "textarea",
-          "placeholder": "خراش، لکه، پارگی، نویز، رنگپریدگی"
+          "placeholder": "خراش، لکه، پارگی، نویز، رنگپریدگی",
+          "label_en": "Damage Type",
+          "placeholder_en": "Scratches, stains, tears, grain, fading"
         },
         {
           "key": "restore_level",
@@ -1073,16 +1175,27 @@
             "طبیعی و وفادار",
             "تمیزسازی عمیق",
             "رنگیسازی و ترمیم"
+          ],
+          "label_en": "Restoration Level",
+          "placeholder_en": "Select restoration intensity",
+          "options_en": [
+            "Natural & Faithful",
+            "Deep Cleanup",
+            "Colorize & Restore"
           ]
         },
         {
           "key": "preserve_identity",
           "label_fa": "حفظ هویت",
           "type": "text",
-          "placeholder": "چهره، بافت پوست، جزئیات اصلی"
+          "placeholder": "چهره، بافت پوست، جزئیات اصلی",
+          "label_en": "Preserve Identity",
+          "placeholder_en": "Face geometry, skin texture, authentic details"
         }
       ],
-      "tool_rules": "PHOTO RESTORATION DIRECTIVES: Start from the source photograph and remove only listed damage — scratches, dust, stains, tears, noise, fading. Reconstruct missing pixels from surrounding structure; never invent new faces, limbs, background buildings or text. Natural/faithful = minimal intervention and original grain retained; deep cleanup = uniform noise reduction while keeping edges; colorization and repair = plausible period-accurate palette applied consistently to skin, fabric and sky. Lock facial identity, wrinkles, scars and hair strands; they are memory, not noise. Keep original crop and perspective. Output must look like a restored photograph, not a new illustration."
+      "tool_rules": "PHOTO RESTORATION DIRECTIVES: Start from the source photograph and remove only listed damage — scratches, dust, stains, tears, noise, fading. Reconstruct missing pixels from surrounding structure; never invent new faces, limbs, background buildings or text. Natural/faithful = minimal intervention and original grain retained; deep cleanup = uniform noise reduction while keeping edges; colorization and repair = plausible period-accurate palette applied consistently to skin, fabric and sky. Lock facial identity, wrinkles, scars and hair strands; they are memory, not noise. Keep original crop and perspective. Output must look like a restored photograph, not a new illustration.",
+      "title_en": "Photo Restore",
+      "summary_en": "Repair scratches and fading, recover crisp detail, and colorize while preserving identity."
     },
     {
       "id": "watermark_remove",
@@ -1094,16 +1207,22 @@
           "key": "remove_target",
           "label_fa": "هدف حذف",
           "type": "textarea",
-          "placeholder": "مثلاً واترمارک سفید گوشه راست، کابل روی زمین"
+          "placeholder": "مثلاً واترمارک سفید گوشه راست، کابل روی زمین",
+          "label_en": "Target to Remove",
+          "placeholder_en": "e.g. white corner watermark, floor cable"
         },
         {
           "key": "bg_continuity",
           "label_fa": "پیوستگی پسزمینه",
           "type": "text",
-          "placeholder": "قوانین بافت، خطوط و نور پسزمینه"
+          "placeholder": "قوانین بافت، خطوط و نور پسزمینه",
+          "label_en": "Background Continuity",
+          "placeholder_en": "Texture, line, and lighting matching rules"
         }
       ],
-      "tool_rules": "OBJECT / WATERMARK REMOVAL DIRECTIVES: Identify the exact target region from the attached image and remove ONLY that element. Reconstruct the underlying surface by continuing surrounding texture, perspective lines, lighting gradient and depth of field. On patterned or tiled backgrounds, match repeat spacing and phase. Never alter the main subject, never 'improve' the composition, never sharpen the rest of the image, and never leave ghost edges or smoothed blobs. If the target overlaps the subject, inpaint at the occlusion boundary with physically plausible contact shadows. Preserve original color grading, grain and compression character."
+      "tool_rules": "OBJECT / WATERMARK REMOVAL DIRECTIVES: Identify the exact target region from the attached image and remove ONLY that element. Reconstruct the underlying surface by continuing surrounding texture, perspective lines, lighting gradient and depth of field. On patterned or tiled backgrounds, match repeat spacing and phase. Never alter the main subject, never 'improve' the composition, never sharpen the rest of the image, and never leave ghost edges or smoothed blobs. If the target overlaps the subject, inpaint at the occlusion boundary with physically plausible contact shadows. Preserve original color grading, grain and compression character.",
+      "title_en": "Watermark & Object Removal",
+      "summary_en": "Erase logos, timestamps, or unwanted objects with seamless background reconstruction."
     },
     {
       "id": "sketch_to_render",
@@ -1122,16 +1241,29 @@
             "معماری رئال",
             "کانسپتآرت سینمایی",
             "انیمه باکیفیت"
+          ],
+          "label_en": "Render Style",
+          "placeholder_en": "Select output style",
+          "options_en": [
+            "Photorealistic Photo",
+            "3D Studio Render",
+            "Architectural Visualization",
+            "Cinematic Concept Art",
+            "High-End Anime"
           ]
         },
         {
           "key": "materials_lighting",
           "label_fa": "متریال و نور",
           "type": "textarea",
-          "placeholder": "مثلاً فلز مات، چوب بلوط، نور نرم بالا"
+          "placeholder": "مثلاً فلز مات، چوب بلوط، نور نرم بالا",
+          "label_en": "Materials & Lighting",
+          "placeholder_en": "e.g. matte metal, oak wood, soft overhead light"
         }
       ],
-      "tool_rules": "SKETCH TO FINAL RENDER DIRECTIVES: Treat the sketch as the authoritative layout: preserve every contour, proportion, camera angle and object placement. Convert line work into the chosen render style without moving edges. Specify materials per surface (roughness, reflectivity, translucency, grain direction) and map light sources to visible highlights and cast shadows. For photoreal use lens and film-grain facts; for 3D studio use softboxes and neutral sweep; for architecture use correct verticals and human scale; for cinematic concept use motivated practicals and atmospheric perspective; for anime use clean line weights and cel-consistent palette bands. Never add new objects that change the silhouette, never correct the sketch's perspective unless explicitly requested."
+      "tool_rules": "SKETCH TO FINAL RENDER DIRECTIVES: Treat the sketch as the authoritative layout: preserve every contour, proportion, camera angle and object placement. Convert line work into the chosen render style without moving edges. Specify materials per surface (roughness, reflectivity, translucency, grain direction) and map light sources to visible highlights and cast shadows. For photoreal use lens and film-grain facts; for 3D studio use softboxes and neutral sweep; for architecture use correct verticals and human scale; for cinematic concept use motivated practicals and atmospheric perspective; for anime use clean line weights and cel-consistent palette bands. Never add new objects that change the silhouette, never correct the sketch's perspective unless explicitly requested.",
+      "title_en": "Sketch to Final Render",
+      "summary_en": "Turn line art into a finished render with specified materials and lighting."
     },
     {
       "id": "campaign_series",
@@ -1143,22 +1275,30 @@
           "key": "brand_subject",
           "label_fa": "سوژه/brند",
           "type": "textarea",
-          "placeholder": "محصول، لوگو، رنگ برند، شخصیت"
+          "placeholder": "محصول، لوگو، رنگ برند، شخصیت",
+          "label_en": "Subject / Brand",
+          "placeholder_en": "Product, logo, brand palette, hero character"
         },
         {
           "key": "scenes_list",
           "label_fa": "لیست صحنهها",
           "type": "textarea",
-          "placeholder": "هر صحنه را در خط جداگانه بنویسید"
+          "placeholder": "هر صحنه را در خط جداگانه بنویسید",
+          "label_en": "Scene List",
+          "placeholder_en": "Write one scene per line"
         },
         {
           "key": "consistency_locks",
           "label_fa": "ثوابت",
           "type": "textarea",
-          "placeholder": "رنگ، فونت، لوگو، نور، لنز"
+          "placeholder": "رنگ، فونت، لوگو، نور، لنز",
+          "label_en": "Consistency Locks",
+          "placeholder_en": "Color, typography, logo, lighting, lens"
         }
       ],
-      "tool_rules": "CAMPAIGN SERIES DIRECTIVES: Generate a coherent multi-scene set from ONE brief. Lock brand assets across every scene: exact logo geometry, brand colors, typography style, product model and hero character identity. Define a single visual system — lens family, camera height, color grade, contrast curve and lighting recipe — then vary only story context and framing per scene. Enumerate scenes in order with a one-line story beat each; keep aspect ratio and safe areas identical for all outputs. Never distort the logo, never change product packaging, never drift character age or wardrobe. If references are attached, assign brand/product/person roles explicitly and repeat those bindings in every scene prompt."
+      "tool_rules": "CAMPAIGN SERIES DIRECTIVES: Generate a coherent multi-scene set from ONE brief. Lock brand assets across every scene: exact logo geometry, brand colors, typography style, product model and hero character identity. Define a single visual system — lens family, camera height, color grade, contrast curve and lighting recipe — then vary only story context and framing per scene. Enumerate scenes in order with a one-line story beat each; keep aspect ratio and safe areas identical for all outputs. Never distort the logo, never change product packaging, never drift character age or wardrobe. If references are attached, assign brand/product/person roles explicitly and repeat those bindings in every scene prompt.",
+      "title_en": "Ad Campaign Series",
+      "summary_en": "Generate a cohesive multi-scene campaign with locked brand palette and subject consistency."
     }
   ]
 }

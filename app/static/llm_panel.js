@@ -117,8 +117,14 @@ var request = opts.request;
 var onProgress = typeof opts.onProgress === "function" ? opts.onProgress : function () {};
 var manual = opts.manualModel && opts.manualModel !== "auto" ? String(opts.manualModel) : null;
 var pauseMs = opts.roundPauseMs != null ? opts.roundPauseMs : GEMINI_ROUND_PAUSE_MS;
+function _L(en, fa) {
+return (typeof window !== "undefined" && window.L) ? window.L(en, fa) : en;
+}
 function allFailedError(attempts) {
-var e = new Error("پس از ۳ دور بررسی کامل تمام مدل‌های رایگان، هیچ‌کدام پاسخ ندادند. لطفاً کلید API، پروکسی یا سهمیه روزانه را بررسی کنید.");
+var e = new Error(_L(
+"After 3 full rounds through all free models, none responded. Please check your API key, proxy, or daily quota.",
+"پس از ۳ دور بررسی کامل تمام مدل‌های رایگان، هیچ‌کدام پاسخ ندادند. لطفاً کلید API، پروکسی یا سهمیه روزانه را بررسی کنید."
+));
 e.code = "ALL_ROUNDS_FAILED";
 e.attempts = attempts;
 return e;
@@ -148,7 +154,10 @@ if (_isAuthErr(err, detail)) throw err;
 var st = _statusOf(err, detail);
 if (!_isRetriable(err, st)) throw err;
 if (!preservePin && getPinnedModel() === model) setPinnedModel(null);
-onProgress("⏭️ " + model + " (HTTP " + (st || "ERR") + " | دور " + round + "/" + maxRounds + ") — تلاش با " + nextModel + "...", {
+onProgress(_L(
+"⏭️ " + model + " (HTTP " + (st || "ERR") + " | Round " + round + "/" + maxRounds + ") — trying " + nextModel + "...",
+"⏭️ " + model + " (HTTP " + (st || "ERR") + " | دور " + round + "/" + maxRounds + ") — تلاش با " + nextModel + "..."
+), {
 model: model, status: st, round: round, next: nextModel
 });
 var nextStep = step + 1;
@@ -163,7 +172,7 @@ return autoLoop(nextStep, startIdx, preservePin);
 if (manual) {
 var manualIdx = chain.indexOf(manual);
 var manualNext = manualIdx >= 0 ? chain[(manualIdx + 1) % L] : chain[0];
-onProgress("⏳ تلاش با " + manual + "…", { model: manual, round: 1, manual: true });
+onProgress(_L("⏳ Trying " + manual + "…", "⏳ تلاش با " + manual + "…"), { model: manual, round: 1, manual: true });
 return Promise.resolve()
 .then(function () {
 return request(manual, { round: 1, step: 1, totalSteps: 1, manual: true });
@@ -174,7 +183,10 @@ var detail = String((err && err.message) || "");
 if (_isAuthErr(err, detail)) throw err;
 var st = _statusOf(err, detail);
 if (!_isRetriable(err, st)) throw err;
-onProgress("⏭️ " + manual + " (HTTP " + (st || "ERR") + ") — تلاش با " + manualNext + "...", {
+onProgress(_L(
+"⏭️ " + manual + " (HTTP " + (st || "ERR") + ") — trying " + manualNext + "...",
+"⏭️ " + manual + " (HTTP " + (st || "ERR") + ") — تلاش با " + manualNext + "..."
+), {
 model: manual, status: st, next: manualNext, manual: true
 });
 return autoLoop(0, 0, true);
@@ -246,39 +258,39 @@ detail: { source: sourceId || "llm_bar", config: getConfig() }
 function ensureStyles() {
 if (document.getElementById("llm_bar_style")) return;
 var css = [
-".llm-bar { background: #12151d; border: 1px solid var(--border, #28304a); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; direction: rtl; }",
+".llm-bar { background: var(--hz-card-2); border: 1px solid var(--hz-border, var(--border)); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }",
 ".llm-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }",
 ".llm-prov-group { display: inline-flex; gap: 5px; flex-wrap: wrap; }",
-".llm-prov-btn { display: inline-flex; align-items: center; gap: 5px; background: #0f1117; border: 1px solid var(--border, #28304a); color: var(--muted, #94a3b8); border-radius: 999px; padding: 5px 11px; font-family: inherit; font-size: 11.5px; cursor: pointer; transition: all .15s; }",
-".llm-prov-btn:hover { border-color: #38bdf8; color: #f8fafc; }",
-".llm-prov-btn.active { background: #142235; border-color: #38bdf8; color: #f8fafc; font-weight: bold; box-shadow: inset 0 0 0 1px rgba(56,189,248,.25); }",
-".llm-label { font-size: 11.5px; color: var(--muted, #94a3b8); white-space: nowrap; }",
-".llm-select, .llm-input { background: #0f1117; color: var(--text, #e2e8f0); border: 1px solid var(--border, #28304a); border-radius: 8px; padding: 6px 9px; font-family: Consolas, monospace; font-size: 11.5px; box-sizing: border-box; }",
+".llm-prov-btn { display: inline-flex; align-items: center; gap: 5px; background: var(--hz-btn-bg, var(--hz-card-3)); border: 1px solid var(--hz-border, var(--border)); color: var(--hz-muted, var(--muted)); border-radius: 999px; padding: 5px 11px; font-family: inherit; font-size: 11.5px; cursor: pointer; transition: all .15s; }",
+".llm-prov-btn:hover { border-color: var(--hz-accent); color: var(--hz-text); }",
+".llm-prov-btn.active { background: var(--hz-accent-soft); border-color: var(--hz-accent); color: var(--hz-accent); font-weight: 700; box-shadow: inset 0 0 0 1px var(--hz-accent-border, var(--hz-accent-line)); }",
+".llm-label { font-size: 11.5px; color: var(--hz-muted, var(--muted)); white-space: nowrap; }",
+".llm-select, .llm-input { background: var(--hz-input-bg); color: var(--hz-input-text, var(--hz-text)); border: 1px solid var(--hz-input-border, var(--hz-border)); border-radius: 8px; padding: 6px 9px; font-family: Consolas, monospace; font-size: 11.5px; box-sizing: border-box; }",
 ".llm-select { min-width: 170px; max-width: 260px; direction: ltr; text-align: left; }",
-".llm-select.rtl { font-family: inherit; direction: rtl; text-align: right; min-width: 110px; }",
+".llm-select.rtl { font-family: inherit; direction: inherit; text-align: start; min-width: 110px; }",
 ".llm-input { flex: 1 1 180px; min-width: 140px; direction: ltr; text-align: left; }",
-".llm-select:focus, .llm-input:focus { outline: none; border-color: #38bdf8; }",
-".llm-btn { background: #181c26; color: var(--text, #e2e8f0); border: 1px solid var(--border, #28304a); border-radius: 8px; padding: 6px 10px; font-family: inherit; font-size: 11.5px; cursor: pointer; white-space: nowrap; }",
-".llm-btn:hover:not(:disabled) { border-color: #38bdf8; }",
+".llm-select:focus, .llm-input:focus { outline: none; border-color: var(--hz-accent); box-shadow: 0 0 0 2px var(--hz-accent-soft); }",
+".llm-btn { background: var(--hz-btn-bg, var(--hz-card-3)); color: var(--hz-text); border: 1px solid var(--hz-border, var(--border)); border-radius: 8px; padding: 6px 10px; font-family: inherit; font-size: 11.5px; cursor: pointer; white-space: nowrap; }",
+".llm-btn:hover:not(:disabled) { border-color: var(--hz-accent); background: var(--hz-btn-hover, var(--hz-card-3)); color: var(--hz-accent); }",
 ".llm-btn:disabled { opacity: .5; cursor: not-allowed; }",
-".llm-badge { font-size: 10.5px; border: 1px solid var(--border, #28304a); border-radius: 999px; padding: 3px 9px; color: var(--muted, #94a3b8); white-space: nowrap; }",
-".llm-badge.ok { color: #86efac; border-color: #14532d; background: #052e16; }",
-".llm-badge.warn { color: #fcd34d; border-color: #78350f; background: #2a1c05; }",
-".llm-badge.bad { color: #fca5a5; border-color: #7f1d1d; background: #2a0f12; }",
-".llm-badge.info { color: #7dd3fc; border-color: #1e3a5f; background: #0c192c; }",
+".llm-badge { font-size: 10.5px; border: 1px solid var(--hz-border, var(--border)); border-radius: 999px; padding: 3px 9px; color: var(--hz-muted, var(--muted)); background: var(--hz-card-3); white-space: nowrap; }",
+".llm-badge.ok { color: var(--hz-ok-text); border-color: var(--hz-ok-border); background: var(--hz-ok-bg); }",
+".llm-badge.warn { color: var(--hz-warn-text); border-color: var(--hz-warn-border); background: var(--hz-warn-bg); }",
+".llm-badge.bad { color: var(--hz-err-text); border-color: var(--hz-err-border); background: var(--hz-err-bg); }",
+".llm-badge.info { color: var(--hz-info-text); border-color: var(--hz-info-border); background: var(--hz-info-bg); }",
 ".llm-presets { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }",
-".llm-preset-chip { background: #0f1117; border: 1px solid var(--border, #28304a); color: #94a3b8; border-radius: 999px; padding: 2px 8px; font-size: 10.5px; cursor: pointer; font-family: inherit; }",
-".llm-preset-chip:hover { border-color: #38bdf8; color: #f8fafc; }",
-".llm-msg { display: none; font-size: 11px; line-height: 1.7; color: var(--muted, #94a3b8); }",
+".llm-preset-chip { background: var(--hz-btn-bg, var(--hz-card-3)); border: 1px solid var(--hz-border, var(--border)); color: var(--hz-muted); border-radius: 999px; padding: 2px 8px; font-size: 10.5px; cursor: pointer; font-family: inherit; }",
+".llm-preset-chip:hover { border-color: var(--hz-accent); color: var(--hz-accent); }",
+".llm-msg { display: none; font-size: 11px; line-height: 1.7; color: var(--hz-muted, var(--muted)); }",
 ".llm-msg.on { display: block; }",
-".llm-msg.ok { color: #86efac; }",
-".llm-msg.bad { color: #fca5a5; }",
-".llm-hw { font-size: 10.5px; color: #7dd3fc; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }",
-".llm-show-wrap { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted, #94a3b8); cursor: pointer; white-space: nowrap; }",
+".llm-msg.ok { color: var(--hz-ok-text); }",
+".llm-msg.bad { color: var(--hz-err-text); }",
+".llm-hw { font-size: 10.5px; color: var(--hz-info-text); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }",
+".llm-show-wrap { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--hz-muted, var(--muted)); cursor: pointer; white-space: nowrap; }",
 ".llm-show-wrap input { width: auto; margin: 0; }",
-".llm-auto-reset-btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border-radius: 8px; border: 1px solid var(--border, #28304a); background: #0f1117; color: var(--text, #e2e8f0); font-size: 14px; line-height: 1; cursor: pointer; }",
-".llm-auto-reset-btn:hover { border-color: #38bdf8; color: #7dd3fc; }",
-".llm-auto-pin { display: inline-flex; align-items: center; font-size: 10.5px; border: 1px solid var(--border, #28304a); border-radius: 999px; padding: 2px 8px; color: var(--muted, #94a3b8); white-space: nowrap; direction: ltr; }"
+".llm-auto-reset-btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border-radius: 8px; border: 1px solid var(--hz-border, var(--border)); background: var(--hz-btn-bg, var(--hz-card-3)); color: var(--hz-text); font-size: 14px; line-height: 1; cursor: pointer; }",
+".llm-auto-reset-btn:hover { border-color: var(--hz-accent); color: var(--hz-accent); }",
+".llm-auto-pin { display: inline-flex; align-items: center; font-size: 10.5px; border: 1px solid var(--hz-border, var(--border)); border-radius: 999px; padding: 2px 8px; color: var(--hz-muted, var(--muted)); background: var(--hz-card-3); white-space: nowrap; direction: ltr; }"
 ].join("\n");
 var st = document.createElement("style");
 st.id = "llm_bar_style";
@@ -371,39 +383,49 @@ if (!el) return;
 el.textContent = stateMsg.text;
 el.className = "llm-msg " + (stateMsg.text ? "on " : "") + stateMsg.tone;
 }
+function _L(en, fa) {
+return (typeof window !== "undefined" && window.L) ? window.L(en, fa) : en;
+}
 function hardwareSummaryText() {
-if (!statusCache) return "⏳ در حال بررسی سخت‌افزار و مدل‌ها…";
+if (!statusCache) return _L("⏳ Checking hardware & models…", "⏳ در حال بررسی سخت‌افزار و مدل‌ها…");
 var hw = statusCache.hardware || {};
 var ol = statusCache.ollama || {};
 var gpuTxt = hw.has_nvidia
 ? ("GPU: " + (hw.gpu_name || "NVIDIA") + " (" + (hw.vram_mb || 0) + " MB) · Auto → " + String(hw.recommended_mode || "gpu").toUpperCase())
 : "CPU-only · Auto → CPU";
 var olTxt = ol.online
-? ("Ollama آنلاین (" + ((ol.models && ol.models.length) || 0) + " مدل سالم)")
-: "Ollama آفلاین";
+? _L(
+"Ollama online (" + ((ol.models && ol.models.length) || 0) + " healthy models)",
+"Ollama آنلاین (" + ((ol.models && ol.models.length) || 0) + " مدل سالم)"
+)
+: _L("Ollama offline", "Ollama آفلاین");
 return "🖥️ " + gpuTxt + " | 🦙 " + olTxt;
 }
 function keyStatusBadge() {
 var prov = sharedPrefs.provider;
 if (prov === "ollama") {
 var ol = statusCache && statusCache.ollama;
-if (ol && ol.online) return { text: "🟢 Ollama متصل", cls: "ok" };
-return { text: "⚪ Ollama آفلاین", cls: "warn" };
+if (ol && ol.online) return { text: _L("🟢 Ollama connected", "🟢 Ollama متصل"), cls: "ok" };
+return { text: _L("⚪ Ollama offline", "⚪ Ollama آفلاین"), cls: "warn" };
 }
 var sec = statusCache && statusCache[prov];
 if (sec && sec.configured) {
-return { text: "✅ کلید ثبت‌شده: " + (sec.masked || "OK"), cls: "ok" };
+return { text: _L("✅ Key saved: ", "✅ کلید ثبت‌شده: ") + (sec.masked || "OK"), cls: "ok" };
 }
-return { text: "⚠️ کلید ثبت نشده", cls: "warn" };
+return { text: _L("⚠️ No key saved", "⚠️ کلید ثبت نشده"), cls: "warn" };
 }
 function render() {
+var prevKeyEl = byId("key");
+var prevKeyVal = prevKeyEl ? prevKeyEl.value : "";
 var prov = sharedPrefs.provider || "gemini";
 var models = modelOptionsFor(prov);
 var currentModel = sharedPrefs.model_by_provider[prov] || models[0] || "auto";
 var badge = keyStatusBadge();
 var modelOptsHtml = models.map(function (m) {
 var label = m === "auto"
-? (prov === "gemini" ? "⚡ خودکار (زنجیره Free Tier)" : "⚡ خودکار (بهترین مدل سالم)")
+? (prov === "gemini"
+? _L("⚡ Auto (Free Tier Chain)", "⚡ خودکار (زنجیره Free Tier)")
+: _L("⚡ Auto (Best Healthy Model)", "⚡ خودکار (بهترین مدل سالم)"))
 : m;
 return '<option value="' + esc(m) + '"' + (m === currentModel ? " selected" : "") + ">" + esc(label) + "</option>";
 }).join("");
@@ -415,40 +437,40 @@ var html = [
 '  <div class="llm-row" style="justify-content:space-between;">',
 '    <div class="llm-prov-group">',
 '      <button type="button" class="llm-prov-btn' + (prov === "gemini" ? " active" : "") + '" data-prov="gemini">🌐 Google Gemini</button>',
-'      <button type="button" class="llm-prov-btn' + (prov === "ollama" ? " active" : "") + '" data-prov="ollama">🦙 Ollama (لوکال)</button>',
-'      <button type="button" class="llm-prov-btn' + (prov === "openai" ? " active" : "") + '" data-prov="openai">🔌 OpenAI / سازگار</button>',
+'      <button type="button" class="llm-prov-btn' + (prov === "ollama" ? " active" : "") + '" data-prov="ollama">' + _L("🦙 Ollama (Local)", "🦙 Ollama (لوکال)") + '</button>',
+'      <button type="button" class="llm-prov-btn' + (prov === "openai" ? " active" : "") + '" data-prov="openai">' + _L("🔌 OpenAI / Compatible", "🔌 OpenAI / سازگار") + '</button>',
 '    </div>',
 '    <span class="llm-badge ' + badge.cls + '" id="' + pfx + 'badge">' + esc(badge.text) + "</span>",
 "  </div>",
 '  <div class="llm-hw" id="' + pfx + 'hw">' + esc(hardwareSummaryText()) + "</div>",
 '  <div class="llm-row">',
-'    <span class="llm-label">مدل:</span>',
+'    <span class="llm-label">' + _L("Model:", "مدل:") + '</span>',
 '    <select class="llm-select" id="' + pfx + 'model">' + modelOptsHtml + "</select>",
 (prov === "gemini"
-? ('<button type="button" class="llm-auto-reset-btn" id="' + pfx + 'auto_reset" title="ریست مدل قفل‌شده و بررسی مجدد از ابتدای لیست">↺</button>' +
+? ('<button type="button" class="llm-auto-reset-btn" id="' + pfx + 'auto_reset" title="' + _L("Reset pinned model and restart from the top of the chain", "ریست مدل قفل‌شده و بررسی مجدد از ابتدای لیست") + '">↺</button>' +
 '<span class="llm-auto-pin" id="' + pfx + 'auto_pin" style="display:none;"></span>')
 : ""),
 (prov === "openai"
-? '<input type="text" class="llm-input" id="' + pfx + 'custom_model" dir="ltr" value="' + esc(currentModel) + '" placeholder="نام مدل دلخواه (مثلاً deepseek-chat)" style="max-width:210px;">'
+? '<input type="text" class="llm-input" id="' + pfx + 'custom_model" dir="ltr" value="' + esc(currentModel) + '" placeholder="' + _L("Custom model name (e.g. deepseek-chat)", "نام مدل دلخواه (مثلاً deepseek-chat)") + '" style="max-width:210px;">'
 : ""),
 (prov === "ollama"
-? ('<span class="llm-label">پردازش:</span>' +
-'<select class="llm-select rtl" id="' + pfx + 'compute">' +
-'<option value="auto"' + (sharedPrefs.compute_mode === "auto" ? " selected" : "") + '>خودکار (Auto)</option>' +
+? ('<span class="llm-label">' + _L("Compute:", "پردازش:") + '</span>' +
+'<select class="llm-select" id="' + pfx + 'compute">' +
+'<option value="auto"' + (sharedPrefs.compute_mode === "auto" ? " selected" : "") + '>' + _L("Auto", "خودکار (Auto)") + '</option>' +
 '<option value="gpu"' + (sharedPrefs.compute_mode === "gpu" ? " selected" : "") + '>GPU</option>' +
-'<option value="cpu"' + (sharedPrefs.compute_mode === "cpu" ? " selected" : "") + '>فقط CPU (num_gpu=0)</option>' +
+'<option value="cpu"' + (sharedPrefs.compute_mode === "cpu" ? " selected" : "") + '>' + _L("CPU only (num_gpu=0)", "فقط CPU (num_gpu=0)") + '</option>' +
 "</select>")
 : ""),
-'    <button type="button" class="llm-btn" id="' + pfx + 'refresh">🔄 بروزرسانی مدل‌ها</button>',
+'    <button type="button" class="llm-btn" id="' + pfx + 'refresh">' + _L("🔄 Refresh Models", "🔄 بروزرسانی مدل‌ها") + '</button>',
 "  </div>"
 ];
 if (prov === "gemini" || prov === "openai") {
 html.push(
 '  <div class="llm-row">',
-'    <span class="llm-label">' + (prov === "gemini" ? "🔑 کلید Gemini:" : "🔑 کلید API:") + "</span>",
+'    <span class="llm-label">' + (prov === "gemini" ? _L("🔑 Gemini Key:", "🔑 کلید Gemini:") : _L("🔑 API Key:", "🔑 کلید API:")) + "</span>",
 '    <input type="' + (showKey ? "text" : "password") + '" class="llm-input" id="' + pfx + 'key" dir="ltr" placeholder="' + esc(onlineKeyPlaceholder) + '" autocomplete="off">',
-'    <label class="llm-show-wrap"><input type="checkbox" id="' + pfx + 'show_key"' + (showKey ? " checked" : "") + "> نمایش</label>",
-'    <button type="button" class="llm-btn" id="' + pfx + 'save_key">💾 ذخیره و تست کلید</button>',
+'    <label class="llm-show-wrap"><input type="checkbox" id="' + pfx + 'show_key"' + (showKey ? " checked" : "") + "> " + _L("Show", "نمایش") + "</label>",
+'    <button type="button" class="llm-btn" id="' + pfx + 'save_key">' + _L("💾 Save & Test Key", "💾 ذخیره و تست کلید") + '</button>',
 "  </div>"
 );
 }
@@ -465,7 +487,7 @@ return '<button type="button" class="llm-preset-chip" data-url="' + esc(p.url) +
 } else if (prov === "ollama") {
 html.push(
 '  <div class="llm-row">',
-'    <span class="llm-label">🏠 آدرس Ollama:</span>',
+'    <span class="llm-label">' + _L("🏠 Ollama URL:", "🏠 آدرس Ollama:") + '</span>',
 '    <input type="text" class="llm-input" id="' + pfx + 'ollama_url" dir="ltr" value="' + esc(sharedPrefs.ollama_base_url) + '" placeholder="http://127.0.0.1:11434" style="max-width:260px;">',
 "  </div>"
 );
@@ -475,6 +497,8 @@ html.push(
 "</div>"
 );
 host.innerHTML = html.join("\n");
+var newKeyEl = byId("key");
+if (newKeyEl && prevKeyVal) newKeyEl.value = prevKeyVal;
 bindEvents();
 setDisabled(busy);
 updateAutoPin();
@@ -516,7 +540,9 @@ var existing = Array.prototype.map.call(modSel.options, function (o) { return o.
 if (existing.join("\n") !== models.join("\n")) {
 modSel.innerHTML = models.map(function (m) {
 var label = m === "auto"
-? (prov === "gemini" ? "⚡ خودکار (زنجیره Free Tier)" : "⚡ خودکار (بهترین مدل سالم)")
+? (prov === "gemini"
+? _L("⚡ Auto (Free Tier Chain)", "⚡ خودکار (زنجیره Free Tier)")
+: _L("⚡ Auto (Best Healthy Model)", "⚡ خودکار (بهترین مدل سالم)"))
 : m;
 return '<option value="' + esc(m) + '"' + (m === currentModel ? " selected" : "") + ">" + esc(label) + "</option>";
 }).join("");
@@ -566,7 +592,7 @@ if (autoReset) {
 autoReset.addEventListener("click", function () {
 if (busy) return;
 resetPinnedModel();
-setMsg("زنجیره خودکار ریست شد — درخواست بعدی از ابتدای لیست بررسی می‌شود", "ok");
+setMsg(_L("Auto chain reset — next request starts from the top of the list", "زنجیره خودکار ریست شد — درخواست بعدی از ابتدای لیست بررسی می‌شود"), "ok");
 updateAutoPin();
 });
 }
@@ -633,7 +659,7 @@ if (url) sharedPrefs.openai_base_url = url;
 if (model) sharedPrefs.model_by_provider.openai = model;
 render();
 savePrefs(containerId);
-setMsg("پریست " + chip.textContent + " انتخاب شد.", "ok");
+setMsg(_L("Preset " + chip.textContent + " selected.", "پریست " + chip.textContent + " انتخاب شد."), "ok");
 });
 });
 var refBtn = byId("refresh");
@@ -650,7 +676,7 @@ if (e.key === "Enter") { e.preventDefault(); saveKeyAndTest(); }
 function refreshModels() {
 var prov = sharedPrefs.provider;
 var btn = byId("refresh");
-if (btn) { btn.disabled = true; btn.textContent = "⏳ در حال دریافت…"; }
+if (btn) { btn.disabled = true; btn.textContent = _L("⏳ Fetching…", "⏳ در حال دریافت…"); }
 setMsg("", "");
 var baseParam = prov === "openai"
 ? sharedPrefs.openai_base_url
@@ -664,7 +690,7 @@ if (typedKey) headers["X-LLM-Api-Key"] = typedKey;
 fetch(url, { cache: "no-store", credentials: "same-origin", headers: headers })
 .then(function (r) {
 return r.json().catch(function () { return {}; }).then(function (d) {
-if (!r.ok) throw new Error(d.detail || ("خطای " + r.status));
+if (!r.ok) throw new Error(d.detail || (_L("Error ", "خطای ") + r.status));
 return d;
 });
 })
@@ -677,14 +703,14 @@ sharedPrefs.model_by_provider.openai = models[0];
 fetchStatus(true);
 render();
 savePrefs(containerId);
-setMsg("✅ " + models.length + " مدل زنده برای " + prov + " دریافت شد.", "ok");
+setMsg(_L("✅ " + models.length + " live models loaded for " + prov + ".", "✅ " + models.length + " مدل زنده برای " + prov + " دریافت شد."), "ok");
 })
 .catch(function (e) {
-setMsg("بروزرسانی مدل‌ها ناموفق بود: " + (e.message || "خطای نامشخص"), "bad");
+setMsg(_L("Failed to refresh models: ", "بروزرسانی مدل‌ها ناموفق بود: ") + (e.message || _L("Unknown error", "خطای نامشخص")), "bad");
 })
 .then(function () {
 var b = byId("refresh");
-if (b) { b.disabled = busy; b.textContent = "🔄 بروزرسانی مدل‌ها"; }
+if (b) { b.disabled = busy; b.textContent = _L("🔄 Refresh Models", "🔄 بروزرسانی مدل‌ها"); }
 });
 }
 function saveKeyAndTest() {
@@ -694,12 +720,12 @@ var btn = byId("save_key");
 var key = keyInp ? keyInp.value.trim() : "";
 if (prov === "gemini") {
 if (!key && !(statusCache && statusCache.gemini && statusCache.gemini.configured)) {
-setMsg("برای ذخیره، کلید API گوگل را وارد کنید.", "bad");
+setMsg(_L("Enter a Google API key to save.", "برای ذخیره، کلید API گوگل را وارد کنید."), "bad");
 if (keyInp) keyInp.focus();
 return;
 }
 setMsg("", "");
-if (btn) { btn.disabled = true; btn.textContent = "⏳ در حال تست کلید…"; }
+if (btn) { btn.disabled = true; btn.textContent = _L("⏳ Testing key…", "⏳ در حال تست کلید…"); }
 fetch("/api/gemini-key", {
 method: "POST",
 headers: { "Content-Type": "application/json" },
@@ -708,7 +734,7 @@ body: JSON.stringify({ api_key: key, test_connection: true })
 })
 .then(function (r) {
 return r.json().catch(function () { return {}; }).then(function (j) {
-if (!r.ok) throw new Error(j.detail || ("خطای " + r.status));
+if (!r.ok) throw new Error(j.detail || (_L("Error ", "خطای ") + r.status));
 return j;
 });
 })
@@ -719,11 +745,11 @@ liveModelsCache.gemini = freeList;
 }
 if (keyInp) keyInp.value = "";
 var answered = j.answered_model || j.tested_model || "";
-var msg = "✅ کلید Gemini ذخیره و تایید شد" +
-(answered ? " — پاسخ‌دهنده: " + answered : "") +
+var msg = _L("✅ Gemini key saved & verified", "✅ کلید Gemini ذخیره و تایید شد") +
+(answered ? _L(" — Responder: ", " — پاسخ‌دهنده: ") + answered : "") +
 (j.masked ? " (" + j.masked + ")" : "");
 if (j.failed_models && j.failed_models.length) {
-msg += " · رد شد: " + j.failed_models.join(" ، ");
+msg += _L(" · Skipped: ", " · رد شد: ") + j.failed_models.join(", ");
 }
 setMsg(msg, "ok");
 return fetchStatus(true).then(function () {
@@ -736,11 +762,11 @@ detail: { source: containerId, configured: !!j.configured, masked: j.masked || "
 });
 })
 .catch(function (e) {
-setMsg("ذخیره یا تست کلید ناموفق بود: " + (e.message || "خطای نامشخص"), "bad");
+setMsg(_L("Save or key test failed: ", "ذخیره یا تست کلید ناموفق بود: ") + (e.message || _L("Unknown error", "خطای نامشخص")), "bad");
 })
 .then(function () {
 var b = byId("save_key");
-if (b) { b.disabled = busy; b.textContent = "💾 ذخیره و تست کلید"; }
+if (b) { b.disabled = busy; b.textContent = _L("💾 Save & Test Key", "💾 ذخیره و تست کلید"); }
 });
 return;
 }
@@ -749,12 +775,12 @@ var baseInp = byId("base_url");
 var baseUrl = (baseInp ? baseInp.value.trim() : "") || sharedPrefs.openai_base_url;
 sharedPrefs.openai_base_url = baseUrl;
 if (!key && !(statusCache && statusCache.openai && statusCache.openai.configured)) {
-setMsg("کلید API را وارد کنید.", "bad");
+setMsg(_L("Enter the API key.", "کلید API را وارد کنید."), "bad");
 if (keyInp) keyInp.focus();
 return;
 }
 setMsg("", "");
-if (btn) { btn.disabled = true; btn.textContent = "⏳ در حال تست…"; }
+if (btn) { btn.disabled = true; btn.textContent = _L("⏳ Testing…", "⏳ در حال تست…"); }
 fetch("/api/llm/config", {
 method: "POST",
 headers: { "Content-Type": "application/json" },
@@ -763,7 +789,7 @@ body: JSON.stringify({ provider: "openai", api_key: key, base_url: baseUrl, test
 })
 .then(function (r) {
 return r.json().catch(function () { return {}; }).then(function (j) {
-if (!r.ok) throw new Error(j.detail || ("خطای " + r.status));
+if (!r.ok) throw new Error(j.detail || (_L("Error ", "خطای ") + r.status));
 return j;
 });
 })
@@ -772,7 +798,7 @@ if (Array.isArray(j.models) && j.models.length) {
 liveModelsCache.openai = j.models;
 }
 if (keyInp) keyInp.value = "";
-setMsg("✅ کلید و آدرس ذخیره شد (" + (j.model_count || 0) + " مدل در دسترس).", "ok");
+setMsg(_L("✅ Key & URL saved (" + (j.model_count || 0) + " models available).", "✅ کلید و آدرس ذخیره شد (" + (j.model_count || 0) + " مدل در دسترس)."), "ok");
 savePrefs(containerId);
 return fetchStatus(true).then(function () {
 instances.forEach(function (inst) { inst.render(); });
@@ -819,6 +845,10 @@ runGeminiAuto: runGeminiAuto
 if (typeof window !== "undefined") {
 window.LLMBar = LLMPanelAPI;
 window.LLMPanel = LLMPanelAPI;
+window.HZ_ON_LANG_CHANGE = window.HZ_ON_LANG_CHANGE || [];
+window.HZ_ON_LANG_CHANGE.push(function () {
+instances.forEach(function (inst) { inst.render(); });
+});
 }
 if (typeof module !== "undefined" && module.exports) {
 module.exports = LLMPanelAPI;
