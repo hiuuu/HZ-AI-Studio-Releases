@@ -513,7 +513,10 @@ el.setAttribute(attr, _veTr(val));
 });
 }
 window.HZ_ON_LANG_CHANGE = window.HZ_ON_LANG_CHANGE || [];
-window.HZ_ON_LANG_CHANGE.push(function (lang) { _veApplyDomLang(lang); });
+window.HZ_ON_LANG_CHANGE.push(function (lang) {
+_veApplyDomLang(lang);
+renderSubFontOptions();
+});
 var SPEED_MIN = 0.1;
 var SPEED_MAX = 8;
 var SPEED_PRESETS = [0.5, 0.75, 1, 1.25, 1.5, 2];
@@ -2583,18 +2586,45 @@ setStatus('💾 استایل فعلی به‌عنوان «استایل من» ذ
 setStatus('ذخیره استایل در مرورگر ممکن نشد: ' + (e && e.message ? e.message : e), 'err');
 }
 }
+var subFontData = { bundled: ['Vazirmatn', 'Inter'], system: [] };
+function renderSubFontOptions() {
+if (!ui.subFont) return;
+var cur = ui.subFont.value || (state.subStyle && state.subStyle.font_name) || 'Vazirmatn';
+var isFa = (typeof window.hzLang === 'function' && window.hzLang() === 'fa');
+var grpStudio = isFa ? 'فونت‌های استودیو' : 'Studio Fonts';
+var grpSystem = isFa ? 'فونت‌های سیستم' : 'System Fonts';
+var bundled = Array.isArray(subFontData.bundled) ? subFontData.bundled.slice() : ['Vazirmatn'];
+var system = Array.isArray(subFontData.system) ? subFontData.system.slice() : [];
+var hasCur = bundled.indexOf(cur) >= 0 || system.indexOf(cur) >= 0;
+if (!hasCur && cur) bundled.unshift(cur);
+var html = '<optgroup label="' + esc(grpStudio) + '">' +
+bundled.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('') +
+'</optgroup>';
+if (system.length) {
+html += '<optgroup label="' + esc(grpSystem) + '">' +
+system.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('') +
+'</optgroup>';
+}
+ui.subFont.innerHTML = html;
+ui.subFont.value = cur;
+}
 function loadSubFonts() {
 if (!ui.subFont) return;
 fetch(API + '/fonts').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-if (!d || !d.ok || !Array.isArray(d.fonts)) return;
-var cur = state.subStyle.font_name || 'Vazirmatn';
-var names = d.fonts.slice();
-if (names.indexOf(cur) < 0) names.unshift(cur);
-ui.subFont.innerHTML = names.map(function (n) {
-return '<option value="' + esc(n) + '">' + esc(n) + '</option>';
-}).join('');
-ui.subFont.value = cur;
-}).catch(function () {  });
+if (!d || !d.ok) return;
+if (Array.isArray(d.bundled) || Array.isArray(d.system)) {
+subFontData = {
+bundled: Array.isArray(d.bundled) ? d.bundled : ['Vazirmatn'],
+system: Array.isArray(d.system) ? d.system : []
+};
+} else if (Array.isArray(d.fonts)) {
+subFontData = {
+bundled: d.fonts.filter(function (n) { return n === 'Vazirmatn' || n === 'Inter'; }),
+system: d.fonts.filter(function (n) { return n !== 'Vazirmatn' && n !== 'Inter'; })
+};
+}
+renderSubFontOptions();
+}).catch(function () { renderSubFontOptions(); });
 }
 function subEstimateWords(cue) {
 var words = String(cue.text || '').replace(/\n/g, ' ').trim().split(/\s+/).filter(Boolean);
@@ -2672,7 +2702,7 @@ ov.style.paddingBottom = alignV === 2 ? marginPx.toFixed(1) + 'px' : '0px';
 ov.style.paddingTop = alignV === 8 ? marginPx.toFixed(1) + 'px' : '0px';
 var box = document.createElement('div');
 box.className = 'hzv-sub-line';
-box.style.fontFamily = '"' + String(st.font_name || 'Vazirmatn').replace(/"/g, '') + '", "Vazirmatn", Tahoma, sans-serif';
+box.style.fontFamily = '"' + String(st.font_name || 'Vazirmatn').replace(/"/g, '') + '", "Vazirmatn", sans-serif';
 box.style.fontSize = fontPx.toFixed(2) + 'px';
 box.style.fontWeight = st.bold ? '800' : '500';
 box.style.fontStyle = st.italic ? 'italic' : 'normal';
