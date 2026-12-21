@@ -30,6 +30,38 @@ Download the latest release package from the [Releases](https://github.com/hiuuu
 
 ---
 
+## ⚡ Cloud Render Credits & Free Alternatives
+
+**H.Z. AI Studio** itself is **100% free and open-source** under Apache 2.0.  
+However, **heavy AI video/image generation** inside the **Cloud Render** tab runs on remote GPU servers, so it requires **Cloud Render Credits** to cover GPU compute time.
+
+### How to Use H.Z. AI Studio Without Paying (Free Options)
+* **Offline AI Tools (100% Free & Local):** Upscaling (`Real-ESRGAN`, `Real-CUGAN`), frame interpolation (`RIFE`), auto-subtitles (`Whisper` + `Silero VAD`), Persian dubbing (`Chatterbox`), and metadata cleaning run directly on your own computer with **zero credit usage**.
+* **Prompt Engineering & Smart Analyzer (Free Tier):** You can plug in your own free **Google AI Studio (Gemini)** API key to run PromptForge and Analyzer at zero cost (subject to Google's free-tier limits).
+* **Video Editor (100% Free & Local):** The native 4-layer video editor uses local FFmpeg and requires no credits.
+
+### How to Get Cloud Render Credits
+If you want to run cloud workflows (such as `MiniMax H3`, `FlashVSR+ 4K`, `Flux`, or `Qwen-Edit`):
+* Contact the author via email ([hamed.zandieh@gmail.com](mailto:hamed.zandieh@gmail.com)) to request an account and Cloud Render credits *(replace with your Telegram/Discord/website link whenever ready)*.
+* **Tip to save credits:** Generate videos at a lower base resolution and use the free **Offline AI Tools** tab to upscale and interpolate frames locally!
+
+---
+
+## 🇮🇷 راهنمای کردیت رندر ابری و استفاده رایگان (فارسی)
+
+خودِ نرم‌افزار **H.Z. AI Studio** به‌صورت **رایگان** منتشر شده است؛ اما بخش **رندر ابری (Cloud Render)** که مدل‌های سنگین ویدیویی و تصویری (مثل MiniMax H3 و Flux) را روی کارت گرافیک‌های قدرتمند سرور اجرا می‌کند، نیازمند تهیه **کردیت رندر ابری** است.
+
+### چطور بدون هزینه از برنامه استفاده کنیم؟
+* **ابزارهای آفلاین (رایگان و بدون کردیت):** آپ‌اسکیل (`Real-ESRGAN`، `Real-CUGAN`)، افزایش فریم‌ریت و اسلوموشن (`RIFE`)، زیرنویس خودکار (`Whisper` + `Silero VAD`)، صداگذاری فارسی (`Chatterbox`) و پاک‌ساز متادیتا روی سیستم خودتان اجرا می‌شوند و هیچ کردیتی مصرف نمی‌کنند.
+* **مهندسی پرامپت و تحلیل‌گر هوشمند (رایگان):** با قرار دادن کلید رایگان **Google AI Studio (Gemini)** می‌توانید از هر دو بخش در سقف سهمیه رایگان گوگل استفاده کنید.
+* **ادیتور ویدیوی ۴لایه (رایگان):** تمام کارهای تدوین، زیرنویس و خروجی گرفتن روی سیستم خودتان انجام می‌شود.
+
+### نحوه تهیه کردیت رندر ابری
+برای استفاده از ورک‌فلوهای ابری، می‌توانید از طریق ایمیل [hamed.zandieh@gmail.com](mailto:hamed.zandieh@gmail.com) *(یا لینک تلگرام/سایت خودتان)* اکانت و کردیت تهیه کنید.
+> **ترفند کاهش مصرف کردیت:** ویدیوها را با رزولوشن پایین‌تر در رندر ابری بسازید و سپس با تب **ابزارهای آفلاین** روی سیستم خودتان آپ‌اسکیل و افزایش فریم‌ریت بدهید تا مصرف کردیت شما چندین برابر کمتر شود!
+
+---
+
 ## 🚀 Quick Start
 
 ### Windows
