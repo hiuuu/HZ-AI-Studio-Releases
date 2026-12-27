@@ -17,7 +17,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/hiuuu/HZ-AI-Studio-Releases/releases/latest"><b>⬇️ Download v3.2.4</b></a>
+  <a href="https://github.com/hiuuu/HZ-AI-Studio-Releases/releases/latest"><b>⬇️ Download v3.2.5</b></a>
   &nbsp;·&nbsp;
   <a href="https://hiuuu.github.io"><b>🌐 Website</b></a>
   &nbsp;·&nbsp;
@@ -52,18 +52,18 @@
 
 ## 📦 Downloads & Quick Start
 
-Download the latest release (`v3.2.4`) from the [**Releases Page**](https://github.com/hiuuu/HZ-AI-Studio-Releases/releases/latest):
+Download the latest release (`v3.2.5`) from the [**Releases Page**](https://github.com/hiuuu/HZ-AI-Studio-Releases/releases/latest):
 
 | Platform | Package | Launcher |
 | :--- | :--- | :--- |
-| **Windows (64-bit)** | `HZ_AI_Studio_v3.2.4.zip` | `run_studio.bat` |
-| **macOS** | `HZ_AI_Studio_v3.2.4_mac_linux.zip` | `run_studio.command` |
-| **Linux** | `HZ_AI_Studio_v3.2.4_mac_linux.zip` | `./run_studio.sh` |
+| **Windows (64-bit)** | `HZ_AI_Studio_v3.2.5.zip` | `run_studio.bat` |
+| **macOS** | `HZ_AI_Studio_v3.2.5_mac_linux.zip` | `run_studio.command` |
+| **Linux** | `HZ_AI_Studio_v3.2.5_mac_linux.zip` | `./run_studio.sh` |
 
 <details open>
 <summary><b>🪟 Windows Setup</b></summary>
 
-1. Extract `HZ_AI_Studio_v3.2.4.zip` to a clean folder (e.g., `E:\HZ_AI_Studio`).
+1. Extract `HZ_AI_Studio_v3.2.5.zip` to a clean folder (e.g., `E:\HZ_AI_Studio`).
 2. Double-click **`run_studio.bat`** — the studio opens automatically at `http://127.0.0.1:8742`.
 3. Start using all 4 free workspaces immediately in **Guest Mode**, or enter your Cloud Render access token from [hiuuu.github.io/pay](https://hiuuu.github.io/pay).
 
@@ -72,7 +72,7 @@ Download the latest release (`v3.2.4`) from the [**Releases Page**](https://gith
 <details>
 <summary><b>🍎 macOS & 🐧 Linux Setup</b></summary>
 
-1. Extract `HZ_AI_Studio_v3.2.4_mac_linux.zip`.
+1. Extract `HZ_AI_Studio_v3.2.5_mac_linux.zip`.
 2. Make the launchers executable:
    ```bash
    chmod +x run_studio.sh run_studio.command
