@@ -1092,7 +1092,7 @@
     <div class="hz-tb-brand">
       <img src="/static/studio.ico" alt="H.Z. AI Studio" class="brand-ico" />
       <span class="hz-tb-name">H.Z. AI Studio</span>
-      <span class="hz-tb-ver" id="version_badge" role="button" tabindex="0" onclick="hzVersionBadgeClick()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();hzVersionBadgeClick();}">v3.2.4</span>
+      <span class="hz-tb-ver" id="version_badge" role="button" tabindex="0" onclick="hzVersionBadgeClick()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();hzVersionBadgeClick();}">v3.2.5</span>
     </div>
 
     <!-- Zone 2: 5 Main Workspace Tabs -->
@@ -2155,7 +2155,7 @@
       </button>
       <div class="upd-files" id="upd_files" style="display:none;"></div>
       <div class="upd-warn" id="upd_restart" style="display:none; margin-top:12px;" data-i18n="upd.restart">
-        🔁 To apply backend changes, close the run_studio.bat window and run it again.
+        ✅ Core app files updated. To activate the new version, please close the app and the server console (run_studio.bat), then launch it again.
       </div>
       <div class="upd-errbox" id="upd_result_err" style="display:none; margin-top:12px;"></div>
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
@@ -6249,7 +6249,10 @@ function switchTab(tabId, btn) {
       btn.style.display = "none";
       list.style.display = "none";
     }
-    _updEl("upd_restart").style.display = res.restart_required ? "block" : "none";
+    const needsRestart = Boolean(res.needs_restart === true || (res.needs_restart == null && res.restart_required));
+    _updEl("upd_restart").style.display = needsRestart ? "block" : "none";
+    const reloadBtn = _updEl("upd_reload_btn");
+    if (reloadBtn) reloadBtn.style.display = needsRestart ? "none" : "inline-block";
     _updErr("upd_result_err", job.error || "");
     try { _hzSetMinVerBanner(false, ""); } catch (_) {}
     try { window._hzUpdateMeta.has_update = false; _hzApplyVersionBadge(); } catch (_) {}
@@ -6378,7 +6381,7 @@ function switchTab(tabId, btn) {
     _hzApplyVersionBadge();
   }
 
-  window._hzUpdateMeta = { has_update: false, local_version: "3.2.4", remote_version: "" };
+  window._hzUpdateMeta = { has_update: false, local_version: "3.2.5", remote_version: "" };
   window.hzVersionBadgeClick = function () {
     checkAppUpdate(false);
   };
@@ -6389,7 +6392,7 @@ function switchTab(tabId, btn) {
     const fa = _hzIsFa();
     const has = !!m.has_update;
     vb.classList.toggle("hz-ver-update", has);
-    vb.textContent = has ? `⬆️ v${m.remote_version || ""}` : `v${m.local_version || "3.2.4"}`;
+    vb.textContent = has ? `⬆️ v${m.remote_version || ""}` : `v${m.local_version || "3.2.5"}`;
     if (has) {
       const tip = (window.t
         ? window.t("topbar.update_available", fa
@@ -6441,7 +6444,7 @@ function switchTab(tabId, btn) {
       if (!res.ok) throw new Error((data && data.detail) || "خطا");
       window._hzUpdateMeta = {
         has_update: !!data.has_update,
-        local_version: data.local_version || "3.2.4",
+        local_version: data.local_version || "3.2.5",
         remote_version: data.remote_version || "",
       };
       _hzApplyVersionBadge();
