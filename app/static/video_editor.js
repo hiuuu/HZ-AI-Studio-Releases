@@ -5077,6 +5077,7 @@ if (ui.next) ui.next.addEventListener('click', function () { step(1); });
 }
 function setBusy(busy) {
 state.busy = busy;
+try { if (window.hzSetFlowBusy) window.hzSetFlowBusy("videoedit", !!busy, [ui.expVideo, ui.expAudio, ui.projSave, ui.projOpen, ui.projDel], { keep: [ui.cancel] }); } catch (e) {}
 if (ui.cancel) {
 ui.cancel.hidden = !busy;
 ui.cancel.disabled = !busy;
@@ -5163,6 +5164,7 @@ return items;
 }
 function startExport(mode) {
 if (state.busy) return;
+if (window.hzIsFlowBusy && window.hzIsFlowBusy("videoedit")) return;
 if (!state.segs.length) { setStatus('اول حداقل یک ویدیو اضافه کن', 'warn'); return; }
 if (state.clips.some(function (c) { return c.status === 'uploading'; })) {
 setStatus('صبر کن تا افزودن کلیپ‌ها تمام شود', 'warn');

@@ -672,6 +672,431 @@ try { cbs[i](lang); } catch (e) {}
 }
 }
 }
+var HZ_ERR_TEXT = {
+en: {
+hwid_mismatch: {
+level: "error", icon: "\uD83D\uDD12",
+title: "This license is locked to another device",
+message: "This access token is bound to another device's hardware (HWID). Retrying will not unlock it on this system.",
+hint: "Contact support to reset your HWID, enter a different access token, or continue in Free / Guest Mode."
+},
+account_suspended: {
+level: "error", icon: "\u26D4",
+title: "Account suspended by admin",
+message: "Your account has been suspended by an administrator and cloud services are disabled.",
+hint: "Contact support to review your account, enter a different token, or continue in Free / Guest Mode."
+},
+invalid_token: {
+level: "error", icon: "\uD83D\uDD11",
+title: "Invalid access token",
+message: "The access token is missing, invalid, or expired.",
+hint: "Paste a valid access token or continue in Free / Guest Mode."
+},
+missing_token: {
+level: "error", icon: "\uD83D\uDD11",
+title: "Access token required",
+message: "No access token was provided for this account.",
+hint: "Paste your access token to unlock cloud features or continue in Free / Guest Mode."
+},
+auth_error: {
+level: "error", icon: "\uD83D\uDD12",
+title: "Access denied",
+message: "Your account is not authorized to perform this action.",
+hint: "Contact support if you believe this is a mistake."
+},
+insufficient_balance: {
+level: "warn", icon: "\uD83D\uDCB3",
+title: "Insufficient credit balance",
+message: "You do not have enough credits to start a new cloud render.",
+hint: "Top up your credits to continue."
+},
+concurrency_limit: {
+level: "warn", icon: "\u23F3",
+title: "Another render is still running",
+message: "Only one cloud render can run at a time on your account.",
+hint: "Wait for the current render to finish, then try again."
+},
+unauthorized_workflow: {
+level: "error", icon: "\u26D4",
+title: "Workflow access denied",
+message: "Your account does not have permission to run this workflow.",
+hint: "Contact support to enable this workflow for your account."
+},
+workflow_validation: {
+level: "warn", icon: "\uD83E\uDDE9",
+title: "Invalid workflow inputs",
+message: "Some required inputs are missing or contain invalid values.",
+hint: "Review the workflow fields and try again. Technical node details are shown below."
+},
+is_network_error: {
+level: "warn", icon: "\uD83C\uDF10",
+title: "Connection problem",
+message: "Could not connect to the cloud server or local app service.",
+hint: "Check your internet connection or proxy settings, then try again."
+},
+gateway_server_error: {
+level: "warn", icon: "\u2601\uFE0F",
+title: "Cloud server temporarily unavailable",
+message: "The cloud server is temporarily unavailable. Your request was not processed.",
+hint: "Please wait a moment and try again."
+},
+update_required: {
+level: "warn", icon: "\u2B06\uFE0F",
+title: "Update required for Cloud Render",
+message: "Your app version is outdated. Cloud Render is available on the latest version only; your free offline tabs and account remain accessible.",
+hint: "Click Check Update in the topbar (or Update Now below) to install the latest version, then continue rendering."
+},
+cancelled: {
+level: "info", icon: "\u23F9\uFE0F",
+title: "Operation cancelled",
+message: "The operation was stopped by the user.",
+hint: ""
+},
+unknown: {
+level: "error", icon: "\u26A0\uFE0F",
+title: "Something went wrong",
+message: "An unexpected error occurred. Please try again.",
+hint: "If the problem persists, contact support with the technical details below."
+}
+},
+fa: {
+hwid_mismatch: {
+level: "error", icon: "\uD83D\uDD12",
+title: "این لایسنس به دستگاه دیگری متصل است",
+message: "این توکن دسترسی به سخت‌افزار (HWID) دستگاه دیگری متصل شده است و با تلاش مجدد روی این سیستم باز نمی‌شود.",
+hint: "برای بازنشانی HWID با پشتیبانی تماس بگیرید، توکن دیگری وارد کنید یا در حالت رایگان / مهمان ادامه دهید."
+},
+account_suspended: {
+level: "error", icon: "\u26D4",
+title: "حساب کاربری توسط ادمین معلق شده است",
+message: "حساب کاربری شما توسط ادمین غیرفعال/معلق شده و سرویس‌های ابری در دسترس نیستند.",
+hint: "برای بررسی حساب با پشتیبانی تماس بگیرید، توکن دیگری وارد کنید یا در حالت رایگان / مهمان ادامه دهید."
+},
+invalid_token: {
+level: "error", icon: "\uD83D\uDD11",
+title: "توکن دسترسی نامعتبر است",
+message: "توکن دسترسی خالی، نامعتبر یا منقضی شده است.",
+hint: "توکن معتبر را وارد کنید یا در حالت رایگان / مهمان ادامه دهید."
+},
+missing_token: {
+level: "error", icon: "\uD83D\uDD11",
+title: "توکن دسترسی لازم است",
+message: "برای این حساب توکن دسترسی ارائه نشده است.",
+hint: "برای فعال‌سازی امکانات ابری توکن خود را وارد کنید یا در حالت رایگان / مهمان ادامه دهید."
+},
+auth_error: {
+level: "error", icon: "\uD83D\uDD12",
+title: "دسترسی مجاز نیست",
+message: "حساب شما مجوز انجام این عملیات را ندارد.",
+hint: "اگر فکر می‌کنید اشتباهی رخ داده با پشتیبانی تماس بگیرید."
+},
+insufficient_balance: {
+level: "warn", icon: "\uD83D\uDCB3",
+title: "موجودی کردیت کافی نیست",
+message: "برای شروع رندر ابری جدید کردیت کافی ندارید.",
+hint: "برای ادامه، حساب خود را شارژ کنید."
+},
+concurrency_limit: {
+level: "warn", icon: "\u23F3",
+title: "رندر هم‌زمان فعال دارید",
+message: "روی حساب شما در هر لحظه فقط یک رندر ابری می‌تواند اجرا شود.",
+hint: "تا اتمام رندر فعلی صبر کنید و سپس دوباره تلاش کنید."
+},
+unauthorized_workflow: {
+level: "error", icon: "\u26D4",
+title: "دسترسی به این ورک‌فلو مجاز نیست",
+message: "حساب شما مجوز اجرای این ورک‌فلو را ندارد.",
+hint: "برای فعال‌سازی این ورک‌فلو با پشتیبانی تماس بگیرید."
+},
+workflow_validation: {
+level: "warn", icon: "\uD83E\uDDE9",
+title: "ورودی‌های ورک‌فلو نامعتبر است",
+message: "برخی ورودی‌های الزامی خالی هستند یا مقدار نامعتبر دارند.",
+hint: "فیلدهای ورک‌فلو را بررسی و دوباره تلاش کنید. جزئیات فنی نودها در پایین نمایش داده شده است."
+},
+is_network_error: {
+level: "warn", icon: "\uD83C\uDF10",
+title: "مشکل در اتصال",
+message: "اتصال به سرور ابری یا سرویس محلی برنامه برقرار نشد.",
+hint: "اتصال اینترنت یا تنظیمات پروکسی را بررسی کرده و دوباره تلاش کنید."
+},
+gateway_server_error: {
+level: "warn", icon: "\u2601\uFE0F",
+title: "سرور ابری موقتاً در دسترس نیست",
+message: "سرور ابری موقتاً پاسخ نمی‌دهد و درخواست شما پردازش نشد.",
+hint: "لطفاً چند لحظه صبر کنید و دوباره تلاش کنید."
+},
+update_required: {
+level: "warn", icon: "\u2B06\uFE0F",
+title: "آپدیت برای رندر ابری الزامی است",
+message: "نسخهٔ نرم‌افزار شما قدیمی است. رندر ابری فقط روی آخرین نسخه در دسترس است؛ تب‌های رایگان آفلاین و حساب شما بدون تغییر قابل استفاده‌اند.",
+hint: "برای نصب آخرین نسخه، دکمه «☁️ بررسی آپدیت» در نوار بالا (یا «آپدیت فوری» در پایین) را بزنید و سپس رندر را ادامه دهید."
+},
+cancelled: {
+level: "info", icon: "\u23F9\uFE0F",
+title: "عملیات متوقف شد",
+message: "عملیات توسط کاربر متوقف شد.",
+hint: ""
+},
+unknown: {
+level: "error", icon: "\u26A0\uFE0F",
+title: "خطایی رخ داد",
+message: "خطای غیرمنتظره‌ای رخ داد. لطفاً دوباره تلاش کنید.",
+hint: "اگر مشکل ادامه داشت، با جزئیات فنی زیر با پشتیبانی تماس بگیرید."
+}
+}
+};
+function _hzErrLang(lang) { return normalize(lang || current()); }
+function _hzStr(v) { return v == null ? "" : String(v); }
+function _hzLooksTrace(s) {
+return /Traceback \(most recent call last\)|File ".*", line \d+|Error:.*\n\s+at\s+/i.test(String(s || ""));
+}
+function _hzInferCode(status, msg, raw) {
+var low = String(msg || "").toLowerCase();
+var rawLow = String(raw || "").toLowerCase();
+var hay = low + " " + rawLow;
+if (/hardware id mismatch|hwid|سخت‌افزار/.test(hay)) return "hwid_mismatch";
+if (/account is suspended|suspended by admin|غیرفعال|معلق/.test(hay)) return "account_suspended";
+if (/unauthorized_workflow|ورک‌فلو دسترسی|workflow access denied/.test(hay)) return "unauthorized_workflow";
+if (/missing user token|missing token/.test(hay)) return "missing_token";
+if (/invalid token|invalid access token/.test(hay)) return "invalid_token";
+if (/insufficient_balance|موجودی کردیت|insufficient credit|balance/.test(hay)) return "insufficient_balance";
+if (/concurrency_limit|هم‌زمان|concurrent/.test(hay)) return "concurrency_limit";
+if (/workflow_validation|validation|اعتبارسنجی/.test(hay)) return "workflow_validation";
+if (/cancelled|canceled|abort|متوقف/.test(hay)) return "cancelled";
+if (/update_required|نسخه نرم‌افزار شما قدیمی|outdated app version/.test(hay)) return "update_required";
+if (status === 426) return "update_required";
+if (status === 401) return "invalid_token";
+if (status === 403) return "auth_error";
+if (status === 429) return "concurrency_limit";
+if (status === 433) return "workflow_validation";
+if (status >= 500) return "gateway_server_error";
+if (/failed to fetch|networkerror|network error|load failed|err_connection|proxy|ssl|timeout|abort/.test(hay)) return "is_network_error";
+return "";
+}
+window.hzFormatError = function (errOrResp, lang) {
+var L = _hzErrLang(lang);
+var o = {};
+if (errOrResp && typeof errOrResp === "object") {
+o = errOrResp;
+} else {
+o = { detail: _hzStr(errOrResp) };
+}
+var status = Number(o.status || o.status_code || 0) || 0;
+var rawCode = _hzStr(o.error_code || o.code || "").trim();
+var detail = _hzStr(o.detail || o.message || "");
+var tech = _hzStr(o.tech_detail || "");
+var isNet = !!o.is_network_error || o.name === "AbortError" || o.name === "NetworkError";
+var code = rawCode;
+if (!code) code = _hzInferCode(status, detail, tech);
+if (!code && (isNet || /failed to fetch|networkerror|load failed/i.test(detail))) code = "is_network_error";
+if (o.cancelled || o.name === "AbortError") code = "cancelled";
+if (code === "network_error" || code === "ssl_error" || code === "proxy_error" || code === "timeout_error" || code === "connection_error") {
+code = "is_network_error";
+}
+var table = HZ_ERR_TEXT[L] || HZ_ERR_TEXT.en;
+var entry = table[code] || table.unknown;
+if (!table[code] && detail && !_hzLooksTrace(detail)) {
+var hasFa = /[\u0600-\u06FF]/.test(detail);
+if (L === "fa" && hasFa) entry = Object.assign({}, entry, { message: detail });
+else if (L === "en" && !hasFa) entry = Object.assign({}, entry, { message: detail });
+}
+var actions = [];
+if (code === "hwid_mismatch" || code === "account_suspended" || code === "invalid_token" || code === "missing_token" || code === "auth_error" || code === "unauthorized_workflow") {
+actions = ["token", "guest"];
+} else if (code === "insufficient_balance") {
+actions = ["buy"];
+} else if (code === "concurrency_limit") {
+actions = ["wait"];
+} else if (code === "is_network_error" || code === "gateway_server_error" || code === "workflow_validation" || code === "unknown") {
+actions = ["retry"];
+}
+var techOut = tech || detail || "";
+return {
+level: entry.level,
+icon: entry.icon,
+title: entry.title,
+message: entry.message,
+hint: entry.hint || "",
+tech_detail: techOut,
+error_code: code || "unknown",
+status: status,
+is_network_error: code === "is_network_error",
+actions: actions
+};
+};
+function _hzEsc(s) {
+return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+window.hzNoticeHtml = function (n, lang) {
+var L = _hzErrLang(lang);
+var level = n.level || "info";
+var icon = n.icon || (level === "warn" ? "\u26A0\uFE0F" : level === "info" ? "\u2139\uFE0F" : "\u274C");
+var html = '<div class="hz-alert hz-alert-' + _hzEsc(level) + '" role="alert">';
+html += '<div class="hz-alert-head"><span class="hz-alert-icon" aria-hidden="true">' + _hzEsc(icon) + '</span>';
+if (n.title) html += '<span class="hz-alert-title">' + _hzEsc(n.title) + '</span>';
+html += '</div>';
+if (n.message) html += '<div class="hz-alert-msg">' + _hzEsc(n.message) + '</div>';
+if (n.hint) html += '<div class="hz-alert-hint">' + _hzEsc(n.hint) + '</div>';
+if (n.actions && n.actions.indexOf("buy") >= 0) {
+html += '<div class="hz-alert-actions"><a class="hz-alert-link" href="https://hiuuu.github.io/pay" target="_blank" rel="noopener noreferrer">' + _hzEsc(L === "fa" ? "خرید کردیت" : "Buy Credits") + '</a></div>';
+}
+if (n.tech_detail) {
+var label = L === "fa" ? "جزئیات فنی (برای پشتیبانی)" : "Technical details (for support)";
+html += '<details class="hz-alert-details"><summary>' + label + '</summary><code dir="ltr">' + _hzEsc(n.tech_detail) + '</code></details>';
+}
+html += '</div>';
+return html;
+};
+function _hzResolveTarget(target) {
+if (!target) return null;
+if (typeof target === "string") return document.getElementById(target);
+return target;
+}
+window.hzShowNotice = function (target, data, opts) {
+var el = _hzResolveTarget(target);
+if (!el) return null;
+opts = opts || {};
+var lang = _hzErrLang(opts.lang || null);
+var notice;
+if (data && typeof data === "object" && data.level && data.title && data.icon) {
+notice = data;
+} else if (opts.notice === true) {
+notice = {
+level: opts.level || "info", icon: opts.icon || "", title: opts.title || "",
+message: opts.message || "", hint: opts.hint || "",
+tech_detail: opts.tech_detail || "", actions: opts.actions || []
+};
+} else {
+notice = window.hzFormatError(data, lang);
+if (opts.title) notice.title = opts.title;
+if (opts.hint) notice.hint = opts.hint;
+}
+el.innerHTML = window.hzNoticeHtml(notice, lang);
+el.style.display = "block";
+el.hidden = false;
+el._hzNoticePayload = { kind: "notice", notice: notice, opts: opts };
+el.setAttribute("data-hz-notice", "1");
+return notice;
+};
+window.hzShowSuccess = function (target, title, message, opts) {
+opts = opts || {};
+return window.hzShowNotice(target, null, Object.assign({
+notice: true, level: "success", icon: "\u2705", title: title || "", message: message || "", hint: opts.hint || ""
+}, opts));
+};
+window.hzClearNotice = function (target) {
+var el = _hzResolveTarget(target);
+if (!el) return;
+el.innerHTML = "";
+el.style.display = "none";
+el.hidden = true;
+el._hzNoticePayload = null;
+el.removeAttribute("data-hz-notice");
+};
+window.hzRerenderNotices = function (lang) {
+try {
+var els = document.querySelectorAll("[data-hz-notice]");
+for (var i = 0; i < els.length; i++) {
+var el = els[i];
+var p = el._hzNoticePayload;
+if (!p) continue;
+if (p.kind === "error") {
+var n = window.hzFormatError(p.err, lang);
+el.innerHTML = window.hzNoticeHtml(n, lang);
+} else if (p.notice) {
+el.innerHTML = window.hzNoticeHtml(p.notice, lang);
+}
+}
+} catch (e) {}
+};
+window._hzBusyFlows = window._hzBusyFlows || {};
+var _hzFlowSeq = 0;
+function _hzCollectButtons(buttons) {
+var out = [];
+function addOne(b) {
+if (!b) return;
+if (typeof b === "string") {
+try {
+var list = document.querySelectorAll(b);
+for (var i = 0; i < list.length; i++) out.push(list[i]);
+} catch (e) {}
+} else if (typeof b.length === "number" && !b.tagName && !b.disabled && !b.classList) {
+for (var j = 0; j < b.length; j++) addOne(b[j]);
+} else if (typeof b === "object") {
+out.push(b);
+}
+}
+addOne(buttons);
+var uniq = [];
+for (var k = 0; k < out.length; k++) if (uniq.indexOf(out[k]) < 0) uniq.push(out[k]);
+return uniq;
+}
+window.hzSetFlowBusy = function (flowKey, busy, buttons, opts) {
+opts = opts || {};
+flowKey = String(flowKey || "default");
+var st = window._hzBusyFlows[flowKey];
+if (!st) st = window._hzBusyFlows[flowKey] = { busy: false, buttons: [] };
+var incoming = _hzCollectButtons(buttons);
+for (var i = 0; i < incoming.length; i++) {
+if (st.buttons.indexOf(incoming[i]) < 0) st.buttons.push(incoming[i]);
+}
+var keep = _hzCollectButtons(opts.keep || []);
+if (busy) {
+st.busy = true;
+for (var j = 0; j < incoming.length; j++) {
+var btn = incoming[j];
+if (keep.indexOf(btn) >= 0) continue;
+if (!btn.dataset.hzPrevDisabled) btn.dataset.hzPrevDisabled = btn.disabled ? "1" : "0";
+btn.disabled = true;
+btn.classList.add("hz-btn-busy");
+btn.setAttribute("aria-busy", "true");
+}
+} else {
+st.busy = false;
+var all = st.buttons.slice();
+for (var m = 0; m < all.length; m++) {
+var el = all[m];
+if (!el) continue;
+el.classList.remove("hz-btn-busy");
+el.removeAttribute("aria-busy");
+var cooling = el._hzCooldownUntil && Date.now() < el._hzCooldownUntil;
+if (!cooling) el.disabled = false;
+delete el.dataset.hzPrevDisabled;
+}
+if (opts.clear) st.buttons = [];
+}
+return st.busy;
+};
+window.hzIsFlowBusy = function (flowKey) {
+var st = window._hzBusyFlows[String(flowKey || "default")];
+return !!(st && st.busy);
+};
+window.hzLockAction = function (flowKey, buttons, fn, opts) {
+if (typeof flowKey !== "string") {
+opts = fn;
+fn = buttons;
+buttons = flowKey;
+flowKey = "hz_flow_" + (++_hzFlowSeq);
+}
+if (typeof fn !== "function") return Promise.resolve(false);
+if (window.hzIsFlowBusy(flowKey)) return Promise.resolve(false);
+window.hzSetFlowBusy(flowKey, true, buttons, opts || {});
+var result;
+try {
+result = fn();
+} catch (err) {
+window.hzSetFlowBusy(flowKey, false, buttons, opts || {});
+return Promise.reject(err);
+}
+return Promise.resolve(result).then(function (val) {
+window.hzSetFlowBusy(flowKey, false, buttons, opts || {});
+return val;
+}, function (err) {
+window.hzSetFlowBusy(flowKey, false, buttons, opts || {});
+throw err;
+});
+};
 window.applyLang = function (lang, persist) {
 lang = normalize(lang);
 if (persist) {
@@ -680,6 +1105,7 @@ try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
 syncShellDirs(lang);
 applyStaticAttrs(lang);
 runCallbacks(lang);
+try { window.hzRerenderNotices(lang); } catch (e) {}
 if (typeof window.renderSessionBadges === "function") {
 try { window.renderSessionBadges(); } catch (e) {}
 }

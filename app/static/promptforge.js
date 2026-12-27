@@ -79,10 +79,18 @@ return String(s == null ? "" : s)
 .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-function showErr(msg) {
+function showErr(msg, info) {
 var box = $("pf_err_box");
 if (!box) return;
-box.textContent = msg || "";
+if (!msg) { if (window.hzClearNotice) window.hzClearNotice(box); box.classList.remove("show"); return; }
+var payload = Object.assign({}, info || {});
+if (!payload.detail && !payload.error_code) payload.detail = String(msg);
+if (window.hzShowNotice) {
+window.hzShowNotice(box, payload);
+box.classList.add("show");
+return;
+}
+box.textContent = msg;
 box.classList.toggle("show", !!msg);
 }
 function hideErr() { showErr(""); }
@@ -1044,21 +1052,24 @@ var sel = "#pf_main_panel button, #pf_main_panel input[type=checkbox], " +
 Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) {
 if (el.id === "pf_stop") return;
 if (on) {
-if (el.getAttribute("data-pf-lock") === null) el.setAttribute("data-pf-lock", "0");
+if (el.getAttribute("data-pf-lock") === null) el.setAttribute("data-pf-lock", el.disabled ? "1" : "0");
 el.disabled = true;
-el.classList.add("pf-locked");
+el.classList.add("pf-locked", "hz-btn-busy");
+el.setAttribute("aria-busy", "true");
 } else {
 var was = el.getAttribute("data-pf-lock");
 if (was !== null) {
 el.disabled = was === "1";
 el.removeAttribute("data-pf-lock");
 }
-el.classList.remove("pf-locked");
+el.classList.remove("pf-locked", "hz-btn-busy");
+el.removeAttribute("aria-busy");
 }
 });
 }
 function setBusy(isBusy, stageText) {
 STATE.busy = isBusy;
+try { if (window.hzSetFlowBusy) window.hzSetFlowBusy("promptforge", !!isBusy, ["#pf_generate"], { keep: ["#pf_stop"] }); } catch (e) {}
 var bar = $("pf_busy_bar");
 if (isBusy) {
 busyStage = stageText || _L("Processing", "در حال پردازش");

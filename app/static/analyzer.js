@@ -601,14 +601,22 @@ w.textContent = "";
 }
 });
 }
-function showError(msg) {
+function showError(msg, info) {
 if (!els.err) return;
+var payload = Object.assign({}, info || {});
+if (!payload.detail && !payload.error_code) payload.detail = String(msg == null ? "" : msg);
+if (window.hzShowNotice) {
+window.hzShowNotice(els.err, payload);
+els.err.classList.add("on");
+return;
+}
 els.err.textContent = msg;
 els.err.classList.add("on");
 }
 function clearError() {
 if (!els.err) return;
-els.err.textContent = "";
+if (window.hzClearNotice) window.hzClearNotice(els.err);
+else els.err.textContent = "";
 els.err.classList.remove("on");
 }
 function hideOutput() {
@@ -642,6 +650,7 @@ if (!keepFinal && els.timer) els.timer.textContent = "";
 }
 function setBusy(isBusy) {
 state.busy = !!isBusy;
+try { if (window.hzSetFlowBusy) window.hzSetFlowBusy("analyzer", !!isBusy, []); } catch (e) {}
 if (isBusy) startTimer();
 else stopTimer(true);
 if (els.run) {

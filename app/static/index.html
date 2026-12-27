@@ -558,6 +558,12 @@
       max-height: 130px; overflow: auto; font-size: 10.5px; color: var(--hz-muted);
     }
     .auth-net-status { font-size: 11.5px; text-align: center; min-height: 16px; color: #fbbf24; }
+    /* کارت خطای حساب/لایسنس (HWID، توکن، تعلیق، سرور) */
+    .auth-load-card.is-auth-err { border-color: var(--hz-err-border, #7f1d1d); background: linear-gradient(180deg, var(--hz-err-bg, #450a0a), var(--card)); text-align: start; align-items: stretch; }
+    .auth-err-title { font-size: 14.5px; font-weight: 700; color: #fecaca; text-align: center; }
+    .auth-err-msg { font-size: 12.5px; line-height: 2; color: #fde68a; white-space: pre-wrap; text-align: center; }
+    .auth-err-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .auth-err-token-hint { font-size: 11px; color: #a8a29e; text-align: center; }
 
     @media (max-width: 900px) {
       .lai-shell { grid-template-columns: 1fr; }
@@ -1051,8 +1057,28 @@
           <code dir="ltr" id="auth_net_tech"></code>
         </details>
       </div>
+      <div id="auth_err_box" style="display:none;">
+        <div class="auth-err-title" id="auth_err_title"></div>
+        <div class="auth-err-msg" id="auth_err_msg" style="margin-top:8px;"></div>
+        <div class="auth-err-token-hint" id="auth_err_token_hint" style="display:none;margin-top:10px;"></div>
+        <div class="auth-net-row" id="auth_err_token_row" style="display:none;">
+          <input type="password" id="auth_err_token_input" autocomplete="off" spellcheck="false" dir="ltr"
+                 placeholder="Paste a valid Access Token (USER_TOKEN)...">
+          <button type="button" class="btn-primary btn-sm" id="auth_err_token_save_btn"
+                  onclick="authSaveTokenAndRetry()">🔑 Save token &amp; retry</button>
+        </div>
+        <div class="auth-err-actions" style="margin-top:8px;">
+          <button type="button" class="btn-primary btn-sm" id="auth_err_guest_btn" style="display:none;"
+                  onclick="authContinueAsGuest()">🧰 Continue in Free / Guest Mode</button>
+        </div>
+        <div class="auth-net-status" id="auth_err_status"></div>
+        <details class="auth-net-details" id="auth_err_details" style="display:none;">
+          <summary data-i18n="status.tech_details">Technical details (for support)</summary>
+          <code dir="ltr" id="auth_err_tech"></code>
+        </details>
+      </div>
       <button type="button" class="btn-primary btn-sm" id="auth_retry_btn" style="display:none;"
-              onclick="initAppPermissions()" data-i18n="btn.retry">🔄 Retry</button>
+              onclick="authRetryClick()" data-i18n="btn.retry">🔄 Retry</button>
     </div>
   </div>
 
@@ -1061,7 +1087,7 @@
     <div class="hz-tb-brand">
       <img src="/static/studio.ico" alt="H.Z. AI Studio" class="brand-ico" />
       <span class="hz-tb-name">H.Z. AI Studio</span>
-      <span class="hz-tb-ver" id="version_badge">v3.2.1</span>
+      <span class="hz-tb-ver" id="version_badge">v3.2.3</span>
     </div>
 
     <!-- Zone 2: 5 Main Workspace Tabs -->
@@ -1128,6 +1154,7 @@
 
   <!-- تب ۱: موتور رندر ابری — Vertical Workflow Sidebar -->
   <div id="tab_workflow" class="tab-content active">
+    <div id="minver_banner" class="hz-alert hz-alert-warn" style="display:none;margin:12px 16px;"></div>
     <div id="wf_guest_gate" class="wf-guest-gate" style="display:none;">
       <div class="wf-guest-icon">🔒</div>
       <div class="wf-guest-title" data-i18n="guest.title">Cloud Render Requires an Account</div>
@@ -2220,17 +2247,70 @@
     hideRenderError();
   }
 
-  function showRenderError(msg) {
+  let _hzMinVerState = { active: false, min_ver: "" };
+  function _hzRenderMinVerBanner() {
+    const el = document.getElementById("minver_banner");
+    const rb = document.getElementById("renderBtn");
+    if (rb) rb.disabled = !!_hzMinVerState.active;
+    if (!el) return;
+    if (!_hzMinVerState.active) { el.style.display = "none"; el.innerHTML = ""; return; }
+    const esc = (v) => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    const fa = _hzIsFa();
+    const min = _hzMinVerState.min_ver || "3.2.3";
+    const title = fa ? `آپدیت برای رندر ابری الزامی است (نسخه ${min}+)`
+                     : `Update required for Cloud Render (v${min}+)`;
+    const text = fa
+      ? "نسخهٔ نرم‌افزار شما قدیمی است. رندر ابری تا آپدیت به آخرین نسخه متوقف است؛ ۴ تب رایگان آفلاین و حساب شما کاملاً در دسترس‌اند."
+      : "Your app version is outdated. Cloud Render is paused until you update; your 4 free offline tabs and account remain fully available.";
+    const btn = fa ? "⬆️ آپدیت فوری" : "⬆️ Update Now";
+    el.innerHTML = '<div class="hz-alert-head"><span class="hz-alert-icon" aria-hidden="true">⬆️</span>'
+      + '<span class="hz-alert-title">' + esc(title) + '</span></div>'
+      + '<div class="hz-alert-msg">' + esc(text) + '</div>'
+      + '<div class="hz-alert-actions"><button type="button" class="btn-primary btn-sm" id="minver_update_btn" onclick="checkAppUpdate(false)">' + esc(btn) + '</button></div>';
+    el.style.display = "block";
+  }
+  function _hzSetMinVerBanner(active, minVer) {
+    _hzMinVerState = { active: !!active, min_ver: minVer || _hzMinVerState.min_ver || "" };
+    _hzRenderMinVerBanner();
+  }
+  window._hzSetMinVerBanner = _hzSetMinVerBanner;
+
+  function showRenderError(msg, info) {
     const box = document.getElementById("render_err_box");
     if (!box) return;
+    info = (info && typeof info === "object") ? info : {};
+    const code = String(info.error_code || "").trim();
+    const status = Number(info.status || 0) || 0;
+    if (code === "update_required" || status === 426) {
+      _hzSetMinVerBanner(true, info.min_client_version || "");
+    }
+    if (["hwid_mismatch", "account_suspended", "invalid_token", "missing_token", "unauthorized_workflow"].includes(code)) {
+      window._hzAuthFatalError = true;
+      hzStopSessionTimers();
+    }
+    const payload = {
+      status: status,
+      error_code: code,
+      detail: String(info.detail || (typeof msg === "string" ? msg : "") || ""),
+      tech_detail: String(info.tech_detail || ""),
+      is_network_error: !!info.is_network_error,
+    };
+    if (window.hzFormatError && window.hzNoticeHtml) {
+      const n = window.hzFormatError(payload);
+      box.innerHTML = window.hzNoticeHtml(n);
+      box.style.display = "block";
+      box._hzNoticePayload = { kind: "error", err: payload };
+      box.setAttribute("data-hz-notice", "1");
+      return;
+    }
+    const esc = (v) => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     box.style.display = "block";
-    box.innerHTML = `<div style="padding:10px 12px; border-radius:10px; border:1px solid var(--hz-err-border);
-      background:var(--hz-err-bg); color:var(--hz-err-text); font-size:12.5px; line-height:1.8; white-space:pre-wrap;
-      direction:inherit; text-align:start;">❌ ${String(msg).replace(/</g, "&lt;")}</div>`;
+    box.innerHTML = `<div class="hz-alert hz-alert-error"><div class="hz-alert-msg">${esc(payload.detail || "Error")}</div></div>`;
   }
 
   function hideRenderError() {
     const box = document.getElementById("render_err_box");
+    if (window.hzClearNotice) { window.hzClearNotice("render_err_box"); return; }
     if (box) { box.style.display = "none"; box.innerHTML = ""; }
   }
 
@@ -2337,7 +2417,8 @@
       if (msg) { msg.style.color = "#fca5a5"; msg.textContent = isFa ? "⚠️ لطفاً یک توکن معتبر وارد کنید." : "⚠️ Please enter a valid access token."; }
       return;
     }
-    if (btn) btn.disabled = true;
+    if (window.hzIsFlowBusy && window.hzIsFlowBusy("auth_action")) return;
+    window.hzSetFlowBusy("auth_action", true, ["#guest_token_save_btn", "#auth_retry_btn", "#auth_net_save_btn", "#auth_err_token_save_btn", "#auth_err_guest_btn"]);
     if (msg) { msg.style.color = "var(--hz-muted)"; msg.textContent = isFa ? "⏳ در حال ذخیره و بررسی توکن..." : "⏳ Saving and verifying token..."; }
     try {
       const res = await fetch("/api/user-token", {
@@ -2349,10 +2430,13 @@
       if (!res.ok) throw new Error(data.detail || (isFa ? "خطا در ذخیره توکن" : "Failed to save token"));
       if (inp) inp.value = "";
       if (msg) { msg.style.color = "#86efac"; msg.textContent = isFa ? "✅ توکن ذخیره شد — در حال فعال‌سازی..." : "✅ Token saved — unlocking..."; }
+      window._hzAuthFatalError = false;
       await initAppPermissions();
     } catch (e) {
-      if (msg) { msg.style.color = "#fca5a5"; msg.textContent = "❌ " + (e.message || e); }
+      const n = window.hzFormatError ? window.hzFormatError(e) : null;
+      if (msg) { msg.style.color = "#fca5a5"; msg.textContent = "❌ " + ((n && n.message) || e.message || e); }
     } finally {
+      window.hzSetFlowBusy("auth_action", false);
       if (btn) btn.disabled = false;
     }
   }
@@ -2650,12 +2734,34 @@ function switchTab(tabId, btn) {
   }
 
   // ---------- اورلی استارت‌آپ: بررسی مجوزها مستقل از ورک‌فلوها ----------
+  window._hzAuthFatalError = false;
+  window._hzSessionRefreshTimer = window._hzSessionRefreshTimer || null;
+  window._hzCreditRefreshTimer = window._hzCreditRefreshTimer || null;
+
+  function _hzIsFa() {
+    return !!(window.hzLang ? window.hzLang() === "fa" : document.documentElement.getAttribute("lang") === "fa");
+  }
+  function _hzT(en, fa) { return _hzIsFa() ? fa : en; }
+
+  // هر تایمر دوره‌ای session/credit را فوراً متوقف می‌کند تا صفحهٔ خطا هرگز اسپم نکند
+  function hzStopSessionTimers() {
+    try { if (window._hzSessionRefreshTimer) clearInterval(window._hzSessionRefreshTimer); } catch (_) {}
+    try { if (window._hzCreditRefreshTimer) clearInterval(window._hzCreditRefreshTimer); } catch (_) {}
+    window._hzSessionRefreshTimer = null;
+    window._hzCreditRefreshTimer = null;
+  }
+  window.hzStopSessionTimers = hzStopSessionTimers;
+
   function authOverlay(show, msg, isError) {
     const ov = document.getElementById("auth_loading_overlay");
     if (!ov) return;
     if (show === false) { ov.classList.add("hidden"); return; }
     ov.classList.remove("hidden");
     authOverlayNet(null);                       // بازگشت به حالت عادی/خطای حساب
+    const errBox = document.getElementById("auth_err_box");
+    if (errBox) errBox.style.display = "none";
+    const card = document.getElementById("auth_load_card");
+    if (card) card.classList.remove("is-auth-err");
     const spin = ov.querySelector(".auth-spinner");
     const txt = document.getElementById("auth_load_msg");
     const btn = document.getElementById("auth_retry_btn");
@@ -2683,15 +2789,24 @@ function switchTab(tabId, btn) {
       if (spin) spin.style.display = "block";
       return;
     }
+    card.classList.remove("is-auth-err");
     card.classList.add("is-net");
+    window._hzAuthLastNet = net;
+    window._hzAuthLastError = null;
+    const errBox = document.getElementById("auth_err_box");
+    if (errBox) errBox.style.display = "none";
     box.style.display = "block";
     if (spin) spin.style.display = "none";
     if (txt) txt.style.display = "none";
     if (retry) retry.style.display = "none";
+    const netInfo = window.hzFormatError ? window.hzFormatError({
+      status: 503, error_code: net.error_code || "", detail: net.detail || "",
+      tech_detail: net.tech_detail || "", is_network_error: true,
+    }) : null;
     const msgEl = document.getElementById("auth_net_msg");
-    if (msgEl) msgEl.textContent = net.detail || "ارتباط با سرور برقرار نشد. لطفاً اتصال اینترنت را بررسی کنید.";
+    if (msgEl) msgEl.textContent = (netInfo && netInfo.message) || net.detail || _hzT("Could not connect to the server. Please check your internet connection.", "ارتباط با سرور برقرار نشد. لطفاً اتصال اینترنت را بررسی کنید.");
     const techEl = document.getElementById("auth_net_tech");
-    if (techEl) techEl.textContent = net.tech_detail || "—";
+    if (techEl) techEl.textContent = (netInfo && netInfo.tech_detail) || net.tech_detail || "—";
     const st = document.getElementById("auth_net_status");
     if (st) st.textContent = "";
     // پیش‌پرکردن کادر پروکسی از تنظیمات ذخیره‌شده (اگر قبلاً تنظیم شده باشد)
@@ -2704,15 +2819,177 @@ function switchTab(tabId, btn) {
     }
   }
 
+  // اطلاعات کارت خطای ساختاریافته (دو زبانه EN/FA) بر اساس error_code
+  function _hzFatalErrorInfo(status, data) {
+    data = (data && typeof data === "object") ? data : {};
+    const payload = {
+      status: Number(status || 0) || 0,
+      error_code: data.error_code || "",
+      detail: data.detail || "",
+      tech_detail: data.tech_detail || "",
+      is_network_error: !!data.is_network_error,
+    };
+    const n = window.hzFormatError ? window.hzFormatError(payload) : null;
+    if (!n) {
+      return { retry: true, token: true, guest: true, title: "Error", msg: payload.detail || "",
+               tech_detail: payload.tech_detail, notice: null };
+    }
+    const acts = n.actions || [];
+    return {
+      retry: true,
+      token: acts.indexOf("token") >= 0,
+      guest: acts.indexOf("guest") >= 0,
+      title: n.icon + " " + n.title,
+      msg: n.message + (n.hint ? "\n" + n.hint : ""),
+      tech_detail: n.tech_detail,
+      notice: n,
+    };
+  }
+
+  function authShowErrorCard(status, data) {
+    const ov = document.getElementById("auth_loading_overlay");
+    if (!ov) return;
+    ov.classList.remove("hidden");
+    authOverlayNet(null);
+    const card = document.getElementById("auth_load_card");
+    const box = document.getElementById("auth_err_box");
+    const spin = ov.querySelector(".auth-spinner");
+    const loadMsg = document.getElementById("auth_load_msg");
+    const retry = document.getElementById("auth_retry_btn");
+    if (spin) spin.style.display = "none";
+    if (loadMsg) { loadMsg.style.display = "none"; loadMsg.classList.remove("err"); }
+    if (card) card.classList.add("is-auth-err");
+    if (!box) return;
+    box.style.display = "block";
+    const payload = {
+      status: Number(status || 0) || 0,
+      error_code: (data && data.error_code) || "",
+      detail: (data && data.detail) || "",
+      tech_detail: (data && data.tech_detail) || "",
+      is_network_error: !!(data && data.is_network_error),
+    };
+    window._hzAuthLastError = payload;
+    window._hzAuthLastNet = null;
+    const info = _hzFatalErrorInfo(status, payload);
+    const titleEl = document.getElementById("auth_err_title");
+    const msgEl = document.getElementById("auth_err_msg");
+    if (titleEl) titleEl.textContent = info.title;
+    if (msgEl) msgEl.textContent = info.msg;
+    const tokenRow = document.getElementById("auth_err_token_row");
+    const tokenHint = document.getElementById("auth_err_token_hint");
+    const guestBtn = document.getElementById("auth_err_guest_btn");
+    const saveBtn = document.getElementById("auth_err_token_save_btn");
+    if (tokenRow) tokenRow.style.display = info.token ? "flex" : "none";
+    if (tokenHint) {
+      tokenHint.style.display = info.token ? "block" : "none";
+      tokenHint.textContent = _hzT("Paste a valid access token below, or switch to Free / Guest Mode.", "توکن معتبر جدید را در کادر زیر وارد کنید یا به حالت رایگان / مهمان بروید.");
+    }
+    if (saveBtn) saveBtn.textContent = _hzT("🔑 Save token & retry", "🔑 ذخیره توکن و تلاش مجدد");
+    if (guestBtn) {
+      guestBtn.style.display = info.guest ? "inline-block" : "none";
+      guestBtn.textContent = _hzT("🧰 Continue in Free / Guest Mode", "🧰 ادامه در حالت رایگان / مهمان");
+    }
+    const st = document.getElementById("auth_err_status");
+    if (st) st.textContent = "";
+    const det = document.getElementById("auth_err_details");
+    const techEl = document.getElementById("auth_err_tech");
+    if (det && techEl) {
+      const tech = info.tech_detail || payload.tech_detail || payload.detail || ("HTTP " + payload.status);
+      techEl.textContent = tech || "—";
+      det.style.display = "block";
+    }
+    if (retry) {
+      retry.style.display = "inline-block";
+      if (!retry.disabled) retry.textContent = _hzT("🔄 Retry", "🔄 تلاش مجدد");
+    }
+  }
+
+  function hzHandleFatalAuth(status, data) {
+    window._hzAuthFatalError = true;
+    hzStopSessionTimers();
+    authShowErrorCard(status, data || {});
+  }
+  window.hzHandleFatalAuth = hzHandleFatalAuth;
+
+  // Retry دستی با کول‌داون ۳ ثانیه‌ای ضد کلیک سریع
+  async function authRetryClick() {
+    const btn = document.getElementById("auth_retry_btn");
+    if (btn && btn.disabled) return;
+    if (btn) {
+      const orig = btn.dataset.hzOrigLabel || _hzT("🔄 Retry", "🔄 تلاش مجدد");
+      btn.dataset.hzOrigLabel = orig;
+      btn.disabled = true;
+      btn._hzCooldownUntil = Date.now() + 3000;
+      btn.textContent = _hzT("⏳ Please wait 3s...", "⏳ لطفاً ۳ ثانیه صبر کنید...");
+      clearTimeout(btn._hzCdT);
+      btn._hzCdT = setTimeout(() => {
+        btn.disabled = false;
+        btn._hzCooldownUntil = 0;
+        btn.textContent = btn.dataset.hzOrigLabel || orig;
+      }, 3000);
+    }
+    window._hzAuthFatalError = false;
+    await initAppPermissions();
+  }
+  window.authRetryClick = authRetryClick;
+
+  async function authSaveTokenAndRetry() {
+    const inp = document.getElementById("auth_err_token_input");
+    const btn = document.getElementById("auth_err_token_save_btn");
+    const st = document.getElementById("auth_err_status");
+    const token = inp ? inp.value.trim() : "";
+    if (!token || token.length < 6) {
+      if (st) st.textContent = _hzT("⚠️ Please enter a valid access token.", "⚠️ لطفاً یک توکن معتبر وارد کنید.");
+      return;
+    }
+    if (window.hzIsFlowBusy && window.hzIsFlowBusy("auth_action")) return;
+    if (btn) btn.disabled = true;
+    window.hzSetFlowBusy("auth_action", true, ["#auth_retry_btn", "#auth_net_save_btn", "#auth_err_token_save_btn", "#auth_err_guest_btn"]);
+    if (st) st.textContent = _hzT("⏳ Saving token...", "⏳ در حال ذخیره توکن...");
+    try {
+      const res = await fetch("/api/user-token", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_token: token }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail || "Failed to save token");
+      if (inp) inp.value = "";
+      window._hzAuthFatalError = false;
+      if (st) st.textContent = _hzT("✅ Token saved — reconnecting...", "✅ توکن ذخیره شد — در حال اتصال...");
+      await initAppPermissions();
+    } catch (e) {
+      const n = window.hzFormatError ? window.hzFormatError(e) : null;
+      if (st) st.textContent = "❌ " + ((n && n.message) || e.message || e);
+    } finally {
+      window.hzSetFlowBusy("auth_action", false);
+      if (btn) btn.disabled = false;
+    }
+  }
+  window.authSaveTokenAndRetry = authSaveTokenAndRetry;
+
+  function authContinueAsGuest() {
+    window._hzAuthFatalError = false;
+    hzStopSessionTimers();
+    try {
+      updateSessionBadges({ is_guest: true, user_id: "", credit_balance: 0, total_used: 0 });
+      applyAllowedTabs(["promptforge", "analyzer", "upscale", "videoedit"], true);
+      authOverlay(false);
+    } catch (_) { authOverlay(false); }
+  }
+  window.authContinueAsGuest = authContinueAsGuest;
+
   // ذخیره پروکسی از کارت خطای شبکه + تلاش مجدد فوری
   async function authSaveProxyAndRetry() {
+    if (window.hzIsFlowBusy && window.hzIsFlowBusy("auth_action")) return;
     const inp = document.getElementById("auth_proxy_input");
     const btn = document.getElementById("auth_net_save_btn");
     const st = document.getElementById("auth_net_status");
     const val = (inp ? inp.value : "").trim();
     const prev = btn ? btn.textContent : "";
-    if (btn) { btn.disabled = true; btn.textContent = "⏳ در حال ذخیره و اتصال..."; }
-    if (st) st.textContent = "⏳ ذخیره تنظیمات پروکسی...";
+    window.hzSetFlowBusy("auth_action", true, ["#auth_retry_btn", "#auth_net_save_btn", "#auth_err_token_save_btn", "#auth_err_guest_btn"]);
+    if (btn) { btn.textContent = _hzT("⏳ Saving & connecting...", "⏳ در حال ذخیره و اتصال..."); }
+    if (st) st.textContent = _hzT("⏳ Saving proxy settings...", "⏳ ذخیره تنظیمات پروکسی...");
     try {
       const res = await fetch("/api/proxy-config", {
         method: "POST",
@@ -2726,10 +3003,13 @@ function switchTab(tabId, btn) {
       if (globalInp) globalInp.value = data.local_proxy || "";
       if (st) st.textContent = "✅ ذخیره شد — تلاش مجدد برای اتصال...";
     } catch (e) {
-      if (st) st.textContent = "⚠️ ذخیره پروکسی ناموفق بود: " + (e.message || "خطای نامشخص");
+      const n = window.hzFormatError ? window.hzFormatError(e) : null;
+      if (st) st.textContent = "⚠️ " + ((n && n.message) || e.message || "خطای نامشخص");
     } finally {
+      window.hzSetFlowBusy("auth_action", false);
       if (btn) { btn.disabled = false; btn.textContent = prev || "🔄 ذخیره پروکسی و اتصال مجدد"; }
     }
+    window._hzAuthFatalError = false;
     const ok = await initAppPermissions();
     if (!ok) return;
     try { initProxyBar(); } catch (_) {}
@@ -2739,48 +3019,92 @@ function switchTab(tabId, btn) {
   function _readNetError(data) {
     if (!data || typeof data !== "object") return null;
     if (data.is_network_error) {
-      return { detail: data.detail || "", tech_detail: data.tech_detail || "" };
+      return { detail: data.detail || "", tech_detail: data.tech_detail || "",
+               error_code: data.error_code || "", is_network_error: true };
     }
     return null;
   }
 
   // Step A — فقط /api/session: مجوزها + بج‌ها + تب‌ها + بستن اورلی
   async function initAppPermissions() {
-    authOverlay(true);
-    let data = null;
-    try {
-      const res = await fetch("/api/session");
-      try { data = await res.json(); } catch (_) { data = null; }
-      const net = _readNetError(data);
-      if (net) { await authOverlayNet(net); return false; }
-      if (!res.ok) throw new Error((data && data.detail) || "خطا در بررسی مجوزهای حساب");
-      const isGuest = !!data.is_guest;
-      updateSessionBadges(data);
-      const tabs = data.allowed_tabs || [];
-      applyAllowedTabs(tabs, isGuest);
-      authOverlay(false);
-      // Step B — ورک‌فلوها فقط برای کاربران احراز هویت‌شده
-      if (!isGuest && tabs.includes("workflow")) { loadWorkflows(); }
-      return true;
-    } catch (e) {
-      // فروریختن fetch (سرور محلی خاموش، آفلاین) → همان کارت آرام شبکه
-      await authOverlayNet({
-        detail: "اتصال به سرور محلی برنامه برقرار نشد. اگر برنامه فیلترشکن روشن است، کادر پروکسی را بررسی کنید.",
-        tech_detail: String((e && e.message) || e),
-      });
-      return false;
-    }
+    if (window._hzAuthFatalError) return false;
+    if (window.hzIsFlowBusy && window.hzIsFlowBusy("session")) return false;
+    const authBtns = ["#auth_retry_btn", "#auth_net_save_btn", "#auth_err_token_save_btn", "#auth_err_guest_btn"];
+    return await window.hzLockAction("session", authBtns, async function () {
+      authOverlay(true);
+      let data = null;
+      try {
+        const res = await fetch("/api/session");
+        try { data = await res.json(); } catch (_) { data = null; }
+        const net = _readNetError(data);
+        if (net) { await authOverlayNet(net); return false; }
+        if (res.status === 401 || res.status === 403) {
+          hzHandleFatalAuth(res.status, data || {});
+          return false;
+        }
+        if (res.status === 426) {
+          // Outdated client: block Cloud Render only; Guest/Offline tabs & topbar stay usable.
+          window._hzAuthFatalError = false;
+          window._hzAuthLastError = null;
+          window._hzAuthLastNet = null;
+          _hzSetMinVerBanner(true, (data && data.min_client_version) || "");
+          authOverlay(false);
+          return true;
+        }
+        if (!res.ok) {
+          authShowErrorCard(res.status, data || {});
+          return false;
+        }
+        window._hzAuthFatalError = false;
+        window._hzAuthLastError = null;
+        window._hzAuthLastNet = null;
+        const isGuest = !!data.is_guest;
+        if (!isGuest && data.update_required === true) {
+          _hzSetMinVerBanner(true, data.min_client_version || "");
+        } else {
+          _hzSetMinVerBanner(false, data.min_client_version || "");
+        }
+        updateSessionBadges(data);
+        const tabs = data.allowed_tabs || [];
+        applyAllowedTabs(tabs, isGuest);
+        authOverlay(false);
+        // Step B — ورک‌فلوها فقط برای کاربران احراز هویت‌شده
+        if (!isGuest && tabs.includes("workflow")) { loadWorkflows(); }
+        return true;
+      } catch (e) {
+        // فروریختن fetch (سرور محلی خاموش، آفلاین) → همان کارت آرام شبکه
+        await authOverlayNet({
+          error_code: "is_network_error",
+          detail: _hzT("Could not reach the local app server. If your VPN/proxy is on, check the proxy box.", "اتصال به سرور محلی برنامه برقرار نشد. اگر برنامه فیلترشکن روشن است، کادر پروکسی را بررسی کنید."),
+          tech_detail: String((e && e.message) || e),
+          is_network_error: true,
+        });
+        return false;
+      }
+    });
   }
 
   async function loadWorkflows() {
+    if (window._hzAuthFatalError) return;
+    if (window.hzIsFlowBusy && window.hzIsFlowBusy("workflows")) return;
+    window.hzSetFlowBusy("workflows", true, ['.mini-btn[onclick="loadWorkflows()"]']);
     const container = document.getElementById("dynamic_form_container");
     const listBox = document.getElementById("wf_sidebar_list");
     const sel = document.getElementById("workflow_select");
     if (listBox) listBox.innerHTML = `<div class="wf-empty">در حال دریافت...</div>`;
     try {
       const res = await fetch("/api/workflows");
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || "خطا در ارتباط با سرور");
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401 || res.status === 403) {
+        hzHandleFatalAuth(res.status, data || {});
+        return;
+      }
+      if (!res.ok) {
+        const info = _hzFatalErrorInfo(res.status, data || {});
+        const e = new Error(info.msg || data.detail || "Failed to load workflows");
+        e._hzTitle = info.title;
+        throw e;
+      }
 
       updateSessionBadges(data);
       if (data.app_version) {
@@ -2796,9 +3120,9 @@ function switchTab(tabId, btn) {
       if (!WORKFLOWS.length) {
         wfRenderSidebar([], "");
         if (sel) sel.value = "";
-        if (container) container.innerHTML = `<div class="warn">هنوز ورک‌فلویی برای اکانت شما فعال نشده است.</div>`;
+        if (container) container.innerHTML = `<div class="warn">${_hzT("No workflows are enabled for your account yet.", "هنوز ورک‌فلویی برای اکانت شما فعال نشده است.")}</div>`;
         const t = document.getElementById("wf_active_title");
-        if (t) t.textContent = "هیچ ورک‌فلویی فعال نیست";
+        if (t) t.textContent = _hzT("No active workflow", "هیچ ورک‌فلویی فعال نیست");
         const k = document.getElementById("wf_active_key");
         if (k) k.textContent = "—";
         return;
@@ -2808,10 +3132,13 @@ function switchTab(tabId, btn) {
       wfRenderSidebar(WORKFLOWS, keep);
       selectWorkflow(keep);
     } catch (err) {
-      if (listBox) listBox.innerHTML = `<div class="wf-empty">⚠️ خطا در دریافت لیست ورک‌فلوها</div>`;
-      if (container) container.innerHTML = `<div class="warn">خطا: ${err.message}</div>`;
+      const title = (err && err._hzTitle) || _hzT("⚠️ Failed to load workflows", "⚠️ خطا در دریافت لیست ورک‌فلوها");
+      if (listBox) listBox.innerHTML = `<div class="wf-empty">${String(title).replace(/</g, "&lt;")}</div>`;
+      if (container) container.innerHTML = `<div class="warn">${String(title).replace(/</g, "&lt;")}<br>${String((err && err.message) || "").replace(/</g, "&lt;")}</div>`;
       const badge = document.getElementById("wf_count_badge");
       if (badge) badge.textContent = "0";
+    } finally {
+      window.hzSetFlowBusy("workflows", false);
     }
   }
 
@@ -3984,7 +4311,12 @@ function switchTab(tabId, btn) {
     if (!jid) return;
     var btn = btnEl || document.getElementById(prefixOrJobId + "_stop");
     if (btn) { btn.disabled = true; btn.textContent = "⏳ در حال توقف..."; }
-    fetch("/api/jobs/" + jid + "/cancel", { method: "POST" }).catch(function () {});
+    fetch("/api/jobs/" + encodeURIComponent(jid) + "/cancel", { method: "POST" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); })
+      .catch(function () {
+        // Cancel failed: re-enable Stop immediately so the user is never locked out.
+        if (btn) { btn.disabled = false; btn.textContent = "⏹️ توقف"; }
+      });
   }
 
   function _setStopVisible(prefix, visible) {
@@ -4013,43 +4345,99 @@ function switchTab(tabId, btn) {
     if (note) note.style.display = "none";
   }
 
+  const HZ_POLL_FLOW = { render: "render", tts: "tts", up: "upscale", vt: "vtool", upd: "updater" };
+  function _hzPollFlowCleanup(prefix) {
+    try { _setStopVisible(prefix, false); } catch (_) {}
+    try { if (window.hzSetFlowBusy) window.hzSetFlowBusy(HZ_POLL_FLOW[prefix] || prefix, false); } catch (_) {}
+  }
+
   function pollJob(jobId, prefix, onDone, onError) {
     const box = document.getElementById(`${prefix}_prog_box`);
     const stageEl = document.getElementById(`${prefix}_stage`);
     const timerEl = document.getElementById(`${prefix}_timer`);
     const fillEl = document.getElementById(`${prefix}_fill`);
     const logsEl = document.getElementById(`${prefix}_logs`);
-    box.style.display = "block";
+    if (box) box.style.display = "block";
     ACTIVE_JOBS[prefix] = jobId;
     _hideCancelledNotice(prefix);
     _setStopVisible(prefix, true);
 
-    const iv = setInterval(async () => {
+    let finished = false;
+    let pollFails = 0;
+    let iv = null;
+
+    function finish(kind, payload) {
+      if (finished) return;
+      finished = true;
+      if (iv) clearInterval(iv);
+      ACTIVE_JOBS[prefix] = null;
+      try { _hzPollFlowCleanup(prefix); } catch (_) {}
+      try {
+        if (kind === "done") {
+          if (typeof onDone === "function") onDone(payload);
+        } else if (kind === "cancelled") {
+          _showCancelledNotice(prefix);
+          try { onError(null, { cancelled: true }); } catch (_) { try { onError(""); } catch (__) {} }
+        } else {
+          const info = (payload && payload.info) || {};
+          if (typeof onError === "function") onError((payload && payload.error) || "Operation failed", info);
+        }
+      } catch (cbErr) {
+        try { console.error("[pollJob callback]", cbErr); } catch (_) {}
+      }
+    }
+
+    iv = setInterval(async () => {
+      if (finished) return;
       try {
         const res = await fetch(`/api/jobs/${jobId}`);
+        if (!res.ok) {
+          if (res.status === 404 || res.status >= 500) {
+            finish("error", {
+              error: `Poll HTTP ${res.status}`,
+              info: { status: res.status, error_code: res.status >= 500 ? "gateway_server_error" : "unknown",
+                      detail: `Poll HTTP ${res.status}`, tech_detail: `GET /api/jobs/${jobId} -> HTTP ${res.status}` },
+            });
+            return;
+          }
+          throw new Error("Poll HTTP " + res.status);
+        }
         const j = await res.json();
-        stageEl.textContent = j.stage || "";
-        timerEl.textContent = `${j.progress}% | ${j.elapsed}s`;
-        fillEl.style.width = `${j.progress}%`;
+        pollFails = 0;
+        if (stageEl) stageEl.textContent = j.stage || "";
+        if (timerEl) timerEl.textContent = `${j.progress}% | ${j.elapsed}s`;
+        if (fillEl) fillEl.style.width = `${j.progress}%`;
         const txt = (j.logs || []).join("\n");
-        if (logsEl.textContent !== txt) {
+        if (logsEl && logsEl.textContent !== txt) {
           const nearBottom = (logsEl.scrollHeight - logsEl.scrollTop - logsEl.clientHeight) < 40;
           logsEl.textContent = txt;
-          // فقط اگر کاربر خودش به پایین اسکرول نکرده باشد، پرش نرم انجام می‌شود
           if (nearBottom) logsEl.scrollTop = logsEl.scrollHeight;
         }
         _setStopVisible(prefix, j.status === "running");
 
-        if (j.status === "done") { clearInterval(iv); ACTIVE_JOBS[prefix] = null; onDone(j.result); }
-        else if (j.status === "error") { clearInterval(iv); ACTIVE_JOBS[prefix] = null; onError(j.error || "عملیات ناموفق بود"); }
-        else if (j.status === "cancelled") {
-          clearInterval(iv);
-          ACTIVE_JOBS[prefix] = null;
-          _showCancelledNotice(prefix);
-          // callback تک‌آرگومانی نباید با null بشکند → امضای امن
-          try { onError(null, { cancelled: true }); } catch (_) { try { onError(""); } catch (_) {} }
+        if (j.status === "done") {
+          finish("done", j.result);
+        } else if (j.status === "error" || j.status === "failed") {
+          finish("error", {
+            error: j.error || "Operation failed",
+            info: {
+              error_code: j.error_code || "", detail: j.error_detail || j.error || "",
+              tech_detail: j.error_tech || "", status: j.error_status || 0, cancelled: false,
+            },
+          });
+        } else if (j.status === "cancelled") {
+          finish("cancelled", null);
         }
-      } catch (e) { clearInterval(iv); ACTIVE_JOBS[prefix] = null; onError(e.message); }
+      } catch (e) {
+        pollFails += 1;
+        if (pollFails >= 5) {
+          finish("error", {
+            error: (e && e.message) || "Connection lost",
+            info: { status: 503, error_code: "is_network_error", detail: (e && e.message) || "",
+                    tech_detail: String((e && e.stack) || (e && e.message) || e), is_network_error: true },
+          });
+        }
+      }
     }, 1000);
   }
 
@@ -4159,12 +4547,15 @@ function switchTab(tabId, btn) {
   }
 
   async function submitDynamicRender() {
+    if (_hzMinVerState.active) { _hzRenderMinVerBanner(); return; }
+    if (window.hzIsFlowBusy && window.hzIsFlowBusy("render")) return;
     const wfKey = document.getElementById("workflow_select").value;
     hideRenderError();
-    if (!wfKey) return showRenderError("لطفاً ابتدا یک ورک‌فلو از لیست سمت راست انتخاب کنید.");
+    if (!wfKey) { showRenderError("Select a workflow from the sidebar first.", { error_code: "workflow_validation", detail: "Select a workflow from the sidebar first." }); return; }
 
     const btn = document.getElementById("renderBtn");
-    btn.disabled = true;
+    const renderBtns = ["#renderBtn", '.mini-btn[onclick="loadWorkflows()"]'];
+    window.hzSetFlowBusy("render", true, renderBtns, { keep: ["#render_stop"] });
 
     const wf = WORKFLOWS.find(w => w.key === wfKey);
     const schema = (wf && wf.schema) || [];
@@ -4206,22 +4597,47 @@ function switchTab(tabId, btn) {
     if (mp && window.STUDIO_MASK_BLOB) fd.set(mp.mask.key, window.STUDIO_MASK_BLOB, "mask.png");
     if (mp && window.STUDIO_OUTPAINT_BLOB) fd.set(mp.image.key, window.STUDIO_OUTPAINT_BLOB, "padded.png");
 
+    let started = false;
     try {
       const res = await fetch("/api/render-dynamic", { method: "POST", body: fd });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || "Render failed");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const errObj = new Error(data.detail || "Render failed");
+        errObj.status = res.status; errObj.error_code = data.error_code || ""; errObj.detail = data.detail || "";
+        throw errObj;
+      }
 
+      started = true;
       pollJob(data.job_id, "render", (meta) => {
-        btn.disabled = false;
         const outArea = document.getElementById("output_area");
         renderStudioOutputs(meta || {});
         document.getElementById("meta_details").style.display = "block";
         document.getElementById("meta_json_view").textContent = JSON.stringify(meta, null, 2);
         flashRenderOutput();
-        // فقط بج‌های حساب تازه می‌شوند (بدون بازسازی فرم و پاک شدن ورودی‌ها)
-        fetch("/api/session").then(r => r.json()).then(d => updateSessionBadges(d)).catch(() => {});
-      }, (err) => { btn.disabled = false; showRenderError(err); });
-    } catch (err) { btn.disabled = false; showRenderError(err.message); }
+        // فقط بج‌های حساب تازه می‌شوند — پس از خطای مرگبار هرگز اسپم نمی‌شود
+        if (!window._hzAuthFatalError) {
+          fetch("/api/session").then(async r => {
+            if (r.status === 401 || r.status === 403) {
+              const d = await r.json().catch(() => ({}));
+              hzHandleFatalAuth(r.status, d || {});
+              return null;
+            }
+            if (!r.ok) return null;
+            return r.json();
+          }).then(d => { if (d) updateSessionBadges(d); }).catch(() => {});
+        }
+      }, (err, info) => { showRenderError(err, info); });
+    } catch (err) {
+      showRenderError((err && err.message) || String(err), {
+        status: (err && err.status) || 0,
+        error_code: (err && err.error_code) || "",
+        detail: (err && (err.detail || err.message)) || "",
+        tech_detail: String((err && err.stack) || (err && err.message) || err),
+        is_network_error: false,
+      });
+    } finally {
+      if (!started) window.hzSetFlowBusy("render", false);
+    }
   }
 
   // ================= توابع Chatterbox TTS (چندزبانه) =================
@@ -4418,15 +4834,21 @@ function switchTab(tabId, btn) {
     }
 
     const oldLabel = btn.textContent;
-    btn.disabled = true;
+    if (window.hzIsFlowBusy && window.hzIsFlowBusy("tts")) return;
+    window.hzSetFlowBusy("tts", true, ["#ttsBtn", "#tts_cleanup_btn"]);
     btn.textContent = "⏳ در حال تولید...";
+    let started = false;
     try {
       const res = await fetch("/api/tts/generate", { method: "POST", body: fd });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.detail || `خطای سرور (${res.status})`);
-
+      if (!res.ok) {
+        const e = new Error(data.detail || `خطای سرور (${res.status})`);
+        e.status = res.status; e.error_code = data.error_code || "";
+        throw e;
+      }
+      started = true;
       pollJob(data.job_id, "tts", (out) => {
-        btn.disabled = false; btn.textContent = oldLabel;
+        btn.textContent = oldLabel;
         document.getElementById("tts_warnings").innerHTML = (out.warnings || []).map(w => `<div class="warn">${w}</div>`).join("");
         const prof = out.profile_used === "multilingual" ? "چندزبانه" : "فارسی اختصاصی";
         ttsNotice(`✅ زبان: <b>${out.language || lang}</b> · پروفایل: <b>${prof}</b> · دستگاه: CPU`);
@@ -4451,13 +4873,18 @@ function switchTab(tabId, btn) {
           `<div style="font-size:11px;color:var(--hz-muted);margin-bottom:6px;" dir="ltr">${out.output_dir || ""}</div>` +
           `<button type="button" class="btn-primary btn-sm" onclick="openFolder('audio', ${JSON.stringify(out.output_dir || (out.takes && out.takes[0] ? out.takes[0].url : ""))})">📂 باز کردن پوشه مقصد</button>` +
         `</div>`;
-      }, (err) => {
-        btn.disabled = false; btn.textContent = oldLabel;
-        laiErr("lai_err_tts", "خطا در تولید صدا: " + err);
+      }, (err, info) => {
+        btn.textContent = oldLabel;
+        laiErr("lai_err_tts", "خطا در تولید صدا: " + err, info || { detail: err });
       });
     } catch (err) {
-      btn.disabled = false; btn.textContent = oldLabel;
-      laiErr("lai_err_tts", "خطا: " + err.message);
+      btn.textContent = oldLabel;
+      laiErr("lai_err_tts", "خطا: " + (err && err.message ? err.message : err), {
+        status: (err && err.status) || 0, error_code: (err && err.error_code) || "",
+        detail: (err && err.message) || String(err),
+      });
+    } finally {
+      if (!started) { window.hzSetFlowBusy("tts", false); btn.textContent = oldLabel; }
     }
   }
 
@@ -4542,7 +4969,7 @@ function switchTab(tabId, btn) {
     }
   }
 
-  // بازخورد خطی کوتاه — بدون alert()
+  // بازخورد خطی کوتاه — بدون پنجره مرورگر
   function laiToastFolder(msg, isErr) {
     let el = document.getElementById("lai_folder_toast");
     if (!el) {
@@ -4618,14 +5045,24 @@ function switchTab(tabId, btn) {
     const v = el ? String(el.value || "").trim() : "";
     return v || "shot_01";
   }
-  function laiErr(id, msg) {
+  function laiErr(id, msg, info) {
     const box = document.getElementById(id);
     if (!box) return;
+    const payload = Object.assign({}, info || {});
+    if (!payload.detail && !payload.error_code) payload.detail = String(msg == null ? "" : msg);
+    if (window.hzShowNotice) {
+      box.hidden = false;
+      window.hzShowNotice(box, payload);
+      return;
+    }
     box.innerHTML = "❌ " + String(msg == null ? "" : msg).replace(/</g, "&lt;");
     box.hidden = false;
   }
   function laiClearErr() {
-    document.querySelectorAll(".lai-pane2 .lai-err").forEach(b => { b.hidden = true; b.textContent = ""; });
+    document.querySelectorAll(".lai-pane2 .lai-err").forEach(b => {
+      if (window.hzClearNotice) { window.hzClearNotice(b); return; }
+      b.hidden = true; b.textContent = "";
+    });
   }
   function laiHumanSize(bytes) {
     const n = Number(bytes) || 0;
@@ -5006,10 +5443,14 @@ function switchTab(tabId, btn) {
   }
 
   async function laiInstall(toolId, modelName, btnId) {
+    if (window.hzIsFlowBusy && window.hzIsFlowBusy("upscale")) return;
     const btn = document.getElementById(btnId || ("lai_inst_" + toolId));
     const oldLabel = btn ? btn.textContent : "";
-    if (btn) { btn.disabled = true; btn.textContent = "⏳ در حال نصب..."; }
+    window.hzSetFlowBusy("upscale", true, ["#lai_up_install", "#lai_rife_install", "#lai_whisper_install", "#lai_whisper_dl",
+      "#lai_run_esrgan", "#lai_run_cugan", "#lai_run_rife", "#lai_run_whisper", "#cln_inspect_btn", "#cln_run_btn", "#ttsBtn"]);
+    if (btn) { btn.textContent = "⏳ در حال نصب..."; }
     laiClearErr();
+    let started = false;
     // پیشرفت نصب همیشه در کادر پیشرفت مشترک دیده می‌شود (نه در کارت خروجی که در Whisper/VTool پنهان است)
     const progBox = document.getElementById("up_prog_box");
     if (progBox) progBox.style.display = "block";
@@ -5022,6 +5463,7 @@ function switchTab(tabId, btn) {
       const res = await fetch("/api/local-ai/install", { method: "POST", body: fd });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.detail || "نصب ناموفق بود");
+      started = true;
       pollJob(data.job_id, "up",
         async (out) => {
           if (btn) { btn.disabled = false; btn.textContent = oldLabel; }
@@ -5039,17 +5481,23 @@ function switchTab(tabId, btn) {
     } catch (e) {
       if (progBox) progBox.style.display = "none";
       laiShowError(e.message);
-      if (btn) { btn.disabled = false; btn.textContent = oldLabel; }
+      if (btn) btn.textContent = oldLabel;
+      if (!started) window.hzSetFlowBusy("upscale", false);
       loadLocalAiStatus();
     }
   }
 
-  function laiShowError(msg) {
+  function laiShowError(msg, info) {
     const area = document.getElementById("up_output_area");
     if (!area) return;
-    area.innerHTML = `<div style="padding:10px 12px; border-radius:10px; border:1px solid var(--hz-err-border);
-      background:var(--hz-err-bg); color:var(--hz-err-text); font-size:13px; line-height:1.7; white-space:pre-wrap;
-      direction:inherit; text-align:start;">❌ خطا:<br>${String(msg).replace(/</g, "&lt;")}</div>`;
+    const payload = Object.assign({}, info || {});
+    if (!payload.detail && !payload.error_code) payload.detail = String(msg == null ? "" : msg);
+    if (window.hzShowNotice) {
+      window.hzShowNotice(area, payload);
+      laiSyncOutputCard();
+      return;
+    }
+    area.innerHTML = `<div class="hz-alert hz-alert-error"><div class="hz-alert-msg">${String(msg).replace(/</g, "&lt;")}</div></div>`;
     laiSyncOutputCard();
   }
 
@@ -5072,9 +5520,13 @@ function switchTab(tabId, btn) {
     if (LAI_STATUS && !laiToolOk(LAI_STATUS, endpoint)) {
       return laiErr(errId, "موتور این ابزار نصب نیست. ابتدا از دکمه «⬇️ نصب» در بالای همین تب آن را دانلود کنید.");
     }
+    if (window.hzIsFlowBusy && window.hzIsFlowBusy("upscale")) return;
     const btn = document.getElementById(btnId);
     const origLabel = btn ? btn.textContent : "";
+    window.hzSetFlowBusy("upscale", true, ["#lai_run_esrgan", "#lai_run_cugan", "#lai_run_rife", "#lai_run_whisper",
+      "#lai_up_install", "#lai_rife_install", "#lai_whisper_install", "#lai_whisper_dl", "#cln_inspect_btn", "#cln_run_btn", "#ttsBtn"]);
     laiBusy(btn, true, "⏳ در حال پردازش...");
+    let started = false;
 
     const fd = new FormData();
     fd.append("episode", laiEp());
@@ -5089,13 +5541,14 @@ function switchTab(tabId, btn) {
       const res = await fetch(`/api/local-ai/${endpoint}`, { method: "POST", body: fd });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.job_id) throw new Error(data.detail || "اجرای ابزار ناموفق بود");
-      pollJob(data.job_id, "up", (out) => { laiRenderOutput(out); },
-        (err) => { laiShowError(err); laiErr(errId, err); });
+      started = true;
+      pollJob(data.job_id, "up", (out) => { laiBusy(btn, false, origLabel); laiRenderOutput(out); },
+        (err, info) => { laiBusy(btn, false, origLabel); laiShowError(err, info); laiErr(errId, err, info); });
     } catch (e) {
       laiShowError(e.message);
       laiErr(errId, e.message);
     } finally {
-      laiBusy(btn, false, origLabel);
+      if (!started) { laiBusy(btn, false, origLabel); window.hzSetFlowBusy("upscale", false); }
     }
   }
   function laiRenderOutput(out) {
@@ -5171,7 +5624,9 @@ function switchTab(tabId, btn) {
       box.innerHTML = '<span style="color:var(--muted);">فایلی انتخاب نشده است.</span>';
       return laiErr("lai_err_cln", "ابتدا یک فایل انتخاب کنید.");
     }
+    if (window.hzIsFlowBusy && window.hzIsFlowBusy("upscale")) return;
     var btn = document.getElementById("cln_inspect_btn");
+    window.hzSetFlowBusy("upscale", true, ["#cln_inspect_btn", "#cln_run_btn", "#lai_run_esrgan", "#lai_run_cugan", "#lai_run_rife", "#lai_run_whisper", "#ttsBtn"]);
     laiBusy(btn, true, "⏳ بازرسی...");
     box.innerHTML = '<span style="color:var(--muted);">🔄 در حال بازرسی فایل...</span>';
     var fd = new FormData();
@@ -5202,6 +5657,7 @@ function switchTab(tabId, btn) {
       laiErr("lai_err_cln", e.message);
     } finally {
       laiBusy(btn, false, "🔍 بازرسی دستی فایل");
+      window.hzSetFlowBusy("upscale", false);
     }
   }
 
@@ -5230,9 +5686,12 @@ function switchTab(tabId, btn) {
     if (!input || !input.files || !input.files[0]) {
       return laiErr("lai_err_cln", "ابتدا یک فایل انتخاب کنید.");
     }
+    if (window.hzIsFlowBusy && window.hzIsFlowBusy("upscale")) return;
     var btn = document.getElementById("cln_run_btn");
     var level = document.getElementById("cln_level").value;
+    window.hzSetFlowBusy("upscale", true, ["#cln_run_btn", "#cln_inspect_btn", "#lai_run_esrgan", "#lai_run_cugan", "#lai_run_rife", "#lai_run_whisper", "#ttsBtn"]);
     laiBusy(btn, true, "⏳ در حال پاکسازی...");
+    var started = false;
     badge.textContent = "⏳ در حال پاکسازی...";
     var fd = new FormData();
     fd.append("episode", laiEp());
@@ -5245,17 +5704,20 @@ function switchTab(tabId, btn) {
       var res = await fetch("/api/local-ai/clean-media", { method: "POST", body: fd });
       var data = await res.json().catch(function () { return {}; });
       if (!res.ok || !data.job_id) throw new Error(data.detail || "پاکسازی ناموفق بود");
+      started = true;
       pollJob(data.job_id, "up", function (out) {
+        laiBusy(btn, false, "🧹 پاکسازی و ذخیره");
         clnRenderResult(out);
-      }, function (err) {
+      }, function (err, info) {
+        laiBusy(btn, false, "🧹 پاکسازی و ذخیره");
         badge.textContent = "❌ " + err;
-        laiErr("lai_err_cln", err);
+        laiErr("lai_err_cln", err, info);
       });
     } catch (e) {
       badge.textContent = "❌ " + e.message;
       laiErr("lai_err_cln", e.message);
     } finally {
-      laiBusy(btn, false, "🧹 پاکسازی و ذخیره");
+      if (!started) { laiBusy(btn, false, "🧹 پاکسازی و ذخیره"); window.hzSetFlowBusy("upscale", false); }
     }
   }
 
@@ -5330,6 +5792,8 @@ function switchTab(tabId, btn) {
   let VT_STATE = { video_path: "", duration: 0, total_frames: 0, debounce: null };
 
   async function vtLoadVideo() {
+    if (window.hzIsFlowBusy && window.hzIsFlowBusy("vtool")) return;
+    window.hzSetFlowBusy("vtool", true, ["#vt_load_btn", "#vt_run_frame", "#vt_run_clip", "#lai_run_fps"]);
     laiClearErr();
     const inp = document.getElementById("vt_file");
     const f = inp && inp.files && inp.files[0];
@@ -5370,6 +5834,8 @@ function switchTab(tabId, btn) {
     } catch (e) {
       document.getElementById("vt_info_box").textContent = "❌ " + e.message;
       laiErr("lai_err_vt_load", e.message);
+    } finally {
+      window.hzSetFlowBusy("vtool", false);
       laiVtLoadProg(true, 100, "❌ " + e.message, true);
     }
   }
@@ -5525,16 +5991,23 @@ function switchTab(tabId, btn) {
     fd.append("video_path", VT_STATE.video_path);
     fd.append("frame_n", document.getElementById("vt_frame_num").value || 0);
     fd.append("ext", document.getElementById("vt_frame_ext").value);
+    if (window.hzIsFlowBusy && window.hzIsFlowBusy("vtool")) return;
+    window.hzSetFlowBusy("vtool", true, ["#vt_load_btn", "#vt_run_frame", "#vt_run_clip", "#lai_run_fps"]);
     laiBusy(btn, true, "⏳ در حال استخراج...");
+    let started = false;
     try {
       const res = await fetch("/api/vtool/extract-frame", { method: "POST", body: fd });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.job_id) throw new Error(data.detail || "استخراج فریم ناموفق بود");
-      pollJob(data.job_id, "vt", vtShowOutput, err => laiErr("lai_err_vt", err));
+      started = true;
+      pollJob(data.job_id, "vt", vtShowOutput, (err, info) => {
+        laiBusy(btn, false, "🖼️ استخراج این فریم");
+        laiErr("lai_err_vt", err, info);
+      });
     } catch (e) {
       laiErr("lai_err_vt", e.message);
     } finally {
-      laiBusy(btn, false, "🖼️ استخراج این فریم");
+      if (!started) { laiBusy(btn, false, "🖼️ استخراج این فریم"); window.hzSetFlowBusy("vtool", false); }
     }
   }
 
@@ -5565,16 +6038,23 @@ function switchTab(tabId, btn) {
     fd.append("duration", duration);
     fd.append("fps", fps);
     fd.append("include_audio", document.getElementById("vt_clip_audio").checked);
+    if (window.hzIsFlowBusy && window.hzIsFlowBusy("vtool")) return;
+    window.hzSetFlowBusy("vtool", true, ["#vt_load_btn", "#vt_run_frame", "#vt_run_clip", "#lai_run_fps"]);
     laiBusy(btn, true, "⏳ در حال برش...");
+    let started = false;
     try {
       const res = await fetch("/api/vtool/extract-clip", { method: "POST", body: fd });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.job_id) throw new Error(data.detail || "برش کلیپ ناموفق بود");
-      pollJob(data.job_id, "vt", vtShowOutput, err => laiErr("lai_err_vt", err));
+      started = true;
+      pollJob(data.job_id, "vt", vtShowOutput, (err, info) => {
+        laiBusy(btn, false, "✂️ برش و ذخیره کلیپ");
+        laiErr("lai_err_vt", err, info);
+      });
     } catch (e) {
       laiErr("lai_err_vt", e.message);
     } finally {
-      laiBusy(btn, false, "✂️ برش و ذخیره کلیپ");
+      if (!started) { laiBusy(btn, false, "✂️ برش و ذخیره کلیپ"); window.hzSetFlowBusy("vtool", false); }
     }
   }
 
@@ -5587,7 +6067,10 @@ function switchTab(tabId, btn) {
     if (!isFinite(fps) || fps < 1 || fps > 240) {
       return laiErr("lai_err_fps", "فریم‌ریت هدف باید بین ۱ تا ۲۴۰ باشد.");
     }
+    if (window.hzIsFlowBusy && window.hzIsFlowBusy("upscale")) return;
+    window.hzSetFlowBusy("upscale", true, ["#lai_run_fps", "#lai_run_esrgan", "#lai_run_cugan", "#lai_run_rife", "#lai_run_whisper", "#cln_run_btn", "#ttsBtn"]);
     laiBusy(btn, true, "⏳ در حال تبدیل...");
+    let started = false;
     laiMiniProg("lai_fps_prog", 5, "بارگذاری ویدیو", "در حال آپلود فایل...");
     try {
       const ep = laiEp();
@@ -5611,14 +6094,15 @@ function switchTab(tabId, btn) {
       const data = await rr.json().catch(() => ({}));
       if (!rr.ok || !data.job_id) throw new Error(data.detail || "اجرای تبدیل FPS ناموفق بود");
       laiMiniProg("lai_fps_prog", 55, "در حال رندر", "FFmpeg در حال تبدیل است...");
+      started = true;
       pollJob(data.job_id, "up",
-        out => { laiMiniProg("lai_fps_prog", 100, "پایان", "✅ تبدیل کامل شد."); laiRenderOutput(out); },
-        err => { laiMiniProg("lai_fps_prog", 100, "خطا", err, true); laiErr("lai_err_fps", err); });
+        out => { laiBusy(btn, false, "⚡ تبدیل FPS و ذخیره"); laiMiniProg("lai_fps_prog", 100, "پایان", "✅ تبدیل کامل شد."); laiRenderOutput(out); },
+        (err, info) => { laiBusy(btn, false, "⚡ تبدیل FPS و ذخیره"); laiMiniProg("lai_fps_prog", 100, "خطا", err, true); laiErr("lai_err_fps", err, info); });
     } catch (e) {
       laiMiniProg("lai_fps_prog", 100, "خطا", e.message, true);
       laiErr("lai_err_fps", e.message);
     } finally {
-      laiBusy(btn, false, "⚡ تبدیل FPS و ذخیره");
+      if (!started) { laiBusy(btn, false, "⚡ تبدیل FPS و ذخیره"); window.hzSetFlowBusy("upscale", false); }
     }
   }
 
@@ -5692,11 +6176,21 @@ function switchTab(tabId, btn) {
     el.textContent = sec + "s";
   }
 
-  function _updErr(boxId, msg) {
+  function _updErr(boxId, msg, info) {
     const box = _updEl(boxId);
     if (!box) return;
-    box.textContent = msg || "";
-    box.style.display = msg ? "block" : "none";
+    if (!msg) { if (window.hzClearNotice) window.hzClearNotice(box); else { box.textContent = ""; box.style.display = "none"; } return; }
+    if (window.hzShowNotice) { window.hzShowNotice(box, Object.assign({}, info || {}, { detail: msg })); return; }
+    box.textContent = msg;
+    box.style.display = "block";
+  }
+
+  function _updUnlock() {
+    if (UPD.timer) { clearInterval(UPD.timer); UPD.timer = null; }
+    if (UPD.poll) { clearInterval(UPD.poll); UPD.poll = null; }
+    UPD.running = false;
+    _setStopVisible("upd", false);
+    try { if (window.hzSetFlowBusy) window.hzSetFlowBusy("updater", false); } catch (_) {}
   }
 
   function updToggleFiles() {
@@ -5733,10 +6227,13 @@ function switchTab(tabId, btn) {
     }
     _updEl("upd_restart").style.display = res.restart_required ? "block" : "none";
     _updErr("upd_result_err", job.error || "");
+    try { _hzSetMinVerBanner(false, ""); } catch (_) {}
   }
 
   function updStart() {
     if (UPD.running) return;
+    if (window.hzIsFlowBusy && window.hzIsFlowBusy("updater")) return;
+    window.hzSetFlowBusy("updater", true, ["#upd_start_btn", "#updateBtn", "#upd_restart"], { keep: ["#upd_stop"] });
     const data = UPD.data || {};
     UPD.running = true;
     _updShow("progress");
@@ -5757,18 +6254,34 @@ function switchTab(tabId, btn) {
         if (!jobId) throw new Error(start.detail || "شناسهٔ کار دریافت نشد");
         ACTIVE_JOBS["upd"] = jobId;
         _setStopVisible("upd", true);
+        let updFails = 0;
         UPD.poll = setInterval(async () => {
           let job;
           try {
-            job = await fetch(`/api/jobs/${jobId}`).then(r => r.json());
-          } catch (_) { return; }
+            const r = await fetch(`/api/jobs/${jobId}`);
+            if (!r.ok) throw new Error("Poll HTTP " + r.status);
+            job = await r.json();
+            updFails = 0;
+          } catch (e) {
+            updFails += 1;
+            if (updFails >= 5) {
+              clearInterval(UPD.poll); UPD.poll = null;
+              _updUnlock();
+              _updReset(); _updShow("result");
+              _updEl("upd_result_title").textContent = "❌ آپدیت ناموفق بود";
+              _updErr("upd_result_err", e.message || "Connection lost", { error_code: "is_network_error", is_network_error: true });
+              _updEl("upd_close_btn").disabled = false;
+              _setUpdateBtnLabel(null, false);
+            }
+            return;
+          }
           _updPct(job.progress);
           _updStage(job.stage || "");
           _updLogs(job.logs || []);
           // جایگزینی اتمیک از ۸۸٪ شروع می‌شود — از آن لحظه دکمهٔ توقف مخفی می‌شود
           _setStopVisible("upd", job.status === "running" && job.progress < 88 && !job.committing);
           if (job.status === "done") {
-            UPD.running = false;
+            _updUnlock();
             _updReset();
             _updPct(100);
             _updStage("تمام شد");
@@ -5778,7 +6291,7 @@ function switchTab(tabId, btn) {
             const vb = _updEl("version_badge");
             if (vb && data.remote_version) vb.textContent = `v${data.remote_version}`;
           } else if (job.status === "cancelled") {
-            UPD.running = false;
+            _updUnlock();
             _updReset();
             ACTIVE_JOBS["upd"] = null;
             _setStopVisible("upd", false);
@@ -5791,7 +6304,7 @@ function switchTab(tabId, btn) {
             _updEl("upd_close_btn").disabled = false;
             _setUpdateBtnLabel(null, false);
           } else if (job.status === "error") {
-            UPD.running = false;
+            _updUnlock();
             _updReset();
             ACTIVE_JOBS["upd"] = null;
             _setStopVisible("upd", false);
@@ -5809,9 +6322,8 @@ function switchTab(tabId, btn) {
         }, 500);
       })
       .catch(e => {
-        UPD.running = false;
+        _updUnlock();
         ACTIVE_JOBS["upd"] = null;
-        _setStopVisible("upd", false);
         _updReset();
         _updShow("result");
         _updEl("upd_result_title").textContent = "❌ آپدیت ناموفق بود";
@@ -5840,15 +6352,16 @@ function switchTab(tabId, btn) {
 
   async function checkAppUpdate(silent = true) {
     const btn = document.getElementById("updateBtn");
+    if (window.hzIsFlowBusy && window.hzIsFlowBusy("updater_check")) return;
+    window.hzSetFlowBusy("updater_check", true, ["#updateBtn"]);
     const btnSpan = btn ? (btn.querySelector("span[data-i18n]") || btn) : null;
     const prevLabel = btnSpan ? btnSpan.textContent : "";
-    if (btn) btn.disabled = true;
     if (btnSpan) btnSpan.textContent = window.L ? window.L("Checking...", "در حال بررسی...") : "Checking...";
     try {
       const res = await fetch("/api/updater/check");
       let data = null;
       try { data = await res.json(); } catch (_) { data = null; }
-      if (btn) btn.disabled = false;
+      window.hzSetFlowBusy("updater_check", false);
       const net = _readNetError(data);
       if (net) {
         // خطای شبکه/پروکسی — پیام آرام فارسی + جزئیات فنی جمع‌شده
@@ -5857,7 +6370,8 @@ function switchTab(tabId, btn) {
         UPD.running = false;
         _updReset();
         _updEl("upd_ver_pill").textContent = "v— → v—";
-        _updEl("upd_changelog").textContent = "🌐 " + (net.detail || "ارتباط با سرور برقرار نشد.");
+        const netInfo = window.hzFormatError ? window.hzFormatError({ status: 503, error_code: net.error_code || "", detail: net.detail || "", tech_detail: net.tech_detail || "", is_network_error: true }) : null;
+        _updEl("upd_changelog").textContent = (netInfo ? netInfo.icon + " " + netInfo.message : "🌐 " + (net.detail || "ارتباط با سرور برقرار نشد."));
         const sb = _updEl("upd_start_btn");
         if (sb) sb.style.display = "none";
         _updEl("upd_changelog").insertAdjacentHTML("beforeend",
@@ -5933,8 +6447,10 @@ function switchTab(tabId, btn) {
       _updEl("upd_changelog").textContent = "بررسی نسخه ممکن نشد.";
       const startBtn = _updEl("upd_start_btn");
       if (startBtn) startBtn.style.display = "none";
-      _updErr("upd_err_box", "خطا در بررسی آپدیت: " + e.message);
+      _updErr("upd_err_box", "خطا در بررسی آپدیت: " + e.message, { detail: (e && e.message) || "" });
       _updShow("info");
+    } finally {
+      window.hzSetFlowBusy("updater_check", false);
     }
   }
 
@@ -5959,9 +6475,10 @@ function switchTab(tabId, btn) {
     const btn = document.getElementById("proxySaveBtn");
     const input = document.getElementById("global_proxy_input");
     if (!btn || !input) return;
+    if (window.hzIsFlowBusy && window.hzIsFlowBusy("proxy")) return;
+    window.hzSetFlowBusy("proxy", true, ["#proxySaveBtn", "#updateBtn"]);
     const val = input.value.trim();
     const label = btn.textContent;
-    btn.disabled = true;
     btn.textContent = "در حال تست...";
     proxyStatus("⏳ در حال تست...", "#fbbf24", "ذخیره در .env و تست اتصال");
     try {
@@ -5982,9 +6499,10 @@ function switchTab(tabId, btn) {
         proxyStatus("⚠️ ناموفق", "#fca5a5", `پروکسی ذخیره شد اما تست اتصال ناموفق بود: ${why}`);
       }
     } catch (e) {
-      proxyStatus("❌ خطا", "#fca5a5", "خطا: " + e.message);
+      const n = window.hzFormatError ? window.hzFormatError(e) : null;
+      proxyStatus("❌ خطا", "#fca5a5", "❌ " + ((n && n.message) || e.message));
     } finally {
-      btn.disabled = false;
+      window.hzSetFlowBusy("proxy", false);
       btn.textContent = label;
     }
   }
@@ -6340,6 +6858,7 @@ function switchTab(tabId, btn) {
 
   function _applyIndexLang(lang) {
     lang = lang === "fa" ? "fa" : "en";
+    try { _hzRenderMinVerBanner(); } catch (_) {}
     const roots = ["tab_workflow", "tab_upscale", "tab_promptforge", "guide_modal", "updater_modal", "auth_overlay", "buy_credits_btn"];
     roots.forEach(id => {
       const el = document.getElementById(id);
@@ -6404,6 +6923,14 @@ function switchTab(tabId, btn) {
     try { if (typeof laiSyncEsrganScale === "function") laiSyncEsrganScale(); } catch (_) {}
     try { if (typeof laiSyncRifeModeBadge === "function") laiSyncRifeModeBadge(); } catch (_) {}
     try { if (typeof window.renderSessionBadges === "function") window.renderSessionBadges(); } catch (_) {}
+    // Live re-render of visible auth error/connection cards in the newly selected language
+    try {
+      const authOv = document.getElementById("auth_loading_overlay");
+      if (authOv && !authOv.classList.contains("hidden")) {
+        if (window._hzAuthLastError) authShowErrorCard(window._hzAuthLastError.status, window._hzAuthLastError);
+        else if (window._hzAuthLastNet) { authOverlayNet(window._hzAuthLastNet); }
+      }
+    } catch (_) {}
   }
 
   window.HZ_ON_LANG_CHANGE = window.HZ_ON_LANG_CHANGE || [];

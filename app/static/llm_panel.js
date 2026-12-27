@@ -558,8 +558,10 @@ updateAutoPin();
 }
 function setDisabled(flag) {
 busy = !!flag;
+try { if (window.hzSetFlowBusy) window.hzSetFlowBusy("llm_panel", !!busy, []); } catch (e) {}
 host.querySelectorAll("button, select, input").forEach(function (el) {
 el.disabled = busy;
+if (busy) el.classList.add("hz-btn-busy"); else el.classList.remove("hz-btn-busy");
 });
 }
 function bindEvents() {
