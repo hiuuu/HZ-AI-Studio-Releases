@@ -9,6 +9,11 @@
       try { lang = localStorage.getItem("hz_lang") === "fa" ? "fa" : "en"; } catch (e) {}
       document.documentElement.setAttribute("lang", lang);
       document.documentElement.setAttribute("dir", lang === "fa" ? "rtl" : "ltr");
+      try {
+        if (/[?&](r|_u)=/.test(location.search) && history.replaceState) {
+          history.replaceState(null, "", "/");
+        }
+      } catch (e) {}
     })();
   </script>
   <title>H.Z. AI Studio</title>
@@ -1087,7 +1092,7 @@
     <div class="hz-tb-brand">
       <img src="/static/studio.ico" alt="H.Z. AI Studio" class="brand-ico" />
       <span class="hz-tb-name">H.Z. AI Studio</span>
-      <span class="hz-tb-ver" id="version_badge">v3.2.3</span>
+      <span class="hz-tb-ver" id="version_badge" role="button" tabindex="0" onclick="hzVersionBadgeClick()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();hzVersionBadgeClick();}">v3.2.4</span>
     </div>
 
     <!-- Zone 2: 5 Main Workspace Tabs -->
@@ -2154,7 +2159,7 @@
       </div>
       <div class="upd-errbox" id="upd_result_err" style="display:none; margin-top:12px;"></div>
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
-        <button class="btn-primary btn-sm" id="upd_reload_btn" onclick="location.reload(true)"
+        <button class="btn-primary btn-sm" id="upd_reload_btn" onclick="window.location.replace('/?_u=' + Date.now())"
                 style="background:var(--hz-accent-2);" data-i18n="upd.reload">🔄 Reload page</button>
       </div>
     </div>
@@ -3026,15 +3031,30 @@ function switchTab(tabId, btn) {
   }
 
   // Step A — فقط /api/session: مجوزها + بج‌ها + تب‌ها + بستن اورلی
+  function _hzPartialLoadRetryCard() {
+    const spin = document.querySelector("#auth_loading_overlay .auth-spinner");
+    if (spin) spin.style.display = "none";
+    const msg = document.getElementById("auth_load_msg");
+    if (msg) {
+      msg.style.display = "block";
+      msg.textContent = _hzT("Loading incomplete — please retry.", "بارگذاری ناقص است — لطفاً تلاش مجدد کنید.");
+    }
+    const retry = document.getElementById("auth_retry_btn");
+    if (retry) retry.style.display = "inline-block";
+  }
+
   async function initAppPermissions() {
     if (window._hzAuthFatalError) return false;
     if (window.hzIsFlowBusy && window.hzIsFlowBusy("session")) return false;
     const authBtns = ["#auth_retry_btn", "#auth_net_save_btn", "#auth_err_token_save_btn", "#auth_err_guest_btn"];
     return await window.hzLockAction("session", authBtns, async function () {
       authOverlay(true);
+      if (!window.hzFormatError) { _hzPartialLoadRetryCard(); return false; }
       let data = null;
+      const ac = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const sessionTimer = ac ? setTimeout(() => ac.abort(), 20000) : null;
       try {
-        const res = await fetch("/api/session");
+        const res = await fetch("/api/session", ac ? { signal: ac.signal } : undefined);
         try { data = await res.json(); } catch (_) { data = null; }
         const net = _readNetError(data);
         if (net) { await authOverlayNet(net); return false; }
@@ -3072,7 +3092,8 @@ function switchTab(tabId, btn) {
         if (!isGuest && tabs.includes("workflow")) { loadWorkflows(); }
         return true;
       } catch (e) {
-        // فروریختن fetch (سرور محلی خاموش، آفلاین) → همان کارت آرام شبکه
+        // فروریختن fetch / تایم‌اوت ۲۰ ثانیه → همان کارت آرام شبکه (یا کارت Retry در بارگذاری ناقص)
+        if (!window.hzFormatError) { _hzPartialLoadRetryCard(); return false; }
         await authOverlayNet({
           error_code: "is_network_error",
           detail: _hzT("Could not reach the local app server. If your VPN/proxy is on, check the proxy box.", "اتصال به سرور محلی برنامه برقرار نشد. اگر برنامه فیلترشکن روشن است، کادر پروکسی را بررسی کنید."),
@@ -3080,6 +3101,8 @@ function switchTab(tabId, btn) {
           is_network_error: true,
         });
         return false;
+      } finally {
+        if (sessionTimer) clearTimeout(sessionTimer);
       }
     });
   }
@@ -3108,7 +3131,8 @@ function switchTab(tabId, btn) {
 
       updateSessionBadges(data);
       if (data.app_version) {
-        document.getElementById("version_badge").textContent = `v${data.app_version}`;
+        window._hzUpdateMeta.local_version = data.app_version || window._hzUpdateMeta.local_version;
+        _hzApplyVersionBadge();
       }
 
       window.ALL_WORKFLOWS = data.workflows || [];
@@ -6228,6 +6252,7 @@ function switchTab(tabId, btn) {
     _updEl("upd_restart").style.display = res.restart_required ? "block" : "none";
     _updErr("upd_result_err", job.error || "");
     try { _hzSetMinVerBanner(false, ""); } catch (_) {}
+    try { window._hzUpdateMeta.has_update = false; _hzApplyVersionBadge(); } catch (_) {}
   }
 
   function updStart() {
@@ -6288,8 +6313,10 @@ function switchTab(tabId, btn) {
             _updRenderResult(job);
             _setUpdateBtnLabel(null, false);
             _updEl("upd_close_btn").disabled = false;
-            const vb = _updEl("version_badge");
-            if (vb && data.remote_version) vb.textContent = `v${data.remote_version}`;
+            if (data.remote_version) {
+              window._hzUpdateMeta = { has_update: false, local_version: data.remote_version, remote_version: "" };
+              _hzApplyVersionBadge();
+            }
           } else if (job.status === "cancelled") {
             _updUnlock();
             _updReset();
@@ -6348,6 +6375,34 @@ function switchTab(tabId, btn) {
     }
     const dot = document.getElementById("hz_update_dot");
     if (dot) dot.hidden = !pending;
+    _hzApplyVersionBadge();
+  }
+
+  window._hzUpdateMeta = { has_update: false, local_version: "3.2.4", remote_version: "" };
+  window.hzVersionBadgeClick = function () {
+    checkAppUpdate(false);
+  };
+  function _hzApplyVersionBadge() {
+    const vb = document.getElementById("version_badge");
+    if (!vb) return;
+    const m = window._hzUpdateMeta || {};
+    const fa = _hzIsFa();
+    const has = !!m.has_update;
+    vb.classList.toggle("hz-ver-update", has);
+    vb.textContent = has ? `⬆️ v${m.remote_version || ""}` : `v${m.local_version || "3.2.4"}`;
+    if (has) {
+      const tip = (window.t
+        ? window.t("topbar.update_available", fa
+          ? `نسخه جدید v{ver} منتشر شده — برای آپدیت کلیک کنید`
+          : `New version v{ver} available — click to update`)
+        : (fa ? `نسخه جدید v{ver} منتشر شده — برای آپدیت کلیک کنید` : `New version v{ver} available — click to update`)
+      ).replace("{ver}", m.remote_version || "");
+      vb.setAttribute("title", tip);
+      vb.setAttribute("aria-label", tip);
+    } else {
+      vb.removeAttribute("title");
+      vb.removeAttribute("aria-label");
+    }
   }
 
   async function checkAppUpdate(silent = true) {
@@ -6384,7 +6439,12 @@ function switchTab(tabId, btn) {
         return;
       }
       if (!res.ok) throw new Error((data && data.detail) || "خطا");
-      document.getElementById("version_badge").textContent = `v${data.local_version}`;
+      window._hzUpdateMeta = {
+        has_update: !!data.has_update,
+        local_version: data.local_version || "3.2.4",
+        remote_version: data.remote_version || "",
+      };
+      _hzApplyVersionBadge();
 
       if (silent) {
         if (data.has_update) {
@@ -6859,6 +6919,7 @@ function switchTab(tabId, btn) {
   function _applyIndexLang(lang) {
     lang = lang === "fa" ? "fa" : "en";
     try { _hzRenderMinVerBanner(); } catch (_) {}
+    try { _hzApplyVersionBadge(); } catch (_) {}
     const roots = ["tab_workflow", "tab_upscale", "tab_promptforge", "guide_modal", "updater_modal", "auth_overlay", "buy_credits_btn"];
     roots.forEach(id => {
       const el = document.getElementById(id);

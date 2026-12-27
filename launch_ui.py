@@ -21,7 +21,9 @@ from typing import List, Optional, Tuple
 
 HOST = "127.0.0.1"
 PORT = int(os.environ.get("STUDIO_PORT", "8742"))
-URL = f"http://{HOST}:{PORT}"
+API_BASE = f"http://{HOST}:{PORT}"
+# Cache-busting relaunch URL: forces Edge/Chrome/Brave/Firefox to fetch fresh index.html.
+URL = f"{API_BASE}/?r={int(time.time())}"
 
 IS_WIN = sys.platform == "win32"
 IS_MAC = sys.platform == "darwin"
@@ -259,7 +261,7 @@ def _request_server_shutdown() -> None:
     import urllib.request
     try:
         req = urllib.request.Request(
-            f"{URL}/api/lifecycle/shutdown",
+            f"{API_BASE}/api/lifecycle/shutdown",
             data=b"{}",
             headers={"Content-Type": "application/json"},
             method="POST",
@@ -306,7 +308,7 @@ def wait_for_server(timeout: float = 60.0) -> bool:
     import urllib.error
 
     deadline = time.time() + timeout
-    health_url = f"{URL}/api/heartbeat"
+    health_url = f"{API_BASE}/api/heartbeat"
     while time.time() < deadline:
         try:
             with socket.create_connection((HOST, PORT), timeout=1.0):
